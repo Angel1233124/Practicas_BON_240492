@@ -22,3 +22,68 @@ select user, host from mysql.user where host='%' and account_locked = 'Y';
 /*verificar que usuarios tienen que roles*/
 select TO_USER as usuario, TO_HOST AS host, FROM_USER AS rol, FROM_HOST as rol_host 
 from mysql.role_edges order by TO_USER, FROM_USER;
+
+/* Trazabilidad usuarios */
+SELECT
+    u.nick,
+    u.email,
+    b.db_user AS inserted_by,
+    GROUP_CONCAT(
+        DISTINCT re.FROM_USER
+        ORDER BY re.FROM_USER
+        SEPARATOR ', '
+    ) AS roles,
+    b.operation_description,
+    b.operation_date
+FROM tb_users u
+JOIN tb_logs b
+    ON b.operation_description LIKE CONCAT('%', u.nick, '%')
+    AND b.operation_description LIKE CONCAT('%', u.email, '%')
+
+LEFT JOIN mysql.role_edges re
+    ON re.TO_USER = SUBSTRING_INDEX(b.db_user, '@', 1)
+
+WHERE b.table_operation = 'Create'
+    AND b.table_name = 'tb_users'
+
+GROUP BY
+    u.nick,
+    u.email,
+    b.db_user,
+    b.operation_description,
+    b.operation_date
+    order by  b.operation_date asc;
+     
+
+
+/* Trazabilidad productos */
+SELECT
+    p.name,
+    p.description,
+    b.db_user AS inserted_by,
+    GROUP_CONCAT(
+        DISTINCT re.FROM_USER
+        ORDER BY re.FROM_USER
+        SEPARATOR ', '
+    ) AS roles,
+    b.operation_description,
+    b.operation_date
+FROM tb_products p
+JOIN tb_logs b
+    ON b.operation_description LIKE CONCAT('%', p.name, '%')
+    AND b.operation_description LIKE CONCAT('%', p.description, '%')
+
+LEFT JOIN mysql.role_edges re
+    ON re.TO_USER = SUBSTRING_INDEX(b.db_user, '@', 1)
+
+WHERE b.table_operation = 'Create'
+    AND b.table_name = 'tb_products'
+
+GROUP BY
+    p.name,
+    p.description,
+    b.db_user,
+    b.operation_description,
+    b.operation_date
+    order by  b.operation_date asc;
+     
