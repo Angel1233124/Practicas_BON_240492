@@ -4,11 +4,14 @@ DROP USER IF EXISTS 'marco.ramirez'@'%';
 DROP USER IF EXISTS 'jessica.cruz'@'%';
 DROP USER IF EXISTS 'luis.hernandez'@'%';
 DROP USER IF EXISTS 'mayra.ceron'@'%';
+DROP USER IF EXISTS 'dorian.barrios'@'%';
 
 CREATE USER 'marco.ramirez'@'%' IDENTIFIED BY 'querty123';
 CREATE USER 'luis.hernandez'@'%' IDENTIFIED BY '240492';
 CREATE USER 'jessica.cruz'@'%' IDENTIFIED BY '240491';
 CREATE USER 'mayra.ceron'@'%' IDENTIFIED BY '240001';
+CREATE USER 'dorian.barrios'@'%' IDENTIFIED BY '240065';
+
 
 GRANT ALL PRIVILEGES ON *.* TO 'luis.hernandez'@'%';
 
@@ -36,16 +39,18 @@ GRANT SELECT, INSERT, UPDATE ON db_test_7b.tb_users TO 'support';
 GRANT SELECT, INSERT, UPDATE ON db_test_7b.tb_products TO 'support';
 grant select,insert , update on db_test_7b.tb_products TO 'seller';
 
-set default role 'admin' to 'marco.ramirez'@'%';
-set default role 'seller' to 'mayra.ceron'@'%';
-
 
  
  /*asignar roles a los usuarios creados*/
 Grant 'superadmin' to 'luis.hernandez'@'%';
+grant 'support' to 'dorian.barrios'@'%';
 GRANT 'admin' TO 'marco.ramirez'@'%';
-grant 'support' TO 'jessi.barona'@'%';
 grant 'seller' to 'jessica.cruz'@'%';
 grant 'seller' to 'mayra.ceron'@'%';
+
+set default role 'admin' to 'marco.ramirez'@'%';
+set default role 'seller' to 'mayra.ceron'@'%';
+set default role 'support' to 'dorian.barrios'@'%';
+set default role 'seller' to 'jessica.cruz'@'%';
 
 show procedure status where DB='db_test_7b'
