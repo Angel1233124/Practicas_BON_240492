@@ -1,4 +1,5 @@
 /* Creacion de usuarios restantes */
+Use db_test_7b;
 
 DROP USER IF EXISTS 'marco.ramirez'@'%';
 DROP USER IF EXISTS 'jessica.cruz'@'%';
