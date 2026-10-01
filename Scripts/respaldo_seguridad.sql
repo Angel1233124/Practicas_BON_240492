@@ -23,6 +23,8 @@ select user, host from mysql.user where host='%' and account_locked = 'Y';
 select TO_USER as usuario, TO_HOST AS host, FROM_USER AS rol, FROM_HOST as rol_host 
 from mysql.role_edges order by TO_USER, FROM_USER;
 
+show procedure status where DB='db_test_7b'
+
 /* Trazabilidad usuarios */
 SELECT
     u.nick,
@@ -87,3 +89,13 @@ GROUP BY
     b.operation_date
     order by  b.operation_date asc;
      
+
+SELECT * FROM tb_products;
+
+SELECT COUNT(*) FROM tb_products;
+
+select * from vw_trazabilidad_productos order by operation_date desc limit 10;
+
+select * from vw_trazabilidad_usuarios order by operation_date asc;
+
+select count(*), vp.inserted_by from vw_trazabilidad_productos vp group by vp.inserted_by;

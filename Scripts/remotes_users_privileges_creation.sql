@@ -54,4 +54,3 @@ set default role 'seller' to 'mayra.ceron'@'%';
 set default role 'support' to 'dorian.barrios'@'%';
 set default role 'seller' to 'jessica.cruz'@'%';
 
-show procedure status where DB='db_test_7b'
