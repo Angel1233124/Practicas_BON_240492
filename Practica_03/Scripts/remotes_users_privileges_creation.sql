@@ -39,7 +39,7 @@ GRANT ALL PRIVILEGES ON db_test.* TO 'admin';
 GRANT SELECT, INSERT, UPDATE ON db_test_7b.tb_users TO 'support';
 GRANT SELECT, INSERT, UPDATE ON db_test_7b.tb_products TO 'support';
 grant select,insert , update on db_test_7b.tb_products TO 'seller';
-GRANT SELECT, INSERT, UPDATE, DELETE ON db_test_7b.tb_categorias TO 'support';
+GRANT SELECT, INSERT, UPDATE, DELETE ON db_test_7b.tb_categories TO 'support';
 
 
  
