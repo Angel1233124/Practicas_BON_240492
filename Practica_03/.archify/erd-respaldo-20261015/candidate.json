@@ -1,0 +1,442 @@
+{
+  "schema_version": 1,
+  "diagram_type": "erd",
+  "meta": {
+    "title": "Modelo EER · db_test_7b",
+    "subtitle": "MySQL 8.0.42 · filas INSERT del respaldo",
+    "locale": "es",
+    "output": "archify-output/modelo-eer.html",
+    "quality_profile": "standard"
+  },
+  "layout": {
+    "mode": "grid",
+    "gapX": 100,
+    "gapY": 60,
+    "entityW": 270,
+    "rowH": 22
+  },
+  "entities": [
+    {
+      "id": "e001",
+      "label": "tb_carts · 0 filas",
+      "sublabel": "5 columnas · conteo del respaldo",
+      "tag": "Comercio",
+      "row": 0,
+      "col": 0,
+      "width": 320,
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "int unsigned",
+          "key": "pk"
+        },
+        {
+          "name": "user_ID",
+          "type": "int",
+          "key": [
+            "uk",
+            "fk"
+          ],
+          "references": "e004.ID"
+        },
+        {
+          "name": "status",
+          "type": "bit(1)"
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime"
+        },
+        {
+          "name": "last_update",
+          "type": "datetime"
+        }
+      ]
+    },
+    {
+      "id": "e002",
+      "label": "tb_logs · 9,625 filas",
+      "sublabel": "7 columnas · conteo del respaldo",
+      "tag": "Auditoría",
+      "row": 0,
+      "col": 1,
+      "width": 450,
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "int",
+          "key": "pk"
+        },
+        {
+          "name": "table_name",
+          "type": "varchar(80)",
+          "key": "uk"
+        },
+        {
+          "name": "table_operation",
+          "type": "enum('Create','Read','Update','Delete')",
+          "key": "uk"
+        },
+        {
+          "name": "db_user",
+          "type": "varchar(80)"
+        },
+        {
+          "name": "operation_date",
+          "type": "datetime"
+        },
+        {
+          "name": "operation_description",
+          "type": "text"
+        },
+        {
+          "name": "operation_status",
+          "type": "bit(1)"
+        }
+      ]
+    },
+    {
+      "id": "e003",
+      "label": "tb_products · 5,008 filas",
+      "sublabel": "9 columnas · conteo del respaldo",
+      "tag": "Catálogo",
+      "row": 0,
+      "col": 2,
+      "width": 320,
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "int unsigned",
+          "key": "pk"
+        },
+        {
+          "name": "SKU",
+          "type": "varchar(50)",
+          "key": "uk"
+        },
+        {
+          "name": "name",
+          "type": "varchar(250)"
+        },
+        {
+          "name": "description",
+          "type": "text"
+        },
+        {
+          "name": "current_price",
+          "type": "decimal(10,2)"
+        },
+        {
+          "name": "current_stock",
+          "type": "int unsigned"
+        },
+        {
+          "name": "status",
+          "type": "bit(1)"
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime"
+        },
+        {
+          "name": "last_update",
+          "type": "datetime"
+        }
+      ]
+    },
+    {
+      "id": "e004",
+      "label": "tb_users · 11 filas",
+      "sublabel": "8 columnas · conteo del respaldo",
+      "tag": "Identidad",
+      "row": 0,
+      "col": 3,
+      "width": 320,
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "int",
+          "key": "pk"
+        },
+        {
+          "name": "email",
+          "type": "varchar(100)",
+          "key": "uk"
+        },
+        {
+          "name": "nick",
+          "type": "varchar(50)",
+          "key": "uk"
+        },
+        {
+          "name": "password",
+          "type": "varchar(255)"
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime"
+        },
+        {
+          "name": "last_update",
+          "type": "datetime"
+        },
+        {
+          "name": "last_login",
+          "type": "datetime"
+        },
+        {
+          "name": "status",
+          "type": "bit(1)"
+        }
+      ]
+    },
+    {
+      "id": "e005",
+      "label": "tbc_categories · 100 filas",
+      "sublabel": "7 columnas · conteo del respaldo",
+      "tag": "Catálogo",
+      "row": 1,
+      "col": 2,
+      "width": 320,
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "int unsigned",
+          "key": "pk"
+        },
+        {
+          "name": "name",
+          "type": "varchar(120)",
+          "key": "uk"
+        },
+        {
+          "name": "description",
+          "type": "text"
+        },
+        {
+          "name": "sup_id_category",
+          "type": "int unsigned"
+        },
+        {
+          "name": "status",
+          "type": "bit(1)"
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime"
+        },
+        {
+          "name": "last_update",
+          "type": "datetime"
+        }
+      ]
+    },
+    {
+      "id": "e006",
+      "label": "tbd_products_categories · 4,494 filas",
+      "sublabel": "5 columnas · conteo del respaldo",
+      "tag": "Catálogo",
+      "row": 2,
+      "col": 2,
+      "width": 320,
+      "attributes": [
+        {
+          "name": "product_ID",
+          "type": "int unsigned",
+          "key": [
+            "pk",
+            "uk",
+            "fk"
+          ],
+          "references": "e003.ID"
+        },
+        {
+          "name": "categories_ID",
+          "type": "int unsigned",
+          "key": [
+            "pk",
+            "uk",
+            "fk"
+          ],
+          "references": "e005.ID"
+        },
+        {
+          "name": "status",
+          "type": "bit(1)"
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime"
+        },
+        {
+          "name": "last_update",
+          "type": "datetime"
+        }
+      ]
+    },
+    {
+      "id": "e007",
+      "label": "tbd_products_users_providers · 0 filas",
+      "sublabel": "7 columnas · conteo del respaldo",
+      "tag": "Comercio",
+      "row": 1,
+      "col": 0,
+      "width": 470,
+      "attributes": [
+        {
+          "name": "user_ID",
+          "type": "int",
+          "key": [
+            "pk",
+            "fk"
+          ],
+          "references": "e004.ID"
+        },
+        {
+          "name": "product_ID",
+          "type": "int unsigned",
+          "key": [
+            "pk",
+            "uk",
+            "fk"
+          ],
+          "references": "e003.ID"
+        },
+        {
+          "name": "type_ownership",
+          "type": "enum('Owner','Reseller','Distributor')"
+        },
+        {
+          "name": "status",
+          "type": "bit(1)"
+        },
+        {
+          "name": "available_date",
+          "type": "datetime"
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime"
+        },
+        {
+          "name": "last_update",
+          "type": "datetime"
+        }
+      ]
+    },
+    {
+      "id": "e008",
+      "label": "tbd_users_wishlist_products · 0 filas",
+      "sublabel": "5 columnas · conteo del respaldo",
+      "tag": "Comercio",
+      "row": 2,
+      "col": 0,
+      "width": 320,
+      "attributes": [
+        {
+          "name": "user_ID",
+          "type": "int",
+          "key": [
+            "pk",
+            "fk"
+          ],
+          "references": "e004.ID"
+        },
+        {
+          "name": "product_ID",
+          "type": "int unsigned",
+          "key": [
+            "pk",
+            "uk",
+            "fk"
+          ],
+          "references": "e003.ID"
+        },
+        {
+          "name": "status",
+          "type": "bit(1)"
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime"
+        },
+        {
+          "name": "last_update",
+          "type": "datetime"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "r001",
+      "to": "e004",
+      "label": "tb_carts_ibfk_1",
+      "fromCardinality": "one",
+      "toCardinality": "one",
+      "fromOptional": false,
+      "identifying": false,
+      "from": "e001"
+    },
+    {
+      "id": "r002",
+      "to": "e005",
+      "label": "fk_tbd_pc_category",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": false,
+      "identifying": true,
+      "from": "e006"
+    },
+    {
+      "id": "r003",
+      "to": "e003",
+      "label": "fk_tbd_pc_product",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": false,
+      "identifying": true,
+      "from": "e006"
+    },
+    {
+      "id": "r004",
+      "to": "e003",
+      "label": "fk_products2",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": false,
+      "identifying": true,
+      "from": "e007"
+    },
+    {
+      "id": "r005",
+      "to": "e004",
+      "label": "fk_user1",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": false,
+      "identifying": true,
+      "from": "e007"
+    },
+    {
+      "id": "r006",
+      "to": "e003",
+      "label": "fk_products3",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": false,
+      "identifying": true,
+      "from": "e008"
+    },
+    {
+      "id": "r007",
+      "to": "e004",
+      "label": "fk_user2",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": false,
+      "identifying": true,
+      "from": "e008"
+    }
+  ]
+}

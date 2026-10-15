@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "erd",
+  "quality": "standard",
+  "specification": {
+    "path": "C:\\Users\\PC23\\Documents\\db\\Practicas_BON_240492\\Practica_03\\.archify\\erd-respaldo-20261015\\candidate.json",
+    "sha256": "65115b0a8cc0bd1fe3b9f432524174c3fe99b9fdf3841d6be5081096bcae5770",
+    "bytes": 9717
+  },
+  "artifact": {
+    "path": "C:\\Users\\PC23\\Documents\\db\\Practicas_BON_240492\\Practica_03\\archify-output\\modelo-eer.html",
+    "sha256": "6774f0af4c0eb2ccd95bb48361d3091724f422e06c68192e5b079c3acccc8816",
+    "bytes": 857734
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "C:\\Users\\PC23\\Documents\\db\\Practicas_BON_240492\\Practica_03\\.archify\\erd-respaldo-20261015\\review-2\\modelo-eer.finalize.json",
+    "summaryReceipt": "C:\\Users\\PC23\\Documents\\db\\Practicas_BON_240492\\Practica_03\\.archify\\erd-respaldo-20261015\\review-2\\modelo-eer.finalize-summary.json",
+    "browserCheckReceipt": "C:\\Users\\PC23\\Documents\\db\\Practicas_BON_240492\\Practica_03\\.archify\\erd-respaldo-20261015\\review-2\\modelo-eer.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.1.0",
+    "availableVersion": "3.1.0",
+    "releaseNotes": null,
+    "checkedAt": "2026-10-15T19:04:09.845Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 2692,
+  "visualReviewRecommendation": {
+    "action": "inspect-route-readability",
+    "signals": {
+      "routesOverSuggestedBends": 3,
+      "routesOverSuggestedStretch": 1
+    },
+    "reason": "Automated gates passed, but crossings or detours still need perceptual review before claiming visual quality.",
+    "affectedRoutes": {
+      "crossings": [],
+      "detours": [
+        {
+          "relationship": {
+            "id": "r001",
+            "from": "e001",
+            "to": "e004",
+            "label": "tb_carts_ibfk_1",
+            "collectionIndex": 0,
+            "artifactIndex": 1
+          },
+          "bends": 4,
+          "stretch": 1.152
+        },
+        {
+          "relationship": {
+            "id": "r005",
+            "from": "e007",
+            "to": "e004",
+            "label": "fk_user1",
+            "collectionIndex": 4,
+            "artifactIndex": 5
+          },
+          "bends": 4,
+          "stretch": 1.183
+        },
+        {
+          "relationship": {
+            "id": "r007",
+            "from": "e008",
+            "to": "e004",
+            "label": "fk_user2",
+            "collectionIndex": 6,
+            "artifactIndex": 7
+          },
+          "bends": 6,
+          "stretch": 1.694
+        }
+      ],
+      "truncated": false
+    },
+    "repair": "Advisory only: this mode places or routes these relationships itself. Report them; do not remove relationships or meaning to reduce crossings."
+  }
+}
