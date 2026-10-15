@@ -99,3 +99,6 @@ select * from vw_trazabilidad_productos order by operation_date desc limit 10;
 select * from vw_trazabilidad_usuarios order by operation_date asc;
 
 select count(*), vp.inserted_by from vw_trazabilidad_productos vp group by vp.inserted_by;
+
+
+#rempotos
