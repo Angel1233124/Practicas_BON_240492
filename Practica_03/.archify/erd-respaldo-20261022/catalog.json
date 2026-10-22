@@ -1,0 +1,2486 @@
+{
+  "source_file": "Respaldos\\respaldo 22-10.sql",
+  "mysql_client": "8.0.42",
+  "server_version": "8.0.42",
+  "database": "db_test_7b",
+  "tables": [
+    {
+      "name": "tb_buyer_orders",
+      "engine": "InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
+      "columns": [
+        {
+          "name": "ID",
+          "definition": "int unsigned NOT NULL AUTO_INCREMENT",
+          "type": "int unsigned",
+          "nullable": false,
+          "default": null,
+          "auto_increment": true,
+          "comment": null,
+          "key_roles": [
+            "pk"
+          ],
+          "references": null,
+          "diagram_type": "int unsigned"
+        },
+        {
+          "name": "seller_ID",
+          "definition": "int NOT NULL",
+          "type": "int",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [
+            "uk",
+            "fk"
+          ],
+          "references": "tb_users.ID",
+          "diagram_type": "int"
+        },
+        {
+          "name": "subtotal",
+          "definition": "decimal(12,2) NOT NULL DEFAULT '0.00'",
+          "type": "decimal(12,2)",
+          "nullable": false,
+          "default": "'0.00'",
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [],
+          "references": null,
+          "diagram_type": "decimal(12,2)"
+        },
+        {
+          "name": "shipping_cost",
+          "definition": "decimal(12,2) NOT NULL DEFAULT '0.00'",
+          "type": "decimal(12,2)",
+          "nullable": false,
+          "default": "'0.00'",
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [],
+          "references": null,
+          "diagram_type": "decimal(12,2)"
+        },
+        {
+          "name": "fulfillment_status",
+          "definition": "enum('Pending','Accepted','Preparing','Sent','Delivered','Canceled','Returned') NOT NULL DEFAULT 'Pending'",
+          "type": "enum('Pending','Accepted','Preparing','Sent','Delivered','Canceled','Returned')",
+          "nullable": false,
+          "default": "'Pending'",
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [],
+          "references": null,
+          "diagram_type": "enum('Pending','Accepted','Preparing','Sent','Delivered','Canceled','Returned')"
+        },
+        {
+          "name": "status",
+          "definition": "bit(1) NOT NULL DEFAULT b'1'",
+          "type": "bit(1)",
+          "nullable": false,
+          "default": "b'1'",
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [],
+          "references": null,
+          "diagram_type": "bit(1)"
+        },
+        {
+          "name": "creation_date",
+          "definition": "datetime NOT NULL DEFAULT CURRENT_TIMESTAMP",
+          "type": "datetime",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [],
+          "references": null,
+          "diagram_type": "datetime"
+        },
+        {
+          "name": "last_update",
+          "definition": "datetime DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP",
+          "type": "datetime",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [],
+          "references": null,
+          "diagram_type": "datetime"
+        }
+      ],
+      "keys": [
+        {
+          "kind": "PRIMARY",
+          "definition": "PRIMARY KEY (`ID`)"
+        },
+        {
+          "kind": "INDEX",
+          "definition": "KEY `seller_ID` (`seller_ID`)"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "name": "tb_buyer_orders_ibfk_1",
+          "columns": [
+            "seller_ID"
+          ],
+          "target": "tb_users",
+          "target_columns": [
+            "ID"
+          ],
+          "rules": "RESTRICT (MySQL default)"
+        }
+      ],
+      "checks": [
+        "CONSTRAINT `tb_buyer_orders_chk_1` CHECK ((`subtotal` >= 0))",
+        "CONSTRAINT `tb_buyer_orders_chk_2` CHECK ((`shipping_cost` >= 0))"
+      ],
+      "rows_in_dump": 0,
+      "incoming_fk_count": 1,
+      "entity_id": "e001",
+      "primary_key_columns": [
+        "ID"
+      ],
+      "indexes": [
+        {
+          "kind": "PRIMARY",
+          "definition": "PRIMARY KEY (`ID`)"
+        },
+        {
+          "kind": "INDEX",
+          "definition": "KEY `seller_ID` (`seller_ID`)"
+        }
+      ],
+      "foreign_key_count": 1
+    },
+    {
+      "name": "tb_carts",
+      "engine": "InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
+      "columns": [
+        {
+          "name": "ID",
+          "definition": "int unsigned NOT NULL AUTO_INCREMENT",
+          "type": "int unsigned",
+          "nullable": false,
+          "default": null,
+          "auto_increment": true,
+          "comment": null,
+          "key_roles": [
+            "pk"
+          ],
+          "references": null,
+          "diagram_type": "int unsigned"
+        },
+        {
+          "name": "user_ID",
+          "definition": "int NOT NULL",
+          "type": "int",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [
+            "uk",
+            "fk"
+          ],
+          "references": "tb_users.ID",
+          "diagram_type": "int"
+        },
+        {
+          "name": "status",
+          "definition": "bit(1) DEFAULT b'1'",
+          "type": "bit(1)",
+          "nullable": true,
+          "default": "b'1'",
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [],
+          "references": null,
+          "diagram_type": "bit(1)"
+        },
+        {
+          "name": "creation_date",
+          "definition": "datetime NOT NULL DEFAULT CURRENT_TIMESTAMP",
+          "type": "datetime",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [],
+          "references": null,
+          "diagram_type": "datetime"
+        },
+        {
+          "name": "last_update",
+          "definition": "datetime DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP",
+          "type": "datetime",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [],
+          "references": null,
+          "diagram_type": "datetime"
+        }
+      ],
+      "keys": [
+        {
+          "kind": "PRIMARY",
+          "definition": "PRIMARY KEY (`ID`)"
+        },
+        {
+          "kind": "UNIQUE",
+          "definition": "UNIQUE KEY `uk_cart_user` (`user_ID`)"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "name": "tb_carts_ibfk_1",
+          "columns": [
+            "user_ID"
+          ],
+          "target": "tb_users",
+          "target_columns": [
+            "ID"
+          ],
+          "rules": "RESTRICT (MySQL default)"
+        }
+      ],
+      "checks": [],
+      "rows_in_dump": 0,
+      "incoming_fk_count": 1,
+      "entity_id": "e002",
+      "primary_key_columns": [
+        "ID"
+      ],
+      "indexes": [
+        {
+          "kind": "PRIMARY",
+          "definition": "PRIMARY KEY (`ID`)"
+        },
+        {
+          "kind": "UNIQUE",
+          "definition": "UNIQUE KEY `uk_cart_user` (`user_ID`)"
+        }
+      ],
+      "foreign_key_count": 1
+    },
+    {
+      "name": "tb_logs",
+      "engine": "InnoDB AUTO_INCREMENT=14320 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
+      "columns": [
+        {
+          "name": "ID",
+          "definition": "int NOT NULL AUTO_INCREMENT",
+          "type": "int",
+          "nullable": false,
+          "default": null,
+          "auto_increment": true,
+          "comment": null,
+          "key_roles": [
+            "pk"
+          ],
+          "references": null,
+          "diagram_type": "int"
+        },
+        {
+          "name": "table_name",
+          "definition": "varchar(80) NOT NULL",
+          "type": "varchar(80)",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [
+            "uk"
+          ],
+          "references": null,
+          "diagram_type": "varchar(80)"
+        },
+        {
+          "name": "table_operation",
+          "definition": "enum('Create','Read','Update','Delete') DEFAULT NULL",
+          "type": "enum('Create','Read','Update','Delete')",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [
+            "uk"
+          ],
+          "references": null,
+          "diagram_type": "enum('Create','Read','Update','Delete')"
+        },
+        {
+          "name": "db_user",
+          "definition": "varchar(80) NOT NULL",
+          "type": "varchar(80)",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [],
+          "references": null,
+          "diagram_type": "varchar(80)"
+        },
+        {
+          "name": "operation_date",
+          "definition": "datetime NOT NULL DEFAULT CURRENT_TIMESTAMP",
+          "type": "datetime",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [],
+          "references": null,
+          "diagram_type": "datetime"
+        },
+        {
+          "name": "operation_description",
+          "definition": "text NOT NULL",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [],
+          "references": null,
+          "diagram_type": "text"
+        },
+        {
+          "name": "operation_status",
+          "definition": "bit(1) DEFAULT b'1'",
+          "type": "bit(1)",
+          "nullable": true,
+          "default": "b'1'",
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [],
+          "references": null,
+          "diagram_type": "bit(1)"
+        }
+      ],
+      "keys": [
+        {
+          "kind": "PRIMARY",
+          "definition": "PRIMARY KEY (`ID`)"
+        },
+        {
+          "kind": "INDEX",
+          "definition": "KEY `idx_logs_tabla_operacion` (`table_name`,`table_operation`)"
+        }
+      ],
+      "foreign_keys": [],
+      "checks": [],
+      "rows_in_dump": 9643,
+      "incoming_fk_count": 0,
+      "entity_id": "e003",
+      "primary_key_columns": [
+        "ID"
+      ],
+      "indexes": [
+        {
+          "kind": "PRIMARY",
+          "definition": "PRIMARY KEY (`ID`)"
+        },
+        {
+          "kind": "INDEX",
+          "definition": "KEY `idx_logs_tabla_operacion` (`table_name`,`table_operation`)"
+        }
+      ],
+      "foreign_key_count": 0
+    },
+    {
+      "name": "tb_products",
+      "engine": "InnoDB AUTO_INCREMENT=5012 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
+      "columns": [
+        {
+          "name": "ID",
+          "definition": "int unsigned NOT NULL AUTO_INCREMENT",
+          "type": "int unsigned",
+          "nullable": false,
+          "default": null,
+          "auto_increment": true,
+          "comment": null,
+          "key_roles": [
+            "pk"
+          ],
+          "references": null,
+          "diagram_type": "int unsigned"
+        },
+        {
+          "name": "SKU",
+          "definition": "varchar(50) NOT NULL",
+          "type": "varchar(50)",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [
+            "uk"
+          ],
+          "references": null,
+          "diagram_type": "varchar(50)"
+        },
+        {
+          "name": "name",
+          "definition": "varchar(250) NOT NULL",
+          "type": "varchar(250)",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [],
+          "references": null,
+          "diagram_type": "varchar(250)"
+        },
+        {
+          "name": "description",
+          "definition": "text",
+          "type": "text",
+          "nullable": true,
+          "default": null,
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [],
+          "references": null,
+          "diagram_type": "text"
+        },
+        {
+          "name": "current_price",
+          "definition": "decimal(10,2) NOT NULL DEFAULT '0.00'",
+          "type": "decimal(10,2)",
+          "nullable": false,
+          "default": "'0.00'",
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [],
+          "references": null,
+          "diagram_type": "decimal(10,2)"
+        },
+        {
+          "name": "current_stock",
+          "definition": "int unsigned NOT NULL DEFAULT '0'",
+          "type": "int unsigned",
+          "nullable": false,
+          "default": "'0'",
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [],
+          "references": null,
+          "diagram_type": "int unsigned"
+        },
+        {
+          "name": "status",
+          "definition": "bit(1) DEFAULT b'1'",
+          "type": "bit(1)",
+          "nullable": true,
+          "default": "b'1'",
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [],
+          "references": null,
+          "diagram_type": "bit(1)"
+        },
+        {
+          "name": "creation_date",
+          "definition": "datetime NOT NULL DEFAULT CURRENT_TIMESTAMP",
+          "type": "datetime",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [],
+          "references": null,
+          "diagram_type": "datetime"
+        },
+        {
+          "name": "last_update",
+          "definition": "datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP",
+          "type": "datetime",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [],
+          "references": null,
+          "diagram_type": "datetime"
+        }
+      ],
+      "keys": [
+        {
+          "kind": "PRIMARY",
+          "definition": "PRIMARY KEY (`ID`)"
+        },
+        {
+          "kind": "UNIQUE",
+          "definition": "UNIQUE KEY `SKU` (`SKU`)"
+        }
+      ],
+      "foreign_keys": [],
+      "checks": [],
+      "rows_in_dump": 5008,
+      "incoming_fk_count": 3,
+      "entity_id": "e004",
+      "primary_key_columns": [
+        "ID"
+      ],
+      "indexes": [
+        {
+          "kind": "PRIMARY",
+          "definition": "PRIMARY KEY (`ID`)"
+        },
+        {
+          "kind": "UNIQUE",
+          "definition": "UNIQUE KEY `SKU` (`SKU`)"
+        }
+      ],
+      "foreign_key_count": 0
+    },
+    {
+      "name": "tb_user_addresses",
+      "engine": "InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
+      "columns": [
+        {
+          "name": "ID",
+          "definition": "bigint unsigned NOT NULL AUTO_INCREMENT",
+          "type": "bigint unsigned",
+          "nullable": false,
+          "default": null,
+          "auto_increment": true,
+          "comment": null,
+          "key_roles": [
+            "pk"
+          ],
+          "references": null,
+          "diagram_type": "bigint unsigned"
+        },
+        {
+          "name": "user_ID",
+          "definition": "int NOT NULL",
+          "type": "int",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [
+            "uk",
+            "fk"
+          ],
+          "references": "tb_users.ID",
+          "diagram_type": "int"
+        },
+        {
+          "name": "address_label",
+          "definition": "varchar(100) NOT NULL",
+          "type": "varchar(100)",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [],
+          "references": null,
+          "diagram_type": "varchar(100)"
+        },
+        {
+          "name": "recipient_name",
+          "definition": "varchar(150) DEFAULT NULL",
+          "type": "varchar(150)",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [],
+          "references": null,
+          "diagram_type": "varchar(150)"
+        },
+        {
+          "name": "recipient_phone",
+          "definition": "varchar(25) DEFAULT NULL",
+          "type": "varchar(25)",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [],
+          "references": null,
+          "diagram_type": "varchar(25)"
+        },
+        {
+          "name": "delivery_instructions",
+          "definition": "varchar(500) DEFAULT NULL",
+          "type": "varchar(500)",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [],
+          "references": null,
+          "diagram_type": "varchar(500)"
+        },
+        {
+          "name": "latitude",
+          "definition": "decimal(10,7) DEFAULT NULL",
+          "type": "decimal(10,7)",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [],
+          "references": null,
+          "diagram_type": "decimal(10,7)"
+        },
+        {
+          "name": "longitude",
+          "definition": "decimal(10,7) DEFAULT NULL",
+          "type": "decimal(10,7)",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [],
+          "references": null,
+          "diagram_type": "decimal(10,7)"
+        },
+        {
+          "name": "is_default",
+          "definition": "tinyint(1) NOT NULL DEFAULT '0'",
+          "type": "tinyint(1)",
+          "nullable": false,
+          "default": "'0'",
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [],
+          "references": null,
+          "diagram_type": "tinyint(1)"
+        },
+        {
+          "name": "status",
+          "definition": "bit(1) NOT NULL DEFAULT b'1'",
+          "type": "bit(1)",
+          "nullable": false,
+          "default": "b'1'",
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [],
+          "references": null,
+          "diagram_type": "bit(1)"
+        },
+        {
+          "name": "creation_date",
+          "definition": "datetime NOT NULL DEFAULT CURRENT_TIMESTAMP",
+          "type": "datetime",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [],
+          "references": null,
+          "diagram_type": "datetime"
+        },
+        {
+          "name": "last_update",
+          "definition": "datetime DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP",
+          "type": "datetime",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [],
+          "references": null,
+          "diagram_type": "datetime"
+        }
+      ],
+      "keys": [
+        {
+          "kind": "PRIMARY",
+          "definition": "PRIMARY KEY (`ID`)"
+        },
+        {
+          "kind": "INDEX",
+          "definition": "KEY `idx_user_addresses` (`user_ID`)"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "name": "fk_addresses_users",
+          "columns": [
+            "user_ID"
+          ],
+          "target": "tb_users",
+          "target_columns": [
+            "ID"
+          ],
+          "rules": "RESTRICT (MySQL default)"
+        }
+      ],
+      "checks": [
+        "CONSTRAINT `chk_coordinates` CHECK ((((`latitude` is null) and (`longitude` is null)) or ((`latitude` is not null) and (`longitude` is not null))))",
+        "CONSTRAINT `chk_latitude` CHECK ((`latitude` between -(90) and 90))",
+        "CONSTRAINT `chk_longitude` CHECK ((`longitude` between -(180) and 180))"
+      ],
+      "rows_in_dump": 0,
+      "incoming_fk_count": 1,
+      "entity_id": "e005",
+      "primary_key_columns": [
+        "ID"
+      ],
+      "indexes": [
+        {
+          "kind": "PRIMARY",
+          "definition": "PRIMARY KEY (`ID`)"
+        },
+        {
+          "kind": "INDEX",
+          "definition": "KEY `idx_user_addresses` (`user_ID`)"
+        }
+      ],
+      "foreign_key_count": 1
+    },
+    {
+      "name": "tb_users",
+      "engine": "InnoDB AUTO_INCREMENT=16 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
+      "columns": [
+        {
+          "name": "ID",
+          "definition": "int NOT NULL AUTO_INCREMENT",
+          "type": "int",
+          "nullable": false,
+          "default": null,
+          "auto_increment": true,
+          "comment": null,
+          "key_roles": [
+            "pk"
+          ],
+          "references": null,
+          "diagram_type": "int"
+        },
+        {
+          "name": "email",
+          "definition": "varchar(100) NOT NULL",
+          "type": "varchar(100)",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [
+            "uk"
+          ],
+          "references": null,
+          "diagram_type": "varchar(100)"
+        },
+        {
+          "name": "nick",
+          "definition": "varchar(50) NOT NULL",
+          "type": "varchar(50)",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [
+            "uk"
+          ],
+          "references": null,
+          "diagram_type": "varchar(50)"
+        },
+        {
+          "name": "password",
+          "definition": "varchar(255) NOT NULL",
+          "type": "varchar(255)",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [],
+          "references": null,
+          "diagram_type": "varchar(255)"
+        },
+        {
+          "name": "creation_date",
+          "definition": "datetime NOT NULL DEFAULT CURRENT_TIMESTAMP",
+          "type": "datetime",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [],
+          "references": null,
+          "diagram_type": "datetime"
+        },
+        {
+          "name": "last_update",
+          "definition": "datetime DEFAULT NULL",
+          "type": "datetime",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [],
+          "references": null,
+          "diagram_type": "datetime"
+        },
+        {
+          "name": "last_login",
+          "definition": "datetime DEFAULT NULL",
+          "type": "datetime",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [],
+          "references": null,
+          "diagram_type": "datetime"
+        },
+        {
+          "name": "status",
+          "definition": "bit(1) DEFAULT b'1'",
+          "type": "bit(1)",
+          "nullable": true,
+          "default": "b'1'",
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [],
+          "references": null,
+          "diagram_type": "bit(1)"
+        }
+      ],
+      "keys": [
+        {
+          "kind": "PRIMARY",
+          "definition": "PRIMARY KEY (`ID`)"
+        },
+        {
+          "kind": "UNIQUE",
+          "definition": "UNIQUE KEY `email` (`email`)"
+        },
+        {
+          "kind": "UNIQUE",
+          "definition": "UNIQUE KEY `nick` (`nick`)"
+        }
+      ],
+      "foreign_keys": [],
+      "checks": [],
+      "rows_in_dump": 11,
+      "incoming_fk_count": 6,
+      "entity_id": "e006",
+      "primary_key_columns": [
+        "ID"
+      ],
+      "indexes": [
+        {
+          "kind": "PRIMARY",
+          "definition": "PRIMARY KEY (`ID`)"
+        },
+        {
+          "kind": "UNIQUE",
+          "definition": "UNIQUE KEY `email` (`email`)"
+        },
+        {
+          "kind": "UNIQUE",
+          "definition": "UNIQUE KEY `nick` (`nick`)"
+        }
+      ],
+      "foreign_key_count": 0
+    },
+    {
+      "name": "tbc_categories",
+      "engine": "InnoDB AUTO_INCREMENT=101 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci",
+      "columns": [
+        {
+          "name": "ID",
+          "definition": "int unsigned NOT NULL AUTO_INCREMENT",
+          "type": "int unsigned",
+          "nullable": false,
+          "default": null,
+          "auto_increment": true,
+          "comment": null,
+          "key_roles": [
+            "pk"
+          ],
+          "references": null,
+          "diagram_type": "int unsigned"
+        },
+        {
+          "name": "name",
+          "definition": "varchar(120) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL",
+          "type": "varchar(120)",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [
+            "uk"
+          ],
+          "references": null,
+          "diagram_type": "varchar(120)"
+        },
+        {
+          "name": "description",
+          "definition": "text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci",
+          "type": "text",
+          "nullable": true,
+          "default": null,
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [],
+          "references": null,
+          "diagram_type": "text"
+        },
+        {
+          "name": "sup_id_category",
+          "definition": "int unsigned DEFAULT NULL",
+          "type": "int unsigned",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [],
+          "references": null,
+          "diagram_type": "int unsigned"
+        },
+        {
+          "name": "status",
+          "definition": "bit(1) NOT NULL DEFAULT b'1'",
+          "type": "bit(1)",
+          "nullable": false,
+          "default": "b'1'",
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [],
+          "references": null,
+          "diagram_type": "bit(1)"
+        },
+        {
+          "name": "creation_date",
+          "definition": "datetime NOT NULL DEFAULT CURRENT_TIMESTAMP",
+          "type": "datetime",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [],
+          "references": null,
+          "diagram_type": "datetime"
+        },
+        {
+          "name": "last_update",
+          "definition": "datetime DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP",
+          "type": "datetime",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [],
+          "references": null,
+          "diagram_type": "datetime"
+        }
+      ],
+      "keys": [
+        {
+          "kind": "PRIMARY",
+          "definition": "PRIMARY KEY (`ID`)"
+        },
+        {
+          "kind": "UNIQUE",
+          "definition": "UNIQUE KEY `name_UNIQUE` (`name`)"
+        }
+      ],
+      "foreign_keys": [],
+      "checks": [],
+      "rows_in_dump": 100,
+      "incoming_fk_count": 1,
+      "entity_id": "e007",
+      "primary_key_columns": [
+        "ID"
+      ],
+      "indexes": [
+        {
+          "kind": "PRIMARY",
+          "definition": "PRIMARY KEY (`ID`)"
+        },
+        {
+          "kind": "UNIQUE",
+          "definition": "UNIQUE KEY `name_UNIQUE` (`name`)"
+        }
+      ],
+      "foreign_key_count": 0
+    },
+    {
+      "name": "tbc_payment_methods_types",
+      "engine": "InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
+      "columns": [
+        {
+          "name": "ID",
+          "definition": "int NOT NULL AUTO_INCREMENT",
+          "type": "int",
+          "nullable": false,
+          "default": null,
+          "auto_increment": true,
+          "comment": null,
+          "key_roles": [
+            "pk"
+          ],
+          "references": null,
+          "diagram_type": "int"
+        },
+        {
+          "name": "code",
+          "definition": "varchar(30) NOT NULL",
+          "type": "varchar(30)",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [
+            "uk"
+          ],
+          "references": null,
+          "diagram_type": "varchar(30)"
+        },
+        {
+          "name": "description",
+          "definition": "text NOT NULL",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [],
+          "references": null,
+          "diagram_type": "text"
+        },
+        {
+          "name": "status",
+          "definition": "bit(1) NOT NULL DEFAULT b'1'",
+          "type": "bit(1)",
+          "nullable": false,
+          "default": "b'1'",
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [],
+          "references": null,
+          "diagram_type": "bit(1)"
+        },
+        {
+          "name": "creation_date",
+          "definition": "datetime NOT NULL DEFAULT CURRENT_TIMESTAMP",
+          "type": "datetime",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [],
+          "references": null,
+          "diagram_type": "datetime"
+        },
+        {
+          "name": "last_update",
+          "definition": "datetime DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP",
+          "type": "datetime",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [],
+          "references": null,
+          "diagram_type": "datetime"
+        }
+      ],
+      "keys": [
+        {
+          "kind": "PRIMARY",
+          "definition": "PRIMARY KEY (`ID`)"
+        },
+        {
+          "kind": "UNIQUE",
+          "definition": "UNIQUE KEY `code` (`code`)"
+        }
+      ],
+      "foreign_keys": [],
+      "checks": [],
+      "rows_in_dump": 0,
+      "incoming_fk_count": 1,
+      "entity_id": "e008",
+      "primary_key_columns": [
+        "ID"
+      ],
+      "indexes": [
+        {
+          "kind": "PRIMARY",
+          "definition": "PRIMARY KEY (`ID`)"
+        },
+        {
+          "kind": "UNIQUE",
+          "definition": "UNIQUE KEY `code` (`code`)"
+        }
+      ],
+      "foreign_key_count": 0
+    },
+    {
+      "name": "tbd_address_components",
+      "engine": "InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
+      "columns": [
+        {
+          "name": "ID",
+          "definition": "bigint unsigned NOT NULL AUTO_INCREMENT",
+          "type": "bigint unsigned",
+          "nullable": false,
+          "default": null,
+          "auto_increment": true,
+          "comment": null,
+          "key_roles": [
+            "pk",
+            "uk"
+          ],
+          "references": null,
+          "diagram_type": "bigint unsigned"
+        },
+        {
+          "name": "address_ID",
+          "definition": "bigint unsigned NOT NULL",
+          "type": "bigint unsigned",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [
+            "uk",
+            "fk"
+          ],
+          "references": "tb_user_addresses.ID",
+          "diagram_type": "bigint unsigned"
+        },
+        {
+          "name": "value",
+          "definition": "varchar(255) NOT NULL",
+          "type": "varchar(255)",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [],
+          "references": null,
+          "diagram_type": "varchar(255)"
+        },
+        {
+          "name": "component_type",
+          "definition": "varchar(50) NOT NULL",
+          "type": "varchar(50)",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [],
+          "references": null,
+          "diagram_type": "varchar(50)"
+        },
+        {
+          "name": "status",
+          "definition": "bit(1) NOT NULL DEFAULT b'1'",
+          "type": "bit(1)",
+          "nullable": false,
+          "default": "b'1'",
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [],
+          "references": null,
+          "diagram_type": "bit(1)"
+        },
+        {
+          "name": "address_sup_ID",
+          "definition": "bigint unsigned DEFAULT NULL",
+          "type": "bigint unsigned",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [
+            "uk",
+            "fk"
+          ],
+          "references": "tbd_address_components.ID",
+          "diagram_type": "bigint unsigned"
+        },
+        {
+          "name": "creation_date",
+          "definition": "datetime NOT NULL DEFAULT CURRENT_TIMESTAMP",
+          "type": "datetime",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [],
+          "references": null,
+          "diagram_type": "datetime"
+        },
+        {
+          "name": "last_update",
+          "definition": "datetime DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP",
+          "type": "datetime",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [],
+          "references": null,
+          "diagram_type": "datetime"
+        }
+      ],
+      "keys": [
+        {
+          "kind": "PRIMARY",
+          "definition": "PRIMARY KEY (`ID`)"
+        },
+        {
+          "kind": "UNIQUE",
+          "definition": "UNIQUE KEY `uk_address_component` (`address_ID`,`ID`)"
+        },
+        {
+          "kind": "INDEX",
+          "definition": "KEY `idx_address_parent` (`address_ID`,`address_sup_ID`)"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "name": "fk_component_address",
+          "columns": [
+            "address_ID"
+          ],
+          "target": "tb_user_addresses",
+          "target_columns": [
+            "ID"
+          ],
+          "rules": "ON DELETE RESTRICT"
+        },
+        {
+          "name": "fk_component_parent",
+          "columns": [
+            "address_ID",
+            "address_sup_ID"
+          ],
+          "target": "tbd_address_components",
+          "target_columns": [
+            "address_ID",
+            "ID"
+          ],
+          "rules": "ON DELETE RESTRICT"
+        }
+      ],
+      "checks": [],
+      "rows_in_dump": 0,
+      "incoming_fk_count": 1,
+      "entity_id": "e009",
+      "primary_key_columns": [
+        "ID"
+      ],
+      "indexes": [
+        {
+          "kind": "PRIMARY",
+          "definition": "PRIMARY KEY (`ID`)"
+        },
+        {
+          "kind": "UNIQUE",
+          "definition": "UNIQUE KEY `uk_address_component` (`address_ID`,`ID`)"
+        },
+        {
+          "kind": "INDEX",
+          "definition": "KEY `idx_address_parent` (`address_ID`,`address_sup_ID`)"
+        }
+      ],
+      "foreign_key_count": 2
+    },
+    {
+      "name": "tbd_carts_items",
+      "engine": "InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
+      "columns": [
+        {
+          "name": "cart_ID",
+          "definition": "int unsigned NOT NULL",
+          "type": "int unsigned",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [
+            "pk",
+            "fk"
+          ],
+          "references": "tb_carts.ID",
+          "diagram_type": "int unsigned"
+        },
+        {
+          "name": "provider_ID",
+          "definition": "int NOT NULL",
+          "type": "int",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [
+            "pk",
+            "uk",
+            "fk"
+          ],
+          "references": "tbd_products_users_providers.user_ID",
+          "diagram_type": "int"
+        },
+        {
+          "name": "product_ID",
+          "definition": "int unsigned NOT NULL",
+          "type": "int unsigned",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [
+            "pk",
+            "uk",
+            "fk"
+          ],
+          "references": "tbd_products_users_providers.product_ID",
+          "diagram_type": "int unsigned"
+        },
+        {
+          "name": "quantity",
+          "definition": "int unsigned NOT NULL DEFAULT '1'",
+          "type": "int unsigned",
+          "nullable": false,
+          "default": "'1'",
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [],
+          "references": null,
+          "diagram_type": "int unsigned"
+        },
+        {
+          "name": "creation_date",
+          "definition": "datetime NOT NULL DEFAULT CURRENT_TIMESTAMP",
+          "type": "datetime",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [],
+          "references": null,
+          "diagram_type": "datetime"
+        }
+      ],
+      "keys": [
+        {
+          "kind": "PRIMARY",
+          "definition": "PRIMARY KEY (`cart_ID`,`provider_ID`,`product_ID`)"
+        },
+        {
+          "kind": "INDEX",
+          "definition": "KEY `provider_ID` (`provider_ID`)"
+        },
+        {
+          "kind": "INDEX",
+          "definition": "KEY `product_ID` (`product_ID`)"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "name": "tbd_carts_items_ibfk_1",
+          "columns": [
+            "cart_ID"
+          ],
+          "target": "tb_carts",
+          "target_columns": [
+            "ID"
+          ],
+          "rules": "RESTRICT (MySQL default)"
+        },
+        {
+          "name": "tbd_carts_items_ibfk_2",
+          "columns": [
+            "provider_ID"
+          ],
+          "target": "tbd_products_users_providers",
+          "target_columns": [
+            "user_ID"
+          ],
+          "rules": "RESTRICT (MySQL default)"
+        },
+        {
+          "name": "tbd_carts_items_ibfk_3",
+          "columns": [
+            "product_ID"
+          ],
+          "target": "tbd_products_users_providers",
+          "target_columns": [
+            "product_ID"
+          ],
+          "rules": "RESTRICT (MySQL default)"
+        }
+      ],
+      "checks": [
+        "CONSTRAINT `chk_cart_quantity` CHECK ((`quantity` > 0))"
+      ],
+      "rows_in_dump": 0,
+      "incoming_fk_count": 0,
+      "entity_id": "e010",
+      "primary_key_columns": [
+        "cart_ID",
+        "provider_ID",
+        "product_ID"
+      ],
+      "indexes": [
+        {
+          "kind": "PRIMARY",
+          "definition": "PRIMARY KEY (`cart_ID`,`provider_ID`,`product_ID`)"
+        },
+        {
+          "kind": "INDEX",
+          "definition": "KEY `provider_ID` (`provider_ID`)"
+        },
+        {
+          "kind": "INDEX",
+          "definition": "KEY `product_ID` (`product_ID`)"
+        }
+      ],
+      "foreign_key_count": 3
+    },
+    {
+      "name": "tbd_order_items",
+      "engine": "InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
+      "columns": [
+        {
+          "name": "ID",
+          "definition": "int unsigned NOT NULL AUTO_INCREMENT",
+          "type": "int unsigned",
+          "nullable": false,
+          "default": null,
+          "auto_increment": true,
+          "comment": null,
+          "key_roles": [
+            "pk"
+          ],
+          "references": null,
+          "diagram_type": "int unsigned"
+        },
+        {
+          "name": "seller_order_ID",
+          "definition": "int unsigned NOT NULL",
+          "type": "int unsigned",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [
+            "uk",
+            "fk"
+          ],
+          "references": "tb_buyer_orders.ID",
+          "diagram_type": "int unsigned"
+        },
+        {
+          "name": "product_ID",
+          "definition": "int unsigned NOT NULL",
+          "type": "int unsigned",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [
+            "uk",
+            "fk"
+          ],
+          "references": "tbd_products_users_providers.product_ID",
+          "diagram_type": "int unsigned"
+        },
+        {
+          "name": "provider_ID",
+          "definition": "int NOT NULL",
+          "type": "int",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [
+            "uk",
+            "fk"
+          ],
+          "references": "tbd_products_users_providers.user_ID",
+          "diagram_type": "int"
+        },
+        {
+          "name": "product_name",
+          "definition": "varchar(255) NOT NULL",
+          "type": "varchar(255)",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [],
+          "references": null,
+          "diagram_type": "varchar(255)"
+        },
+        {
+          "name": "quantity",
+          "definition": "int unsigned NOT NULL",
+          "type": "int unsigned",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [],
+          "references": null,
+          "diagram_type": "int unsigned"
+        },
+        {
+          "name": "unit_price",
+          "definition": "decimal(12,2) NOT NULL",
+          "type": "decimal(12,2)",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [],
+          "references": null,
+          "diagram_type": "decimal(12,2)"
+        },
+        {
+          "name": "subtotal",
+          "definition": "decimal(12,2) GENERATED ALWAYS AS ((`quantity` * `unit_price`)) STORED",
+          "type": "decimal(12,2)",
+          "nullable": true,
+          "default": null,
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [],
+          "references": null,
+          "diagram_type": "decimal(12,2)"
+        },
+        {
+          "name": "creation_date",
+          "definition": "datetime NOT NULL DEFAULT CURRENT_TIMESTAMP",
+          "type": "datetime",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [],
+          "references": null,
+          "diagram_type": "datetime"
+        }
+      ],
+      "keys": [
+        {
+          "kind": "PRIMARY",
+          "definition": "PRIMARY KEY (`ID`)"
+        },
+        {
+          "kind": "INDEX",
+          "definition": "KEY `seller_order_ID` (`seller_order_ID`)"
+        },
+        {
+          "kind": "INDEX",
+          "definition": "KEY `product_ID` (`product_ID`)"
+        },
+        {
+          "kind": "INDEX",
+          "definition": "KEY `provider_ID` (`provider_ID`)"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "name": "tbd_order_items_ibfk_1",
+          "columns": [
+            "seller_order_ID"
+          ],
+          "target": "tb_buyer_orders",
+          "target_columns": [
+            "ID"
+          ],
+          "rules": "RESTRICT (MySQL default)"
+        },
+        {
+          "name": "tbd_order_items_ibfk_2",
+          "columns": [
+            "product_ID"
+          ],
+          "target": "tbd_products_users_providers",
+          "target_columns": [
+            "product_ID"
+          ],
+          "rules": "RESTRICT (MySQL default)"
+        },
+        {
+          "name": "tbd_order_items_ibfk_3",
+          "columns": [
+            "provider_ID"
+          ],
+          "target": "tbd_products_users_providers",
+          "target_columns": [
+            "user_ID"
+          ],
+          "rules": "RESTRICT (MySQL default)"
+        }
+      ],
+      "checks": [
+        "CONSTRAINT `tbd_order_items_chk_1` CHECK ((`quantity` > 0))",
+        "CONSTRAINT `tbd_order_items_chk_2` CHECK ((`unit_price` >= 0))"
+      ],
+      "rows_in_dump": 0,
+      "incoming_fk_count": 0,
+      "entity_id": "e011",
+      "primary_key_columns": [
+        "ID"
+      ],
+      "indexes": [
+        {
+          "kind": "PRIMARY",
+          "definition": "PRIMARY KEY (`ID`)"
+        },
+        {
+          "kind": "INDEX",
+          "definition": "KEY `seller_order_ID` (`seller_order_ID`)"
+        },
+        {
+          "kind": "INDEX",
+          "definition": "KEY `product_ID` (`product_ID`)"
+        },
+        {
+          "kind": "INDEX",
+          "definition": "KEY `provider_ID` (`provider_ID`)"
+        }
+      ],
+      "foreign_key_count": 3
+    },
+    {
+      "name": "tbd_products_categories",
+      "engine": "InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
+      "columns": [
+        {
+          "name": "product_ID",
+          "definition": "int unsigned NOT NULL",
+          "type": "int unsigned",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [
+            "pk",
+            "uk",
+            "fk"
+          ],
+          "references": "tb_products.ID",
+          "diagram_type": "int unsigned"
+        },
+        {
+          "name": "categories_ID",
+          "definition": "int unsigned NOT NULL",
+          "type": "int unsigned",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [
+            "pk",
+            "uk",
+            "fk"
+          ],
+          "references": "tbc_categories.ID",
+          "diagram_type": "int unsigned"
+        },
+        {
+          "name": "status",
+          "definition": "bit(1) NOT NULL DEFAULT b'1'",
+          "type": "bit(1)",
+          "nullable": false,
+          "default": "b'1'",
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [],
+          "references": null,
+          "diagram_type": "bit(1)"
+        },
+        {
+          "name": "creation_date",
+          "definition": "datetime NOT NULL DEFAULT CURRENT_TIMESTAMP",
+          "type": "datetime",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [],
+          "references": null,
+          "diagram_type": "datetime"
+        },
+        {
+          "name": "last_update",
+          "definition": "datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP",
+          "type": "datetime",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [],
+          "references": null,
+          "diagram_type": "datetime"
+        }
+      ],
+      "keys": [
+        {
+          "kind": "PRIMARY",
+          "definition": "PRIMARY KEY (`product_ID`,`categories_ID`)"
+        },
+        {
+          "kind": "INDEX",
+          "definition": "KEY `fk_tbd_pc_category` (`categories_ID`)"
+        },
+        {
+          "kind": "INDEX",
+          "definition": "KEY `idx_pc_producto_categoria` (`product_ID`,`categories_ID`)"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "name": "fk_tbd_pc_category",
+          "columns": [
+            "categories_ID"
+          ],
+          "target": "tbc_categories",
+          "target_columns": [
+            "ID"
+          ],
+          "rules": "ON DELETE CASCADE ON UPDATE CASCADE"
+        },
+        {
+          "name": "fk_tbd_pc_product",
+          "columns": [
+            "product_ID"
+          ],
+          "target": "tb_products",
+          "target_columns": [
+            "ID"
+          ],
+          "rules": "ON DELETE CASCADE ON UPDATE CASCADE"
+        }
+      ],
+      "checks": [],
+      "rows_in_dump": 4494,
+      "incoming_fk_count": 0,
+      "entity_id": "e012",
+      "primary_key_columns": [
+        "product_ID",
+        "categories_ID"
+      ],
+      "indexes": [
+        {
+          "kind": "PRIMARY",
+          "definition": "PRIMARY KEY (`product_ID`,`categories_ID`)"
+        },
+        {
+          "kind": "INDEX",
+          "definition": "KEY `fk_tbd_pc_category` (`categories_ID`)"
+        },
+        {
+          "kind": "INDEX",
+          "definition": "KEY `idx_pc_producto_categoria` (`product_ID`,`categories_ID`)"
+        }
+      ],
+      "foreign_key_count": 2
+    },
+    {
+      "name": "tbd_products_users_providers",
+      "engine": "InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
+      "columns": [
+        {
+          "name": "user_ID",
+          "definition": "int NOT NULL",
+          "type": "int",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [
+            "pk",
+            "fk"
+          ],
+          "references": "tb_users.ID",
+          "diagram_type": "int"
+        },
+        {
+          "name": "product_ID",
+          "definition": "int unsigned NOT NULL",
+          "type": "int unsigned",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [
+            "pk",
+            "uk",
+            "fk"
+          ],
+          "references": "tb_products.ID",
+          "diagram_type": "int unsigned"
+        },
+        {
+          "name": "type_ownership",
+          "definition": "enum('Owner','Reseller','Distributor') DEFAULT NULL",
+          "type": "enum('Owner','Reseller','Distributor')",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [],
+          "references": null,
+          "diagram_type": "enum('Owner','Reseller','Distributor')"
+        },
+        {
+          "name": "status",
+          "definition": "bit(1) NOT NULL DEFAULT b'1'",
+          "type": "bit(1)",
+          "nullable": false,
+          "default": "b'1'",
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [],
+          "references": null,
+          "diagram_type": "bit(1)"
+        },
+        {
+          "name": "available_date",
+          "definition": "datetime NOT NULL",
+          "type": "datetime",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [],
+          "references": null,
+          "diagram_type": "datetime"
+        },
+        {
+          "name": "creation_date",
+          "definition": "datetime NOT NULL DEFAULT CURRENT_TIMESTAMP",
+          "type": "datetime",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [],
+          "references": null,
+          "diagram_type": "datetime"
+        },
+        {
+          "name": "last_update",
+          "definition": "datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP",
+          "type": "datetime",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [],
+          "references": null,
+          "diagram_type": "datetime"
+        }
+      ],
+      "keys": [
+        {
+          "kind": "PRIMARY",
+          "definition": "PRIMARY KEY (`user_ID`,`product_ID`)"
+        },
+        {
+          "kind": "INDEX",
+          "definition": "KEY `fk_products2` (`product_ID`)"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "name": "fk_products2",
+          "columns": [
+            "product_ID"
+          ],
+          "target": "tb_products",
+          "target_columns": [
+            "ID"
+          ],
+          "rules": "RESTRICT (MySQL default)"
+        },
+        {
+          "name": "fk_user1",
+          "columns": [
+            "user_ID"
+          ],
+          "target": "tb_users",
+          "target_columns": [
+            "ID"
+          ],
+          "rules": "RESTRICT (MySQL default)"
+        }
+      ],
+      "checks": [],
+      "rows_in_dump": 0,
+      "incoming_fk_count": 4,
+      "entity_id": "e013",
+      "primary_key_columns": [
+        "user_ID",
+        "product_ID"
+      ],
+      "indexes": [
+        {
+          "kind": "PRIMARY",
+          "definition": "PRIMARY KEY (`user_ID`,`product_ID`)"
+        },
+        {
+          "kind": "INDEX",
+          "definition": "KEY `fk_products2` (`product_ID`)"
+        }
+      ],
+      "foreign_key_count": 2
+    },
+    {
+      "name": "tbd_user_payment_methods",
+      "engine": "InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
+      "columns": [
+        {
+          "name": "ID",
+          "definition": "bigint unsigned NOT NULL AUTO_INCREMENT",
+          "type": "bigint unsigned",
+          "nullable": false,
+          "default": null,
+          "auto_increment": true,
+          "comment": null,
+          "key_roles": [
+            "pk"
+          ],
+          "references": null,
+          "diagram_type": "bigint unsigned"
+        },
+        {
+          "name": "user_ID",
+          "definition": "int NOT NULL",
+          "type": "int",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [
+            "uk",
+            "fk"
+          ],
+          "references": "tb_users.ID",
+          "diagram_type": "int"
+        },
+        {
+          "name": "payment_method_type_ID",
+          "definition": "int NOT NULL",
+          "type": "int",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [
+            "uk",
+            "fk"
+          ],
+          "references": "tbc_payment_methods_types.ID",
+          "diagram_type": "int"
+        },
+        {
+          "name": "provider",
+          "definition": "varchar(60) NOT NULL",
+          "type": "varchar(60)",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [
+            "uk"
+          ],
+          "references": null,
+          "diagram_type": "varchar(60)"
+        },
+        {
+          "name": "provider_method_ref",
+          "definition": "varchar(255) NOT NULL",
+          "type": "varchar(255)",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [
+            "uk"
+          ],
+          "references": null,
+          "diagram_type": "varchar(255)"
+        },
+        {
+          "name": "label",
+          "definition": "varchar(100) DEFAULT NULL",
+          "type": "varchar(100)",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [],
+          "references": null,
+          "diagram_type": "varchar(100)"
+        },
+        {
+          "name": "last_four",
+          "definition": "char(4) DEFAULT NULL",
+          "type": "char(4)",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [],
+          "references": null,
+          "diagram_type": "char(4)"
+        },
+        {
+          "name": "is_default",
+          "definition": "tinyint(1) NOT NULL DEFAULT '0'",
+          "type": "tinyint(1)",
+          "nullable": false,
+          "default": "'0'",
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [],
+          "references": null,
+          "diagram_type": "tinyint(1)"
+        },
+        {
+          "name": "status",
+          "definition": "bit(1) NOT NULL DEFAULT b'1'",
+          "type": "bit(1)",
+          "nullable": false,
+          "default": "b'1'",
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [],
+          "references": null,
+          "diagram_type": "bit(1)"
+        },
+        {
+          "name": "creation_date",
+          "definition": "datetime NOT NULL DEFAULT CURRENT_TIMESTAMP",
+          "type": "datetime",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [],
+          "references": null,
+          "diagram_type": "datetime"
+        },
+        {
+          "name": "last_update",
+          "definition": "datetime DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP",
+          "type": "datetime",
+          "nullable": true,
+          "default": "NULL",
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [],
+          "references": null,
+          "diagram_type": "datetime"
+        }
+      ],
+      "keys": [
+        {
+          "kind": "PRIMARY",
+          "definition": "PRIMARY KEY (`ID`)"
+        },
+        {
+          "kind": "UNIQUE",
+          "definition": "UNIQUE KEY `uk_provider_method` (`provider`,`provider_method_ref`)"
+        },
+        {
+          "kind": "INDEX",
+          "definition": "KEY `user_ID` (`user_ID`)"
+        },
+        {
+          "kind": "INDEX",
+          "definition": "KEY `payment_method_type_ID` (`payment_method_type_ID`)"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "name": "tbd_user_payment_methods_ibfk_1",
+          "columns": [
+            "user_ID"
+          ],
+          "target": "tb_users",
+          "target_columns": [
+            "ID"
+          ],
+          "rules": "RESTRICT (MySQL default)"
+        },
+        {
+          "name": "tbd_user_payment_methods_ibfk_2",
+          "columns": [
+            "payment_method_type_ID"
+          ],
+          "target": "tbc_payment_methods_types",
+          "target_columns": [
+            "ID"
+          ],
+          "rules": "RESTRICT (MySQL default)"
+        }
+      ],
+      "checks": [],
+      "rows_in_dump": 0,
+      "incoming_fk_count": 0,
+      "entity_id": "e014",
+      "primary_key_columns": [
+        "ID"
+      ],
+      "indexes": [
+        {
+          "kind": "PRIMARY",
+          "definition": "PRIMARY KEY (`ID`)"
+        },
+        {
+          "kind": "UNIQUE",
+          "definition": "UNIQUE KEY `uk_provider_method` (`provider`,`provider_method_ref`)"
+        },
+        {
+          "kind": "INDEX",
+          "definition": "KEY `user_ID` (`user_ID`)"
+        },
+        {
+          "kind": "INDEX",
+          "definition": "KEY `payment_method_type_ID` (`payment_method_type_ID`)"
+        }
+      ],
+      "foreign_key_count": 2
+    },
+    {
+      "name": "tbd_users_wishlist_products",
+      "engine": "InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
+      "columns": [
+        {
+          "name": "user_ID",
+          "definition": "int NOT NULL",
+          "type": "int",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [
+            "pk",
+            "fk"
+          ],
+          "references": "tb_users.ID",
+          "diagram_type": "int"
+        },
+        {
+          "name": "product_ID",
+          "definition": "int unsigned NOT NULL",
+          "type": "int unsigned",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [
+            "pk",
+            "uk",
+            "fk"
+          ],
+          "references": "tb_products.ID",
+          "diagram_type": "int unsigned"
+        },
+        {
+          "name": "status",
+          "definition": "bit(1) NOT NULL DEFAULT b'1'",
+          "type": "bit(1)",
+          "nullable": false,
+          "default": "b'1'",
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [],
+          "references": null,
+          "diagram_type": "bit(1)"
+        },
+        {
+          "name": "creation_date",
+          "definition": "datetime NOT NULL DEFAULT CURRENT_TIMESTAMP",
+          "type": "datetime",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [],
+          "references": null,
+          "diagram_type": "datetime"
+        },
+        {
+          "name": "last_update",
+          "definition": "datetime NOT NULL ON UPDATE CURRENT_TIMESTAMP",
+          "type": "datetime",
+          "nullable": false,
+          "default": null,
+          "auto_increment": false,
+          "comment": null,
+          "key_roles": [],
+          "references": null,
+          "diagram_type": "datetime"
+        }
+      ],
+      "keys": [
+        {
+          "kind": "PRIMARY",
+          "definition": "PRIMARY KEY (`user_ID`,`product_ID`)"
+        },
+        {
+          "kind": "INDEX",
+          "definition": "KEY `fk_products3` (`product_ID`)"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "name": "fk_products3",
+          "columns": [
+            "product_ID"
+          ],
+          "target": "tb_products",
+          "target_columns": [
+            "ID"
+          ],
+          "rules": "RESTRICT (MySQL default)"
+        },
+        {
+          "name": "fk_user2",
+          "columns": [
+            "user_ID"
+          ],
+          "target": "tb_users",
+          "target_columns": [
+            "ID"
+          ],
+          "rules": "RESTRICT (MySQL default)"
+        }
+      ],
+      "checks": [],
+      "rows_in_dump": 0,
+      "incoming_fk_count": 0,
+      "entity_id": "e015",
+      "primary_key_columns": [
+        "user_ID",
+        "product_ID"
+      ],
+      "indexes": [
+        {
+          "kind": "PRIMARY",
+          "definition": "PRIMARY KEY (`user_ID`,`product_ID`)"
+        },
+        {
+          "kind": "INDEX",
+          "definition": "KEY `fk_products3` (`product_ID`)"
+        }
+      ],
+      "foreign_key_count": 2
+    }
+  ],
+  "views": [
+    "vw_total_products_by_category",
+    "vw_trazabilidad_categorias",
+    "vw_trazabilidad_categorizacion_productos",
+    "vw_trazabilidad_productos",
+    "vw_trazabilidad_usuarios"
+  ],
+  "routines": [],
+  "triggers": [],
+  "sequences": [],
+  "relationships": [
+    {
+      "id": "r001",
+      "to": "e006",
+      "label": "tb_buyer_orders_ibfk_1",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": false,
+      "identifying": false,
+      "from": "e001"
+    },
+    {
+      "id": "r002",
+      "to": "e006",
+      "label": "tb_carts_ibfk_1",
+      "fromCardinality": "one",
+      "toCardinality": "one",
+      "fromOptional": false,
+      "identifying": false,
+      "from": "e002"
+    },
+    {
+      "id": "r003",
+      "to": "e006",
+      "label": "fk_addresses_users",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": false,
+      "identifying": false,
+      "from": "e005"
+    },
+    {
+      "id": "r004",
+      "to": "e005",
+      "label": "fk_component_address",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": false,
+      "identifying": false,
+      "from": "e009"
+    },
+    {
+      "id": "r005",
+      "to": "e009",
+      "label": "fk_component_parent",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "identifying": false,
+      "from": "e009"
+    },
+    {
+      "id": "r006",
+      "to": "e002",
+      "label": "tbd_carts_items_ibfk_1",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": false,
+      "identifying": true,
+      "from": "e010"
+    },
+    {
+      "id": "r007",
+      "to": "e013",
+      "label": "tbd_carts_items_ibfk_2",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": false,
+      "identifying": true,
+      "from": "e010"
+    },
+    {
+      "id": "r008",
+      "to": "e013",
+      "label": "tbd_carts_items_ibfk_3",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": false,
+      "identifying": true,
+      "from": "e010"
+    },
+    {
+      "id": "r009",
+      "to": "e001",
+      "label": "tbd_order_items_ibfk_1",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": false,
+      "identifying": false,
+      "from": "e011"
+    },
+    {
+      "id": "r010",
+      "to": "e013",
+      "label": "tbd_order_items_ibfk_2",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": false,
+      "identifying": false,
+      "from": "e011"
+    },
+    {
+      "id": "r011",
+      "to": "e013",
+      "label": "tbd_order_items_ibfk_3",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": false,
+      "identifying": false,
+      "from": "e011"
+    },
+    {
+      "id": "r012",
+      "to": "e007",
+      "label": "fk_tbd_pc_category",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": false,
+      "identifying": true,
+      "from": "e012"
+    },
+    {
+      "id": "r013",
+      "to": "e004",
+      "label": "fk_tbd_pc_product",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": false,
+      "identifying": true,
+      "from": "e012"
+    },
+    {
+      "id": "r014",
+      "to": "e004",
+      "label": "fk_products2",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": false,
+      "identifying": true,
+      "from": "e013"
+    },
+    {
+      "id": "r015",
+      "to": "e006",
+      "label": "fk_user1",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": false,
+      "identifying": true,
+      "from": "e013"
+    },
+    {
+      "id": "r016",
+      "to": "e006",
+      "label": "tbd_user_payment_methods_ibfk_1",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": false,
+      "identifying": false,
+      "from": "e014"
+    },
+    {
+      "id": "r017",
+      "to": "e008",
+      "label": "tbd_user_payment_methods_ibfk_2",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": false,
+      "identifying": false,
+      "from": "e014"
+    },
+    {
+      "id": "r018",
+      "to": "e004",
+      "label": "fk_products3",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": false,
+      "identifying": true,
+      "from": "e015"
+    },
+    {
+      "id": "r019",
+      "to": "e006",
+      "label": "fk_user2",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": false,
+      "identifying": true,
+      "from": "e015"
+    }
+  ],
+  "count_basis": "Suma sintÃ¡ctica de tuplas INSERT por tabla; estado del respaldo al exportarse, no consulta a servidor restaurado."
+}

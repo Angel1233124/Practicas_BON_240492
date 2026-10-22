@@ -13,6 +13,10 @@ CREATE USER 'jessica.cruz'@'%' IDENTIFIED BY '240491';
 CREATE USER 'mayra.ceron'@'%' IDENTIFIED BY '240001';
 CREATE USER 'dorian.barrios'@'%' IDENTIFIED BY '240065';
 
+/*Automatas*/
+create user if not exists 'app_web' identified by 'web123'
+create user if not exists 'app_mobile' identified by 'mobile123'
+
 
 GRANT ALL PRIVILEGES ON *.* TO 'luis.hernandez'@'%';
 
@@ -39,6 +43,13 @@ GRANT ALL PRIVILEGES ON db_test.* TO 'admin';
 GRANT SELECT, INSERT, UPDATE ON db_test_7b.tb_users TO 'support';
 GRANT SELECT, INSERT, UPDATE ON db_test_7b.tb_products TO 'support';
 grant select,insert , update on db_test_7b.tb_products TO 'seller';
+grant select,insert , update on db_test_7b.tb_carts TO 'buyer';
+grant select on db_test_7b.tb_products TO 'buyer';
+
+grant insert on db_test_7b.tb_users TO 'user_not_registered';
+grant insert on db_test_7b.tb_people TO 'user_not_registered';
+grant execute on procedure db_test_7b.sp_register_new_user TO 'user_not_registered';
+
 GRANT SELECT, INSERT, UPDATE, DELETE ON db_test_7b.tbc_categories TO 'support';
 GRANT SELECT, INSERT, UPDATE, DELETE ON db_test_7b.tbd_products_categories TO 'support';
 
@@ -50,8 +61,13 @@ grant 'support' to 'dorian.barrios'@'%';
 GRANT 'admin' TO 'marco.ramirez'@'%';
 grant 'seller' to 'jessica.cruz'@'%';
 grant 'seller' to 'mayra.ceron'@'%';
+grant 'user_not_registered' to 'app_web'@'%';
+grant 'user_not_registered' to 'app_mobile'@'%';
+
 
 set default role 'admin' to 'marco.ramirez'@'%';
 set default role 'seller' to 'mayra.ceron'@'%';
 set default role 'support' to 'dorian.barrios'@'%';
 set default role 'seller' to 'jessica.cruz'@'%';
+set default role 'user_not_registered' to 'app_web'@'%';
+set default role 'user_not_registered' to 'app_mobile'@'%';
