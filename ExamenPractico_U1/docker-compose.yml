@@ -1,0 +1,58 @@
+services:
+  # ==========================================
+  # SERVICIO 1: Base de Datos PostgreSQL
+  # ==========================================
+  postgres_db:
+    image: postgres:16-alpine
+    container_name: postgres_luis
+    restart: always
+    environment:
+      POSTGRES_USER: admin_luis
+      POSTGRES_PASSWORD: Password123!
+      POSTGRES_DB: db_ecommerce
+    ports:
+      - "40495:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  # ==========================================
+  # SERVICIO 2: Base de Datos MySQL Server
+  # ==========================================
+  mysql_db:
+    image: mysql:8.0
+    container_name: mysql_luis
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: Password123!
+      MYSQL_DATABASE: db_ecommerce
+      MYSQL_USER: admin_luis
+      MYSQL_PASSWORD: Password123!
+    ports:
+      - "40494:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+  # ==========================================
+  # SERVICIO 3: pgAdmin Web (Interfaz gráfica)
+  # ==========================================
+  pgadmin_web:
+    image: dpage/pgadmin4
+    container_name: pgadmin_luis
+    restart: always
+    environment:
+      PGADMIN_DEFAULT_EMAIL: 240492@utxicotepec.edu.mx
+      PGADMIN_DEFAULT_PASSWORD: Password123!
+    ports:
+      - "8080:80"
+    depends_on:
+      - postgres_db
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+
+# ==========================================
+# DEFINICIÓN DE VOLÚMENES PERSISTENTES
+# ==========================================
+volumes:
+  postgres_data:
+  mysql_data:
+  pgadmin_data:
