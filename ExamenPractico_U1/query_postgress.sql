@@ -1,53 +1,107 @@
--- ==========================================
--- 1. ESTRUCTURA DE TABLAS (PostgreSQL)
--- ==========================================
+-- ----------------------------------------------------------------------------
+-- 1. ESTRUCTURA DE TABLAS (DDL)
+-- ----------------------------------------------------------------------------
+DROP TABLE IF EXISTS tb_logs CASCADE;
+DROP TABLE IF EXISTS tb_products CASCADE;
+DROP TABLE IF EXISTS tb_users CASCADE;
 
--- Tabla de Usuarios
-CREATE TABLE IF NOT EXISTS tb_users (
+CREATE TABLE tb_users (
     ID SERIAL PRIMARY KEY,
-    email VARCHAR(100) NOT NULL UNIQUE,
+    email VARCHAR(150) NOT NULL UNIQUE,
     nick VARCHAR(50) NOT NULL UNIQUE,
     password VARCHAR(255) NOT NULL,
-    creation_date TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    last_update TIMESTAMP DEFAULT NULL,
-    last_login TIMESTAMP DEFAULT NULL,
-    status BOOLEAN DEFAULT TRUE
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- Tabla de Productos
-CREATE TABLE IF NOT EXISTS tb_products (
+CREATE TABLE tb_products (
     ID SERIAL PRIMARY KEY,
     SKU VARCHAR(50) NOT NULL UNIQUE,
-    name VARCHAR(250) NOT NULL,
+    name VARCHAR(150) NOT NULL,
     description TEXT,
-    current_price DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+    current_price DECIMAL(10,2) NOT NULL,
     current_stock INT NOT NULL DEFAULT 0,
-    status BOOLEAN DEFAULT TRUE,
-    creation_date TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    last_update TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- Tabla de Logs (Optimizada con record_id)
-CREATE TABLE IF NOT EXISTS tb_logs (
+CREATE TABLE tb_logs (
     ID SERIAL PRIMARY KEY,
-    table_name VARCHAR(80) NOT NULL,
-    table_operation VARCHAR(10) CHECK (table_operation IN ('Create', 'Read', 'Update', 'Delete')),
+    table_name VARCHAR(50) NOT NULL,
+    table_operation VARCHAR(10) NOT NULL,
     record_id INT NOT NULL,
-    db_user VARCHAR(80) NOT NULL,
-    operation_date TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    db_user VARCHAR(100) NOT NULL,
+    operation_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     operation_description TEXT NOT NULL,
-    operation_status BOOLEAN DEFAULT TRUE
+    operation_status BOOLEAN NOT NULL DEFAULT TRUE
 );
 
--- Índice de rendimiento
-CREATE INDEX IF NOT EXISTS idx_logs_table_record ON tb_logs(table_name, record_id);
+-- ----------------------------------------------------------------------------
+-- 2. ÍNDICE DE OPTIMIZACIÓN (Fórmula de alto rendimiento para Auditoría)
+-- ----------------------------------------------------------------------------
+CREATE INDEX idx_logs_trazabilidad 
+ON tb_logs (table_name, record_id, operation_date DESC);
 
+-- ----------------------------------------------------------------------------
+-- 3. ROLES DEL SISTEMA Y USUARIOS
+-- ----------------------------------------------------------------------------
+DROP ROLE IF EXISTS superadmin, admin, seller, buyer, guest, support, common, user_not_registered;
 
--- ==========================================
--- TRIGGERS PARA tb_users (PostgreSQL)
--- ==========================================
+-- Creación de Roles
+CREATE ROLE superadmin WITH SUPERUSER CREATEDB CREATEROLE; -- Tu usuario (Acceso total al servidor)
+CREATE ROLE admin;                                         -- Administrador exclusivo de la BD (Profesor)
+CREATE ROLE seller;
+CREATE ROLE buyer;
+CREATE ROLE guest;
+CREATE ROLE support;
+CREATE ROLE common;
+CREATE ROLE user_not_registered;
 
--- 1. Función manejadora de auditoría de usuarios
+-- Asignación de Privilegios a Roles
+GRANT ALL PRIVILEGES ON DATABASE db_test_7b TO admin;
+GRANT ALL PRIVILEGES ON SCHEMA public TO admin;
+GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO admin;
+GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public TO admin;
+
+GRANT SELECT, INSERT, UPDATE ON tb_users TO support;
+GRANT SELECT, INSERT, UPDATE ON tb_products TO support;
+GRANT SELECT, INSERT, UPDATE ON tb_products TO seller;
+GRANT SELECT ON tb_products TO buyer, guest, common;
+
+-- Indispensable para los INSERTs de ID autoincrementables (SERIAL)
+GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO support, seller;
+
+-- Privilegios automáticos para objetos futuros
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON TABLES TO admin;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON SEQUENCES TO admin;
+
+-- Creación de Cuentas de Usuario actualizadas
+DROP USER IF EXISTS "luis.hernandez";
+DROP USER IF EXISTS "marco.ramirez";
+DROP USER IF EXISTS "dorian.barrios";
+DROP USER IF EXISTS "jhonatan.ibarra";
+DROP USER IF EXISTS "jessica.cruz";
+DROP USER IF EXISTS "jessi.barona";
+
+CREATE USER "luis.hernandez" WITH PASSWORD '240492';
+CREATE USER "marco.ramirez" WITH PASSWORD 'qwerty123';
+CREATE USER "dorian.barrios" WITH PASSWORD '240065';
+CREATE USER "jhonatan.ibarra" WITH PASSWORD '240080';
+CREATE USER "jessica.cruz" WITH PASSWORD '240491';
+CREATE USER "jessi.barona" WITH PASSWORD '240490';
+
+-- Permisos directos al usuario sin rol (jessi.barona)
+GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO "jessi.barona";
+GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO "jessi.barona";
+
+-- Asignación de Roles a Cuentas
+GRANT superadmin TO "luis.hernandez";
+GRANT admin TO "marco.ramirez";
+GRANT support TO "dorian.barrios";
+GRANT seller TO "jhonatan.ibarra";
+GRANT seller TO "jessica.cruz";
+
+-- ----------------------------------------------------------------------------
+-- 4. TRIGGERS DE AUDITORÍA (tb_users) - CON SECURITY DEFINER
+-- ----------------------------------------------------------------------------
 CREATE OR REPLACE FUNCTION fn_trg_users_audit()
 RETURNS TRIGGER AS $$
 DECLARE
@@ -95,20 +149,17 @@ BEGIN
     END IF;
     RETURN NEW;
 END;
-$$ LANGUAGE plpgsql;
+$$ LANGUAGE plpgsql SECURITY DEFINER;
 
--- 2. Asignación del Trigger a la tabla tb_users
 DROP TRIGGER IF EXISTS trg_users_audit ON tb_users;
 CREATE TRIGGER trg_users_audit
 AFTER INSERT OR UPDATE OR DELETE ON tb_users
 FOR EACH ROW EXECUTE FUNCTION fn_trg_users_audit();
 
 
--- ==========================================
--- TRIGGERS PARA tb_products (PostgreSQL)
--- ==========================================
-
--- 1. Función manejadora de auditoría de productos
+-- ----------------------------------------------------------------------------
+-- 5. TRIGGERS DE AUDITORÍA (tb_products) - CON SECURITY DEFINER
+-- ----------------------------------------------------------------------------
 CREATE OR REPLACE FUNCTION fn_trg_products_audit()
 RETURNS TRIGGER AS $$
 DECLARE
@@ -119,17 +170,17 @@ BEGIN
     IF (TG_OP = 'INSERT') THEN
         v_op := 'Create';
         v_record_id := NEW.ID;
-        v_desc := CONCAT('Producto creado ID: ', NEW.ID, ', SKU: ', NEW.SKU, ', Nombre: ', NEW.name, ', Precio: ', NEW.current_price);
+        v_desc := CONCAT('Producto creado SKU: ', NEW.SKU, ', Nombre: ', NEW.name, ', Precio: ', NEW.current_price);
         
     ELSIF (TG_OP = 'UPDATE') THEN
         v_op := 'Update';
         v_record_id := NEW.ID;
-        v_desc := CONCAT('Producto actualizado ID: ', NEW.ID, ', SKU: ', NEW.SKU, ', Precio anterior: ', OLD.current_price, ', Precio nuevo: ', NEW.current_price);
+        v_desc := CONCAT('Producto actualizado SKU: ', NEW.SKU, ', Precio anterior: ', OLD.current_price, ', Precio nuevo: ', NEW.current_price);
         
     ELSIF (TG_OP = 'DELETE') THEN
         v_op := 'Delete';
         v_record_id := OLD.ID;
-        v_desc := CONCAT('Producto eliminado ID: ', OLD.ID, ', SKU: ', OLD.SKU, ', Nombre: ', OLD.name);
+        v_desc := CONCAT('Producto eliminado SKU: ', OLD.SKU, ', Nombre: ', OLD.name);
     END IF;
 
     INSERT INTO tb_logs (
@@ -156,110 +207,36 @@ BEGIN
     END IF;
     RETURN NEW;
 END;
-$$ LANGUAGE plpgsql;
+$$ LANGUAGE plpgsql SECURITY DEFINER;
 
--- 2. Asignación del Trigger a la tabla tb_products
 DROP TRIGGER IF EXISTS trg_products_audit ON tb_products;
 CREATE TRIGGER trg_products_audit
 AFTER INSERT OR UPDATE OR DELETE ON tb_products
 FOR EACH ROW EXECUTE FUNCTION fn_trg_products_audit();
 
-
--- ==========================================
--- VISTA DE TRAZABILIDAD DE USUARIOS (PostgreSQL)
--- ==========================================
-
+-- ----------------------------------------------------------------------------
+-- 6. VISTAS DE TRAZABILIDAD
+-- ----------------------------------------------------------------------------
 CREATE OR REPLACE VIEW vw_trazabilidad_usuarios AS
 SELECT 
-    u.ID AS id,
-    u.nick AS nick,
-    u.email AS email,
-    b.db_user AS inserted_by,
-    b.operation_description AS operation_description,
-    b.operation_date AS operation_date
-FROM tb_users u
-INNER JOIN tb_logs b 
-    ON b.table_name = 'tb_users' 
-   AND b.record_id = u.ID 
-   AND b.table_operation = 'Create';
-
-
-   -- ==========================================
--- VISTA DE TRAZABILIDAD DE PRODUCTOS (PostgreSQL)
--- ==========================================
+    l.ID AS log_id,
+    l.table_operation AS accion,
+    l.record_id AS usuario_afectado_id,
+    l.db_user AS ejecutado_por,
+    l.operation_date AS fecha_hora,
+    l.operation_description AS detalle
+FROM tb_logs l
+WHERE l.table_name = 'tb_users'
+ORDER BY l.operation_date DESC;
 
 CREATE OR REPLACE VIEW vw_trazabilidad_productos AS
 SELECT 
-    p.ID AS id,
-    p.SKU AS sku,
-    p.name AS product_name,
-    p.description AS description,
-    p.current_price AS price,
-    p.current_stock AS stock,
-    b.db_user AS inserted_by,
-    b.operation_description AS operation_description,
-    b.operation_date AS operation_date
-FROM tb_products p
-INNER JOIN tb_logs b 
-    ON b.table_name = 'tb_products' 
-   AND b.record_id = p.ID 
-   AND b.table_operation = 'Create';
-
-
--- ==========================================
--- ROLES Y PERMISOS DE E-COMMERCE (PostgreSQL)
--- ==========================================
-
--- 1. Eliminación y creación limpia de los 8 roles del sistema
-DROP ROLE IF EXISTS superadmin, admin, seller, buyer, guest, support, common, user_not_registered;
-
-CREATE ROLE superadmin;
-CREATE ROLE admin;
-CREATE ROLE seller;
-CREATE ROLE buyer;
-CREATE ROLE guest;
-CREATE ROLE support;
-CREATE ROLE common;
-CREATE ROLE user_not_registered;
-
--- 2. Asignación de privilegios a los roles
-GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO superadmin;
-GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO admin;
-
-GRANT SELECT, INSERT, UPDATE ON tb_users TO support;
-GRANT SELECT, INSERT, UPDATE ON tb_products TO support;
-
-GRANT SELECT, INSERT, UPDATE ON tb_products TO seller;
-GRANT SELECT ON tb_products TO buyer, guest, common;
-
-
-
--- ==========================================
--- CREACIÓN DE USUARIOS (PLANTILLA PENDIENTE) Y ROLES (PostgreSQL)
--- ==========================================
-
--- 1. Limpieza preventiva de usuarios plantilla
-DROP USER IF EXISTS usr_superadmin;
-DROP USER IF EXISTS usr_admin;
-DROP USER IF EXISTS usr_seller1;
-DROP USER IF EXISTS usr_seller2;
-DROP USER IF EXISTS usr_support;
-DROP USER IF EXISTS usr_direct_perms;
-
--- 2. Creación de los 6 usuarios
-CREATE USER usr_superadmin WITH PASSWORD 'Password123!';
-CREATE USER usr_admin WITH PASSWORD 'Password123!';
-CREATE USER usr_seller1 WITH PASSWORD 'Password123!';
-CREATE USER usr_seller2 WITH PASSWORD 'Password123!';
-CREATE USER usr_support WITH PASSWORD 'Password123!';
-CREATE USER usr_direct_perms WITH PASSWORD 'Password123!'; -- Sin rol, solo permisos directos
-
--- 3. Asignación de permisos directos al usuario sin rol
-GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO usr_direct_perms;
-
--- 4. Asignación de roles a las cuentas
-GRANT superadmin TO usr_superadmin;
-GRANT admin TO usr_admin;
-GRANT seller TO usr_seller1;
-GRANT seller TO usr_seller2;
-GRANT support TO usr_support;
+    l.ID AS log_id,
+    l.table_operation AS accion,
+    l.record_id AS producto_afectado_id,
+    l.db_user AS ejecutado_por,
+    l.operation_date AS fecha_hora,
+    l.operation_description AS detalle
+FROM tb_logs l
+WHERE l.table_name = 'tb_products'
+ORDER BY l.operation_date DESC;
