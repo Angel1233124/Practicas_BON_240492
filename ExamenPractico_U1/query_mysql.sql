@@ -1,13 +1,9 @@
--- ============================================================================
--- SCRIPT OPTIMIZADO DE MYSQL 8.0 (ENTORNO: LUIS HERNÁNDEZ - 240492)
--- Base de Datos: db_test_7b
--- ============================================================================
 
 CREATE DATABASE IF NOT EXISTS db_test_7b;
 USE db_test_7b;
 
 -- ----------------------------------------------------------------------------
--- 1. ESTRUCTURA DE TABLAS (DDL)
+-- 1. ESTRUCTURA DE TABLAS 
 -- ----------------------------------------------------------------------------
 DROP TABLE IF EXISTS tb_logs;
 DROP TABLE IF EXISTS tb_products;
@@ -62,20 +58,16 @@ CREATE ROLE support;
 CREATE ROLE common;
 CREATE ROLE user_not_registered;
 
--- Asignación de Privilegios a Roles
--- Superadmin: Acceso Global a todo el Servidor (*.*)
+
 GRANT ALL PRIVILEGES ON *.* TO superadmin WITH GRANT OPTION;
 
--- Admin: Acceso Completo a la Base de Datos del Proyecto (db_test_7b.*)
 GRANT ALL PRIVILEGES ON db_test_7b.* TO admin;
 
--- Demás roles operativos
 GRANT SELECT, INSERT, UPDATE ON db_test_7b.tb_users TO support;
 GRANT SELECT, INSERT, UPDATE ON db_test_7b.tb_products TO support;
 GRANT SELECT, INSERT, UPDATE ON db_test_7b.tb_products TO seller;
 GRANT SELECT ON db_test_7b.tb_products TO buyer, guest, common;
 
--- Creación de Cuentas de Usuario actualizadas
 DROP USER IF EXISTS 'luis.hernandez'@'%';
 DROP USER IF EXISTS 'marco.ramirez'@'%';
 DROP USER IF EXISTS 'dorian.barrios'@'%';
@@ -90,10 +82,8 @@ CREATE USER 'jhonatan.ibarra'@'%' IDENTIFIED BY '240080';
 CREATE USER 'jessica.cruz'@'%' IDENTIFIED BY '240491';
 CREATE USER 'jessi.barona'@'%' IDENTIFIED BY '240490';
 
--- Permisos directos al usuario sin rol (jessie.barona)
 GRANT SELECT, INSERT, UPDATE, DELETE ON db_test_7b.* TO 'jessi.barona'@'%';
 
--- Asignación de Roles a Cuentas
 GRANT superadmin TO 'luis.hernandez'@'%';
 GRANT admin TO 'marco.ramirez'@'%';
 GRANT support TO 'dorian.barrios'@'%';
@@ -242,71 +232,4 @@ FROM tb_logs l
 WHERE l.table_name = 'tb_products'
 ORDER BY l.operation_date DESC;
 
-
-
-
-
-
-
-
--- 1.1 Conectado como 'usr_superadmin' (Root): Insertar 3 usuarios
-INSERT INTO tb_users (email, nick, password) VALUES
-('root_usr1@example.com', 'root_usr1', 'Pass123!'),
-('root_usr2@example.com', 'root_usr2', 'Pass123!'),
-('root_usr3@example.com', 'root_usr3', 'Pass123!');
-
--- 1.2 Conectado como 'usr_direct_perms' (Sin Rol): Insertar 3 usuarios
-INSERT INTO tb_users (email, nick, password) VALUES
-('norole_usr1@example.com', 'norole_usr1', 'Pass123!'),
-('norole_usr2@example.com', 'norole_usr2', 'Pass123!'),
-('norole_usr3@example.com', 'norole_usr3', 'Pass123!');
-
--- 1.3 Conectado como 'usr_support' (Support): Insertar 3 usuarios
-INSERT INTO tb_users (email, nick, password) VALUES
-('supp_usr1@example.com', 'supp_usr1', 'Pass123!'),
-('supp_usr2@example.com', 'supp_usr2', 'Pass123!'),
-('supp_usr3@example.com', 'supp_usr3', 'Pass123!');
-
-
--- 2.1 Conectado como 'usr_superadmin' (Root): Editar 1 y Eliminar 1
-UPDATE tb_users SET email = 'root_usr1_edited@example.com' WHERE nick = 'root_usr1';
-DELETE FROM tb_users WHERE nick = 'root_usr2';
-
--- 2.2 Conectado como 'usr_direct_perms' (Sin Rol): Editar 1 y Eliminar 1
-UPDATE tb_users SET email = 'norole_usr1_edited@example.com' WHERE nick = 'norole_usr1';
-DELETE FROM tb_users WHERE nick = 'norole_usr2';
-
--- 2.3 Conectado como 'usr_support' (Support): Editar 1 y Eliminar 1
-UPDATE tb_users SET email = 'supp_usr1_edited@example.com' WHERE nick = 'supp_usr1';
-DELETE FROM tb_users WHERE nick = 'supp_usr2';
-
-
--- 3.1 Conectado como 'usr_superadmin' (Root): Insertar 2 productos
-INSERT INTO tb_products (SKU, name, description, current_price, current_stock) VALUES
-('SKU-ROOT-001', 'Laptop Pro 15', 'Laptop de alto rendimiento', 25000.00, 10),
-('SKU-ROOT-002', 'Monitor 4K 27', 'Monitor UHD IPS 144Hz', 8500.00, 15);
-
--- 3.2 Conectado como 'usr_seller1' (Seller 1): Insertar 5 productos
-INSERT INTO tb_products (SKU, name, description, current_price, current_stock) VALUES
-('SKU-SELL1-001', 'Teclado Mecánico RGB', 'Teclado switch blue', 1200.00, 50),
-('SKU-SELL1-002', 'Mouse Inalámbrico', 'Sensor óptico 16000 DPI', 850.00, 40),
-('SKU-SELL1-003', 'Audífonos Gamer 7.1', 'Cancelación de ruido', 1500.00, 30),
-('SKU-SELL1-004', 'Mousepad XL', 'Superficie de tela 90x40cm', 350.00, 100),
-('SKU-SELL1-005', 'Silla Ergonómica', 'Silla de oficina reclinable', 4200.00, 8);
-
--- 3.3 Conectado como 'usr_seller2' (Seller 2): Carga masiva de 5,000 productos (CSV)
--- En PostgreSQL:
-COPY tb_products(SKU, name, description, current_price, current_stock)
-FROM '/ruta/al/archivo/productos_5000.csv' DELIMITER ',' CSV HEADER;
-
--- En MySQL:
-LOAD DATA INFILE '/var/lib/mysql-files/productos_5000.csv'
-INTO TABLE tb_products
-FIELDS TERMINATED BY ',' ENCLOSED BY '"' LINES TERMINATED BY '\n' IGNORE 1 LINES
-(SKU, name, description, current_price, current_stock);
-
-
--- Consultar los eventos generados en los logs
-SELECT * FROM vw_trazabilidad_usuarios ORDER BY id DESC;
-SELECT * FROM vw_trazabilidad_productos ORDER BY id DESC LIMIT 20;
 

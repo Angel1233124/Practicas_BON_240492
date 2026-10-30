@@ -1,3 +1,5 @@
+container_name: ExamenPractico_240492
+
 services:
   # ==========================================
   # SERVICIO 1: Base de Datos PostgreSQL
