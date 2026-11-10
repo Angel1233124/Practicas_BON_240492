@@ -1406,11 +1406,9 @@ CREATE TABLE `tbd_carts_items` (
   `quantity` int unsigned NOT NULL DEFAULT '1',
   `creation_date` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`cart_ID`,`provider_ID`,`product_ID`),
-  KEY `provider_ID` (`provider_ID`),
-  KEY `product_ID` (`product_ID`),
+  KEY `idx_cart_item_provider_product` (`provider_ID`,`product_ID`),
   CONSTRAINT `tbd_carts_items_ibfk_1` FOREIGN KEY (`cart_ID`) REFERENCES `tb_carts` (`ID`),
-  CONSTRAINT `tbd_carts_items_ibfk_2` FOREIGN KEY (`provider_ID`) REFERENCES `tbd_products_users_providers` (`user_ID`),
-  CONSTRAINT `tbd_carts_items_ibfk_3` FOREIGN KEY (`product_ID`) REFERENCES `tbd_products_users_providers` (`product_ID`),
+  CONSTRAINT `tbd_carts_items_ibfk_2` FOREIGN KEY (`provider_ID`,`product_ID`) REFERENCES `tbd_products_users_providers` (`user_ID`,`product_ID`),
   CONSTRAINT `chk_cart_quantity` CHECK ((`quantity` > 0))
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
@@ -1558,11 +1556,9 @@ CREATE TABLE `tbd_order_items` (
   `creation_date` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`ID`),
   KEY `seller_order_ID` (`seller_order_ID`),
-  KEY `product_ID` (`product_ID`),
-  KEY `provider_ID` (`provider_ID`),
+  KEY `idx_order_item_provider_product` (`provider_ID`,`product_ID`),
   CONSTRAINT `tbd_order_items_ibfk_1` FOREIGN KEY (`seller_order_ID`) REFERENCES `tb_buyer_orders` (`ID`),
-  CONSTRAINT `tbd_order_items_ibfk_2` FOREIGN KEY (`product_ID`) REFERENCES `tbd_products_users_providers` (`product_ID`),
-  CONSTRAINT `tbd_order_items_ibfk_3` FOREIGN KEY (`provider_ID`) REFERENCES `tbd_products_users_providers` (`user_ID`),
+  CONSTRAINT `tbd_order_items_ibfk_2` FOREIGN KEY (`provider_ID`,`product_ID`) REFERENCES `tbd_products_users_providers` (`user_ID`,`product_ID`),
   CONSTRAINT `tbd_order_items_chk_1` CHECK ((`quantity` > 0)),
   CONSTRAINT `tbd_order_items_chk_2` CHECK ((`unit_price` >= 0))
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
