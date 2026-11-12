@@ -4,8 +4,8 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).parent
-CATALOG = ROOT / ".archify" / "erd-respaldo-20261022" / "catalog.json"
-MODEL = ROOT / ".archify" / "erd-respaldo-20261022" / "candidate.json"
+CATALOG = ROOT / ".archify" / "erd-respaldo-final" / "catalog.json"
+MODEL = ROOT / ".archify" / "erd-respaldo-final" / "candidate.json"
 OUTPUT = ROOT / "diccionario_datos.md"
 
 
@@ -58,7 +58,7 @@ for table in tables:
 lines = [
     "# Diccionario de datos — `db_test_7b`", "",
     "## Alcance y procedencia", "",
-    "Esquema derivado del catálogo Archify generado desde `Respaldos/respaldo 22-10.sql` (MySQL 8.0.36). Los conteos representan las tuplas INSERT del respaldo, no una consulta en vivo. Tipos, longitudes, nulabilidad, defaults y claves provienen del DDL; las descripciones de negocio se infieren de nombres y relaciones cuando no hay comentarios SQL.", "",
+    "Esquema derivado del catálogo Archify generado desde `Respaldos/Pratcica_3_finish.sql` (MySQL 8.0.36). Los conteos representan las tuplas INSERT del respaldo, no una consulta en vivo. Tipos, longitudes, nulabilidad, defaults y claves provienen del DDL; las descripciones de negocio se infieren de nombres y relaciones cuando no hay comentarios SQL.", "",
     "## Resumen", "",
     f"- Tablas: {len(tables)}; columnas: {sum(len(t['columns']) for t in tables)}; claves foráneas: {sum(len(t['foreign_keys']) for t in tables)}.", "",
 ]

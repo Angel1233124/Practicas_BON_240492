@@ -5,7 +5,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).parent
-MODEL_PATH = ROOT / ".archify/erd-respaldo-20261022/candidate.json"
+MODEL_PATH = ROOT / ".archify/erd-respaldo-final/candidate.json"
 DICT_PATH = ROOT / "diccionario_datos.md"
 OUT_PATH = ROOT / "archify-output/modelo-eer.html"
 
@@ -23,7 +23,7 @@ for line in dictionary.splitlines():
         field_name = cells[1].strip("`")
         descriptions[(table_name, field_name)] = cells[5]
 
-catalog_path = ROOT / ".archify/erd-respaldo-20261022/catalog.json"
+catalog_path = ROOT / ".archify/erd-respaldo-final/catalog.json"
 catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
 catalog_tables = {table["name"]: table for table in catalog["tables"]}
 

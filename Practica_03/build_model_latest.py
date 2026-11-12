@@ -1,6 +1,6 @@
 ﻿import re,json,pathlib,collections
-src=pathlib.Path('Respaldos/respaldo 22-10.sql'); s=src.read_text(encoding='utf-8')
-out=pathlib.Path('.archify/erd-respaldo-20261022');out.mkdir(parents=True,exist_ok=True)
+src=pathlib.Path('Respaldos/Pratcica_3_finish.sql'); s=src.read_text(encoding='utf-8')
+out=pathlib.Path('.archify/erd-respaldo-final');out.mkdir(parents=True,exist_ok=True)
 def parts(x):
  a=[]; st=0; d=0; q=''; i=0
  while i<len(x):
@@ -90,10 +90,10 @@ for i,(sn,f) in enumerate(fks,1):
  rels.append(dict(id=f'r{i:03}',from_=ids[sn],to=ids[f['target']],label=f['name'],fromCardinality='one' if one else 'many',toCardinality='one',fromOptional=optional,identifying=set(f['columns']).issubset(set(t['primary_key_columns']))))
 for r in rels:
   if 'from_' in r:r['from']=r.pop('from_')
-candidate=dict(schema_version=1,diagram_type='erd',meta=dict(title='Modelo EER Â· db_test_7b',subtitle='MySQL 8.0.42 Â· filas INSERT del respaldo',locale='es',output='archify-output/modelo-eer.html',quality_profile='standard'),layout=dict(mode='grid',gapX=100,gapY=60,entityW=270,rowH=22),entities=entities,relationships=rels)
+candidate=dict(schema_version=1,diagram_type='erd',meta=dict(title='Modelo EER Â· db_test_7b',subtitle='MySQL 8.0.36 Â· filas INSERT del respaldo definitivo',locale='es',output='archify-output/modelo-eer.html',quality_profile='standard'),layout=dict(mode='grid',gapX=100,gapY=60,entityW=270,rowH=22),entities=entities,relationships=rels)
 (out/'candidate.json').write_text(json.dumps(candidate,ensure_ascii=False,indent=2),encoding='utf-8')
 views=sorted(set(re.findall(r'CREATE\s+(?:ALGORITHM\s*=\s*\w+\s+)?VIEW\s+`([^`]+)`',s,re.I)))
-catalog=dict(source_file=str(src),mysql_client='8.0.42',server_version='8.0.42',database='db_test_7b',tables=list(db.values()),views=views,routines=[],triggers=[],sequences=[],relationships=rels,count_basis='Suma sintÃ¡ctica de tuplas INSERT por tabla; estado del respaldo al exportarse, no consulta a servidor restaurado.')
+catalog=dict(source_file=str(src),mysql_client='8.0.36',server_version='8.0.36',database='db_test_7b',tables=list(db.values()),views=views,routines=[],triggers=[],sequences=[],relationships=rels,count_basis='Suma sintÃ¡ctica de tuplas INSERT por tabla; estado del respaldo al exportarse, no consulta a servidor restaurado.')
 (out/'catalog.json').write_text(json.dumps(catalog,ensure_ascii=False,indent=2),encoding='utf-8')
 totalrows=sum(counts[n] for n in db)
 report=['# Informe tÃ©cnico EER â€” `db_test_7b`','',f'Archivo fuente: `{src}` ({src.stat().st_size:,} bytes, {len(s.splitlines()):,} lÃ­neas).','Fecha de ejecuciÃ³n: 2026-10-15. Fuente Ãºnica: respaldo SQL completo.','Motor/versiÃ³n: MySQL Community Server 8.0.42; tablas InnoDB. Juego de caracteres/collation por tabla: consta en las definiciones `CREATE TABLE` del catÃ¡logo JSON.','', '## Resumen','',f'- Tablas: {len(db)}; columnas: {sum(len(t["columns"]) for t in db.values())}; claves primarias: {sum(bool(t["primary_key_columns"]) for t in db.values())}; claves forÃ¡neas: {len(fks)}; Ã­ndices/keys declarados: {sum(len(t["keys"]) for t in db.values())}.','- Relaciones confirmadas por FK: 7; relaciones inferidas aÃ±adidas: 0.','- Vistas: '+', '.join('`'+v+'`' for v in views)+'. Sin procedimientos, funciones, triggers ni secuencias detectados. No se encontraron CHECK.','- No hay sentencias de modificaciÃ³n de los datos (UPDATE/DELETE/TRUNCATE) fuera de la carga INSERT; se recrean objetos con DROP/CREATE. El archivo usa `FOREIGN_KEY_CHECKS=0` durante la carga.','- Total sumado de filas incluidas en INSERT: '+f'{totalrows:,}'+'. Es una suma homogÃ©nea de filas del respaldo; no certifica el estado de una instancia restaurada ni conteos actuales posteriores.','- El total de vistas indicado cubre objetos de aplicaciÃ³n; las referencias internas `mysql.role_edges` en dos vistas no son tablas de este respaldo ni se representan como entidad.','', '## Inventario de entidades','', '| ID | Tabla | Columnas | PK | FK salientes | FK entrantes | Filas INSERT | Estado |','|---|---|---:|---:|---:|---:|---:|---|']

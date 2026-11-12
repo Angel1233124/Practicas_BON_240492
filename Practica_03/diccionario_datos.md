@@ -2,11 +2,11 @@
 
 ## Alcance y procedencia
 
-Esquema derivado del catálogo Archify generado desde `Respaldos/respaldo 22-10.sql` (MySQL 8.0.36). Los conteos representan las tuplas INSERT del respaldo, no una consulta en vivo. Tipos, longitudes, nulabilidad, defaults y claves provienen del DDL; las descripciones de negocio se infieren de nombres y relaciones cuando no hay comentarios SQL.
+Esquema derivado del catálogo Archify generado desde `Respaldos/Pratcica_3_finish.sql` (MySQL 8.0.36). Los conteos representan las tuplas INSERT del respaldo, no una consulta en vivo. Tipos, longitudes, nulabilidad, defaults y claves provienen del DDL; las descripciones de negocio se infieren de nombres y relaciones cuando no hay comentarios SQL.
 
 ## Resumen
 
-- Tablas: 15; columnas: 112; claves foráneas: 19.
+- Tablas: 26; columnas: 202; claves foráneas: 34.
 
 ## `tb_buyer_orders`
 
@@ -37,7 +37,7 @@ Esquema derivado del catálogo Archify generado desde `Respaldos/respaldo 22-10.
 - Registros en el respaldo: **0** (tuplas INSERT).
 - Frecuencia estimada: Escritura operativa con lecturas de seguimiento.
 - Relaciones explícitas (FK salientes): `user_ID` → `tb_users` (`ID`)
-- Linaje entrante: `tbd_carts_items` (cart_ID)
+- Linaje entrante: `tbd_cart_items` (cart_ID)
 
 | Tabla | Nombre del Campo | Tipo de Dato exacto | Longitud / Precisión | Restricciones | Descripción detallada y funcional | Valores permitidos o Enumerados |
 |---|---|---|---|---|---|---|
@@ -53,7 +53,7 @@ Esquema derivado del catálogo Archify generado desde `Respaldos/respaldo 22-10.
 
 ### Metadatos de Rendimiento y Volumen
 
-- Registros en el respaldo: **9,643** (tuplas INSERT).
+- Registros en el respaldo: **132,663** (tuplas INSERT).
 - Frecuencia estimada: Escritura operativa con lecturas de seguimiento.
 - Relaciones explícitas (FK salientes): Ninguna.
 - Linaje entrante: Ninguna FK declarada.
@@ -68,13 +68,150 @@ Esquema derivado del catálogo Archify generado desde `Respaldos/respaldo 22-10.
 | `tb_logs` | `operation_description` | `TEXT` | — | NOT NULL | Texto descriptivo asociado al registro. | — |
 | `tb_logs` | `operation_status` | `BIT(1)` | `1` | NULL; DEFAULT b'1' | Estado operativo o indicador de vigencia del registro. | — |
 
-**Índices y reglas adicionales:** `PRIMARY KEY (`ID`)`; `KEY `idx_logs_tabla_operacion` (`table_name`,`table_operation`)`.
+**Índices y reglas adicionales:** `PRIMARY KEY (`ID`)`; `KEY `idx_logs_tabla_operacion` (`table_name`,`table_operation`)`; `KEY `idx_logs_table_op` (`table_name`,`table_operation`)`.
+
+## `tb_order_cancellations`
+
+### Metadatos de Rendimiento y Volumen
+
+- Registros en el respaldo: **0** (tuplas INSERT).
+- Frecuencia estimada: Lectura alta; escrituras ocasionales de administración/catálogo.
+- Relaciones explícitas (FK salientes): `order_ID` → `tb_orders` (`ID`); `requested_by` → `tb_users` (`ID`)
+- Linaje entrante: `tbd_cancellation_items` (cancellation_ID)
+
+| Tabla | Nombre del Campo | Tipo de Dato exacto | Longitud / Precisión | Restricciones | Descripción detallada y funcional | Valores permitidos o Enumerados |
+|---|---|---|---|---|---|---|
+| `tb_order_cancellations` | `ID` | `BIGINT UNSIGNED` | — | PK; NOT NULL; AUTO_INCREMENT | Identificador único del registro. | — |
+| `tb_order_cancellations` | `order_ID` | `INT UNSIGNED` | — | FK; UNIQUE; NOT NULL | Referencia al registro relacionado (order). | — |
+| `tb_order_cancellations` | `requested_by` | `INT` | — | FK; UNIQUE; NOT NULL | Atributo de negocio `requested_by` de `tb_order_cancellations`, usado para describir o gestionar el registro. | — |
+| `tb_order_cancellations` | `reason` | `VARCHAR(500)` | `500` | NOT NULL | Atributo de negocio `reason` de `tb_order_cancellations`, usado para describir o gestionar el registro. | — |
+| `tb_order_cancellations` | `cancellation_status` | `ENUM('REQUESTED','APPROVED','REJECTED','COMPLETED')` | `'REQUESTED','APPROVED','REJECTED','COMPLETED'` | NOT NULL; DEFAULT 'Requested' | Estado operativo o indicador de vigencia del registro. | ENUM: REQUESTED, APPROVED, REJECTED, COMPLETED |
+| `tb_order_cancellations` | `created_at` | `DATETIME` | — | NOT NULL; DEFAULT CURRENT_TIMESTAMP | Atributo de negocio `created_at` de `tb_order_cancellations`, usado para describir o gestionar el registro. | — |
+| `tb_order_cancellations` | `updated_at` | `DATETIME` | — | NOT NULL; DEFAULT CURRENT_TIMESTAMP | Marca temporal para ordenar, auditar o controlar el ciclo de vida del registro. | — |
+
+**Índices y reglas adicionales:** `PRIMARY KEY (`ID`)`; `KEY `idx_cancellations_order` (`order_ID`)`; `KEY `idx_cancellations_user` (`requested_by`)`.
+
+## `tb_orders`
+
+### Metadatos de Rendimiento y Volumen
+
+- Registros en el respaldo: **0** (tuplas INSERT).
+- Frecuencia estimada: Lectura alta; escrituras ocasionales de administración/catálogo.
+- Relaciones explícitas (FK salientes): `shipping_address_ID` → `tb_user_addresses` (`ID`); `buyer_ID` → `tb_users` (`ID`)
+- Linaje entrante: `tb_order_cancellations` (order_ID); `tb_payments` (order_ID); `tb_returns` (order_ID); `tb_shipments` (order_ID)
+
+| Tabla | Nombre del Campo | Tipo de Dato exacto | Longitud / Precisión | Restricciones | Descripción detallada y funcional | Valores permitidos o Enumerados |
+|---|---|---|---|---|---|---|
+| `tb_orders` | `ID` | `INT UNSIGNED` | — | PK; NOT NULL; AUTO_INCREMENT | Identificador único del registro. | — |
+| `tb_orders` | `buyer_ID` | `INT` | — | FK; UNIQUE; NOT NULL | Referencia al registro relacionado (buyer). | — |
+| `tb_orders` | `shipping_address_ID` | `BIGINT UNSIGNED` | — | FK; UNIQUE; NULL; DEFAULT NULL | Referencia al registro relacionado (shipping_address). | — |
+| `tb_orders` | `subtotal` | `DECIMAL(12,2)` | `12,2` | NOT NULL; DEFAULT '0.00' | Importe monetario usado para calcular el precio, costo o total de la operación. | — |
+| `tb_orders` | `shipping_cost` | `DECIMAL(12,2)` | `12,2` | NOT NULL; DEFAULT '0.00' | Importe monetario usado para calcular el precio, costo o total de la operación. | — |
+| `tb_orders` | `order_status` | `ENUM('PENDING','PAID','PROCESSING','SHIPPED','DELIVERED','CANCELED','RETURNED')` | `'PENDING','PAID','PROCESSING','SHIPPED','DELIVERED','CANCELED','RETURNED'` | NOT NULL; DEFAULT 'Pending' | Estado operativo o indicador de vigencia del registro. | ENUM: PENDING, PAID, PROCESSING, SHIPPED, DELIVERED, CANCELED, RETURNED |
+| `tb_orders` | `created_at` | `DATETIME` | — | UNIQUE; NOT NULL; DEFAULT CURRENT_TIMESTAMP | Atributo de negocio `created_at` de `tb_orders`, usado para describir o gestionar el registro. | — |
+| `tb_orders` | `updated_at` | `DATETIME` | — | NOT NULL; DEFAULT CURRENT_TIMESTAMP | Marca temporal para ordenar, auditar o controlar el ciclo de vida del registro. | — |
+
+**Índices y reglas adicionales:** `PRIMARY KEY (`ID`)`; `KEY `idx_orders_buyer_created` (`buyer_ID`,`created_at`)`; `KEY `idx_orders_address` (`shipping_address_ID`)`; `CONSTRAINT `chk_orders_amounts` CHECK (((`subtotal` >= 0) and (`shipping_cost` >= 0)))`.
+
+## `tb_payment_methods`
+
+### Metadatos de Rendimiento y Volumen
+
+- Registros en el respaldo: **0** (tuplas INSERT).
+- Frecuencia estimada: Lectura alta; escrituras ocasionales de administración/catálogo.
+- Relaciones explícitas (FK salientes): Ninguna.
+- Linaje entrante: `tb_payments` (payment_method_ID)
+
+| Tabla | Nombre del Campo | Tipo de Dato exacto | Longitud / Precisión | Restricciones | Descripción detallada y funcional | Valores permitidos o Enumerados |
+|---|---|---|---|---|---|---|
+| `tb_payment_methods` | `ID` | `INT UNSIGNED` | — | PK; NOT NULL; AUTO_INCREMENT | Identificador único del registro. | — |
+| `tb_payment_methods` | `code` | `VARCHAR(40)` | `40` | UNIQUE; NOT NULL | Atributo de negocio `code` de `tb_payment_methods`, usado para describir o gestionar el registro. | — |
+| `tb_payment_methods` | `name` | `VARCHAR(100)` | `100` | NOT NULL | Nombre legible usado para identificar el registro en la aplicación. | — |
+| `tb_payment_methods` | `description` | `VARCHAR(500)` | `500` | NULL; DEFAULT NULL | Texto descriptivo asociado al registro. | — |
+| `tb_payment_methods` | `is_active` | `TINYINT(1)` | `1` | UNIQUE; NOT NULL; DEFAULT '1' | Atributo de negocio `is_active` de `tb_payment_methods`, usado para describir o gestionar el registro. | — |
+| `tb_payment_methods` | `created_at` | `DATETIME` | — | NOT NULL; DEFAULT CURRENT_TIMESTAMP | Atributo de negocio `created_at` de `tb_payment_methods`, usado para describir o gestionar el registro. | — |
+| `tb_payment_methods` | `updated_at` | `DATETIME` | — | NOT NULL; DEFAULT CURRENT_TIMESTAMP | Marca temporal para ordenar, auditar o controlar el ciclo de vida del registro. | — |
+
+**Índices y reglas adicionales:** `PRIMARY KEY (`ID`)`; `UNIQUE KEY `uk_payment_methods_code` (`code`)`; `KEY `idx_payment_methods_active` (`is_active`)`.
+
+## `tb_payment_transaction`
+
+### Metadatos de Rendimiento y Volumen
+
+- Registros en el respaldo: **0** (tuplas INSERT).
+- Frecuencia estimada: Lectura alta; escrituras ocasionales de administración/catálogo.
+- Relaciones explícitas (FK salientes): `payment_ID` → `tb_payments` (`ID`)
+- Linaje entrante: Ninguna FK declarada.
+
+| Tabla | Nombre del Campo | Tipo de Dato exacto | Longitud / Precisión | Restricciones | Descripción detallada y funcional | Valores permitidos o Enumerados |
+|---|---|---|---|---|---|---|
+| `tb_payment_transaction` | `ID` | `BIGINT UNSIGNED` | — | PK; NOT NULL; AUTO_INCREMENT | Identificador único del registro. | — |
+| `tb_payment_transaction` | `payment_ID` | `BIGINT UNSIGNED` | — | FK; UNIQUE; NOT NULL | Referencia al registro relacionado (payment). | — |
+| `tb_payment_transaction` | `transaction_ref` | `VARCHAR(150)` | `150` | UNIQUE; NOT NULL | Atributo de negocio `transaction_ref` de `tb_payment_transaction`, usado para describir o gestionar el registro. | — |
+| `tb_payment_transaction` | `transaction_type` | `ENUM('AUTHORIZE','CAPTURE','VOID','CHARGE','REFUND')` | `'AUTHORIZE','CAPTURE','VOID','CHARGE','REFUND'` | NOT NULL | Atributo de negocio `transaction_type` de `tb_payment_transaction`, usado para describir o gestionar el registro. | ENUM: AUTHORIZE, CAPTURE, VOID, CHARGE, REFUND |
+| `tb_payment_transaction` | `transaction_status` | `ENUM('PENDING','SUCCEEDED','FAILED')` | `'PENDING','SUCCEEDED','FAILED'` | NOT NULL; DEFAULT 'Pending' | Estado operativo o indicador de vigencia del registro. | ENUM: PENDING, SUCCEEDED, FAILED |
+| `tb_payment_transaction` | `amount` | `DECIMAL(12,2)` | `12,2` | NOT NULL | Importe monetario usado para calcular el precio, costo o total de la operación. | — |
+| `tb_payment_transaction` | `gateway` | `VARCHAR(80)` | `80` | NULL; DEFAULT NULL | Atributo de negocio `gateway` de `tb_payment_transaction`, usado para describir o gestionar el registro. | — |
+| `tb_payment_transaction` | `response_code` | `VARCHAR(80)` | `80` | NULL; DEFAULT NULL | Atributo de negocio `response_code` de `tb_payment_transaction`, usado para describir o gestionar el registro. | — |
+| `tb_payment_transaction` | `created_at` | `DATETIME` | — | UNIQUE; NOT NULL; DEFAULT CURRENT_TIMESTAMP | Atributo de negocio `created_at` de `tb_payment_transaction`, usado para describir o gestionar el registro. | — |
+| `tb_payment_transaction` | `updated_at` | `DATETIME` | — | NOT NULL; DEFAULT CURRENT_TIMESTAMP | Marca temporal para ordenar, auditar o controlar el ciclo de vida del registro. | — |
+
+**Índices y reglas adicionales:** `PRIMARY KEY (`ID`)`; `UNIQUE KEY `uk_payment_transaction_ref` (`transaction_ref`)`; `KEY `idx_payment_transaction_payment_date` (`payment_ID`,`created_at`)`; `CONSTRAINT `chk_payment_transaction_amount` CHECK ((`amount` >= 0))`.
+
+## `tb_payments`
+
+### Metadatos de Rendimiento y Volumen
+
+- Registros en el respaldo: **0** (tuplas INSERT).
+- Frecuencia estimada: Lectura alta; escrituras ocasionales de administración/catálogo.
+- Relaciones explícitas (FK salientes): `payment_method_ID` → `tb_payment_methods` (`ID`); `order_ID` → `tb_orders` (`ID`)
+- Linaje entrante: `tb_payment_transaction` (payment_ID); `tb_refunds` (payment_ID)
+
+| Tabla | Nombre del Campo | Tipo de Dato exacto | Longitud / Precisión | Restricciones | Descripción detallada y funcional | Valores permitidos o Enumerados |
+|---|---|---|---|---|---|---|
+| `tb_payments` | `ID` | `BIGINT UNSIGNED` | — | PK; NOT NULL; AUTO_INCREMENT | Identificador único del registro. | — |
+| `tb_payments` | `order_ID` | `INT UNSIGNED` | — | FK; UNIQUE; NOT NULL | Referencia al registro relacionado (order). | — |
+| `tb_payments` | `payment_method_ID` | `INT UNSIGNED` | — | FK; UNIQUE; NULL; DEFAULT NULL | Referencia al registro relacionado (payment_method). | — |
+| `tb_payments` | `amount` | `DECIMAL(12,2)` | `12,2` | NOT NULL | Importe monetario usado para calcular el precio, costo o total de la operación. | — |
+| `tb_payments` | `currency` | `CHAR(3)` | `3` | NOT NULL; DEFAULT 'MXN' | Atributo de negocio `currency` de `tb_payments`, usado para describir o gestionar el registro. | — |
+| `tb_payments` | `payment_status` | `ENUM('PENDING','AUTHORIZED','PAID','FAILED','PARTIALLYREFUNDED','REFUNDED')` | `'PENDING','AUTHORIZED','PAID','FAILED','PARTIALLYREFUNDED','REFUNDED'` | UNIQUE; NOT NULL; DEFAULT 'Pending' | Estado operativo o indicador de vigencia del registro. | ENUM: PENDING, AUTHORIZED, PAID, FAILED, PARTIALLYREFUNDED, REFUNDED |
+| `tb_payments` | `paid_at` | `DATETIME` | — | NULL; DEFAULT NULL | Atributo de negocio `paid_at` de `tb_payments`, usado para describir o gestionar el registro. | — |
+| `tb_payments` | `created_at` | `DATETIME` | — | UNIQUE; NOT NULL; DEFAULT CURRENT_TIMESTAMP | Atributo de negocio `created_at` de `tb_payments`, usado para describir o gestionar el registro. | — |
+| `tb_payments` | `updated_at` | `DATETIME` | — | NOT NULL; DEFAULT CURRENT_TIMESTAMP | Marca temporal para ordenar, auditar o controlar el ciclo de vida del registro. | — |
+
+**Índices y reglas adicionales:** `PRIMARY KEY (`ID`)`; `KEY `idx_payments_order` (`order_ID`)`; `KEY `idx_payments_method` (`payment_method_ID`)`; `KEY `idx_payments_status_created` (`payment_status`,`created_at`)`; `CONSTRAINT `chk_payments_amount` CHECK ((`amount` >= 0))`.
+
+## `tb_people`
+
+### Metadatos de Rendimiento y Volumen
+
+- Registros en el respaldo: **7,502** (tuplas INSERT).
+- Frecuencia estimada: Lectura alta; escrituras ocasionales de administración/catálogo.
+- Relaciones explícitas (FK salientes): `user_ID` → `tb_users` (`ID`)
+- Linaje entrante: Ninguna FK declarada.
+
+| Tabla | Nombre del Campo | Tipo de Dato exacto | Longitud / Precisión | Restricciones | Descripción detallada y funcional | Valores permitidos o Enumerados |
+|---|---|---|---|---|---|---|
+| `tb_people` | `person_ID` | `BIGINT` | — | PK; NOT NULL; AUTO_INCREMENT | Referencia al registro relacionado (person). | — |
+| `tb_people` | `user_ID` | `INT` | — | FK; UNIQUE; NULL; DEFAULT NULL | Referencia al registro relacionado (user). | — |
+| `tb_people` | `courtesy_title` | `VARCHAR(20)` | `20` | NULL; DEFAULT NULL | Nombre legible usado para identificar el registro en la aplicación. | — |
+| `tb_people` | `given_names` | `VARCHAR(150)` | `150` | NOT NULL | Nombre legible usado para identificar el registro en la aplicación. | — |
+| `tb_people` | `family_names` | `VARCHAR(150)` | `150` | NULL; DEFAULT NULL | Nombre legible usado para identificar el registro en la aplicación. | — |
+| `tb_people` | `birth_date` | `DATE` | — | NULL; DEFAULT NULL | Marca temporal para ordenar, auditar o controlar el ciclo de vida del registro. | — |
+| `tb_people` | `gender` | `ENUM('HOMBRE','MUJER','PREFIERO NO DECIRLO')` | `'HOMBRE','MUJER','PREFIERO NO DECIRLO'` | NOT NULL; DEFAULT 'Prefiero no decirlo' | Atributo de negocio `gender` de `tb_people`, usado para describir o gestionar el registro. | ENUM: HOMBRE, MUJER, PREFIERO NO DECIRLO |
+| `tb_people` | `country_code` | `CHAR(2)` | `2` | NULL; DEFAULT NULL | Atributo de negocio `country_code` de `tb_people`, usado para describir o gestionar el registro. | — |
+| `tb_people` | `phone` | `VARCHAR(25)` | `25` | NULL; DEFAULT NULL | Atributo de negocio `phone` de `tb_people`, usado para describir o gestionar el registro. | — |
+| `tb_people` | `status` | `BIT(1)` | `1` | NULL; DEFAULT b'1' | Estado operativo o indicador de vigencia del registro. | b'0'=Inactivo; b'1'=Activo (convención inferida) |
+| `tb_people` | `creation_date` | `DATETIME` | — | NULL; DEFAULT CURRENT_TIMESTAMP | Marca temporal para ordenar, auditar o controlar el ciclo de vida del registro. | — |
+| `tb_people` | `last_update` | `DATETIME` | — | NULL; DEFAULT CURRENT_TIMESTAMP | Marca temporal para ordenar, auditar o controlar el ciclo de vida del registro. | — |
+
+**Índices y reglas adicionales:** `PRIMARY KEY (`person_ID`)`; `UNIQUE KEY `user_ID` (`user_ID`)`.
 
 ## `tb_products`
 
 ### Metadatos de Rendimiento y Volumen
 
-- Registros en el respaldo: **5,008** (tuplas INSERT).
+- Registros en el respaldo: **7,008** (tuplas INSERT).
 - Frecuencia estimada: Lectura alta; escrituras ocasionales de administración/catálogo.
 - Relaciones explícitas (FK salientes): Ninguna.
 - Linaje entrante: `tbd_products_categories` (product_ID); `tbd_products_users_providers` (product_ID); `tbd_users_wishlist_products` (product_ID)
@@ -93,6 +230,73 @@ Esquema derivado del catálogo Archify generado desde `Respaldos/respaldo 22-10.
 
 **Índices y reglas adicionales:** `PRIMARY KEY (`ID`)`; `UNIQUE KEY `SKU` (`SKU`)`.
 
+## `tb_refunds`
+
+### Metadatos de Rendimiento y Volumen
+
+- Registros en el respaldo: **0** (tuplas INSERT).
+- Frecuencia estimada: Lectura alta; escrituras ocasionales de administración/catálogo.
+- Relaciones explícitas (FK salientes): `payment_ID` → `tb_payments` (`ID`); `return_ID` → `tb_returns` (`ID`)
+- Linaje entrante: Ninguna FK declarada.
+
+| Tabla | Nombre del Campo | Tipo de Dato exacto | Longitud / Precisión | Restricciones | Descripción detallada y funcional | Valores permitidos o Enumerados |
+|---|---|---|---|---|---|---|
+| `tb_refunds` | `ID` | `BIGINT UNSIGNED` | — | PK; NOT NULL; AUTO_INCREMENT | Identificador único del registro. | — |
+| `tb_refunds` | `payment_ID` | `BIGINT UNSIGNED` | — | FK; UNIQUE; NOT NULL | Referencia al registro relacionado (payment). | — |
+| `tb_refunds` | `return_ID` | `BIGINT UNSIGNED` | — | FK; UNIQUE; NULL; DEFAULT NULL | Referencia al registro relacionado (return). | — |
+| `tb_refunds` | `amount` | `DECIMAL(12,2)` | `12,2` | NOT NULL | Importe monetario usado para calcular el precio, costo o total de la operación. | — |
+| `tb_refunds` | `refund_status` | `ENUM('PENDING','PROCESSING','SUCCEEDED','FAILED')` | `'PENDING','PROCESSING','SUCCEEDED','FAILED'` | UNIQUE; NOT NULL; DEFAULT 'Pending' | Estado operativo o indicador de vigencia del registro. | ENUM: PENDING, PROCESSING, SUCCEEDED, FAILED |
+| `tb_refunds` | `reason` | `VARCHAR(500)` | `500` | NULL; DEFAULT NULL | Atributo de negocio `reason` de `tb_refunds`, usado para describir o gestionar el registro. | — |
+| `tb_refunds` | `refunded_at` | `DATETIME` | — | NULL; DEFAULT NULL | Atributo de negocio `refunded_at` de `tb_refunds`, usado para describir o gestionar el registro. | — |
+| `tb_refunds` | `created_at` | `DATETIME` | — | NOT NULL; DEFAULT CURRENT_TIMESTAMP | Atributo de negocio `created_at` de `tb_refunds`, usado para describir o gestionar el registro. | — |
+| `tb_refunds` | `updated_at` | `DATETIME` | — | NOT NULL; DEFAULT CURRENT_TIMESTAMP | Marca temporal para ordenar, auditar o controlar el ciclo de vida del registro. | — |
+
+**Índices y reglas adicionales:** `PRIMARY KEY (`ID`)`; `KEY `idx_refunds_payment` (`payment_ID`)`; `KEY `idx_refunds_return` (`return_ID`)`; `KEY `idx_refunds_status` (`refund_status`)`; `CONSTRAINT `chk_refunds_amount` CHECK ((`amount` > 0))`.
+
+## `tb_returns`
+
+### Metadatos de Rendimiento y Volumen
+
+- Registros en el respaldo: **0** (tuplas INSERT).
+- Frecuencia estimada: Lectura alta; escrituras ocasionales de administración/catálogo.
+- Relaciones explícitas (FK salientes): `order_ID` → `tb_orders` (`ID`); `requested_by` → `tb_users` (`ID`)
+- Linaje entrante: `tb_refunds` (return_ID); `tbd_return_items` (return_ID)
+
+| Tabla | Nombre del Campo | Tipo de Dato exacto | Longitud / Precisión | Restricciones | Descripción detallada y funcional | Valores permitidos o Enumerados |
+|---|---|---|---|---|---|---|
+| `tb_returns` | `ID` | `BIGINT UNSIGNED` | — | PK; NOT NULL; AUTO_INCREMENT | Identificador único del registro. | — |
+| `tb_returns` | `order_ID` | `INT UNSIGNED` | — | FK; UNIQUE; NOT NULL | Referencia al registro relacionado (order). | — |
+| `tb_returns` | `requested_by` | `INT` | — | FK; UNIQUE; NOT NULL | Atributo de negocio `requested_by` de `tb_returns`, usado para describir o gestionar el registro. | — |
+| `tb_returns` | `return_status` | `ENUM('REQUESTED','APPROVED','REJECTED','INTRANSIT','RECEIVED','COMPLETED')` | `'REQUESTED','APPROVED','REJECTED','INTRANSIT','RECEIVED','COMPLETED'` | UNIQUE; NOT NULL; DEFAULT 'Requested' | Estado operativo o indicador de vigencia del registro. | ENUM: REQUESTED, APPROVED, REJECTED, INTRANSIT, RECEIVED, COMPLETED |
+| `tb_returns` | `reason` | `VARCHAR(500)` | `500` | NOT NULL | Atributo de negocio `reason` de `tb_returns`, usado para describir o gestionar el registro. | — |
+| `tb_returns` | `created_at` | `DATETIME` | — | NOT NULL; DEFAULT CURRENT_TIMESTAMP | Atributo de negocio `created_at` de `tb_returns`, usado para describir o gestionar el registro. | — |
+| `tb_returns` | `updated_at` | `DATETIME` | — | NOT NULL; DEFAULT CURRENT_TIMESTAMP | Marca temporal para ordenar, auditar o controlar el ciclo de vida del registro. | — |
+
+**Índices y reglas adicionales:** `PRIMARY KEY (`ID`)`; `KEY `idx_returns_order` (`order_ID`)`; `KEY `idx_returns_user` (`requested_by`)`; `KEY `idx_returns_status` (`return_status`)`.
+
+## `tb_shipments`
+
+### Metadatos de Rendimiento y Volumen
+
+- Registros en el respaldo: **0** (tuplas INSERT).
+- Frecuencia estimada: Lectura alta; escrituras ocasionales de administración/catálogo.
+- Relaciones explícitas (FK salientes): `order_ID` → `tb_orders` (`ID`)
+- Linaje entrante: Ninguna FK declarada.
+
+| Tabla | Nombre del Campo | Tipo de Dato exacto | Longitud / Precisión | Restricciones | Descripción detallada y funcional | Valores permitidos o Enumerados |
+|---|---|---|---|---|---|---|
+| `tb_shipments` | `ID` | `BIGINT UNSIGNED` | — | PK; NOT NULL; AUTO_INCREMENT | Identificador único del registro. | — |
+| `tb_shipments` | `order_ID` | `INT UNSIGNED` | — | FK; UNIQUE; NOT NULL | Referencia al registro relacionado (order). | — |
+| `tb_shipments` | `carrier` | `VARCHAR(100)` | `100` | NULL; DEFAULT NULL | Atributo de negocio `carrier` de `tb_shipments`, usado para describir o gestionar el registro. | — |
+| `tb_shipments` | `tracking_number` | `VARCHAR(150)` | `150` | UNIQUE; NULL; DEFAULT NULL | Atributo de negocio `tracking_number` de `tb_shipments`, usado para describir o gestionar el registro. | — |
+| `tb_shipments` | `shipment_status` | `ENUM('PENDING','READY','INTRANSIT','DELIVERED','LOST','RETURNED')` | `'PENDING','READY','INTRANSIT','DELIVERED','LOST','RETURNED'` | UNIQUE; NOT NULL; DEFAULT 'Pending' | Estado operativo o indicador de vigencia del registro. | ENUM: PENDING, READY, INTRANSIT, DELIVERED, LOST, RETURNED |
+| `tb_shipments` | `shipped_at` | `DATETIME` | — | NULL; DEFAULT NULL | Atributo de negocio `shipped_at` de `tb_shipments`, usado para describir o gestionar el registro. | — |
+| `tb_shipments` | `delivered_at` | `DATETIME` | — | NULL; DEFAULT NULL | Atributo de negocio `delivered_at` de `tb_shipments`, usado para describir o gestionar el registro. | — |
+| `tb_shipments` | `created_at` | `DATETIME` | — | NOT NULL; DEFAULT CURRENT_TIMESTAMP | Atributo de negocio `created_at` de `tb_shipments`, usado para describir o gestionar el registro. | — |
+| `tb_shipments` | `updated_at` | `DATETIME` | — | NOT NULL; DEFAULT CURRENT_TIMESTAMP | Marca temporal para ordenar, auditar o controlar el ciclo de vida del registro. | — |
+
+**Índices y reglas adicionales:** `PRIMARY KEY (`ID`)`; `UNIQUE KEY `uk_shipments_tracking` (`tracking_number`)`; `KEY `idx_shipments_order` (`order_ID`)`; `KEY `idx_shipments_status` (`shipment_status`)`.
+
 ## `tb_user_addresses`
 
 ### Metadatos de Rendimiento y Volumen
@@ -100,7 +304,7 @@ Esquema derivado del catálogo Archify generado desde `Respaldos/respaldo 22-10.
 - Registros en el respaldo: **0** (tuplas INSERT).
 - Frecuencia estimada: Escritura operativa con lecturas de seguimiento.
 - Relaciones explícitas (FK salientes): `user_ID` → `tb_users` (`ID`)
-- Linaje entrante: `tbd_address_components` (address_ID)
+- Linaje entrante: `tb_orders` (shipping_address_ID); `tbd_address_components` (address_ID)
 
 | Tabla | Nombre del Campo | Tipo de Dato exacto | Longitud / Precisión | Restricciones | Descripción detallada y funcional | Valores permitidos o Enumerados |
 |---|---|---|---|---|---|---|
@@ -123,10 +327,10 @@ Esquema derivado del catálogo Archify generado desde `Respaldos/respaldo 22-10.
 
 ### Metadatos de Rendimiento y Volumen
 
-- Registros en el respaldo: **11** (tuplas INSERT).
+- Registros en el respaldo: **7,513** (tuplas INSERT).
 - Frecuencia estimada: Lectura alta; escrituras ocasionales de administración/catálogo.
 - Relaciones explícitas (FK salientes): Ninguna.
-- Linaje entrante: `tb_buyer_orders` (seller_ID); `tb_carts` (user_ID); `tb_user_addresses` (user_ID); `tbd_products_users_providers` (user_ID); `tbd_user_payment_methods` (user_ID); `tbd_users_wishlist_products` (user_ID)
+- Linaje entrante: `tb_buyer_orders` (seller_ID); `tb_carts` (user_ID); `tb_order_cancellations` (requested_by); `tb_orders` (buyer_ID); `tb_people` (user_ID); `tb_returns` (requested_by); `tb_user_addresses` (user_ID); `tbd_products_users_providers` (user_ID); `tbd_user_payment_methods` (user_ID); `tbd_users_wishlist_products` (user_ID)
 
 | Tabla | Nombre del Campo | Tipo de Dato exacto | Longitud / Precisión | Restricciones | Descripción detallada y funcional | Valores permitidos o Enumerados |
 |---|---|---|---|---|---|---|
@@ -204,24 +408,44 @@ Esquema derivado del catálogo Archify generado desde `Respaldos/respaldo 22-10.
 
 **Índices y reglas adicionales:** `PRIMARY KEY (`ID`)`; `UNIQUE KEY `uk_address_component` (`address_ID`,`ID`)`; `KEY `idx_address_parent` (`address_ID`,`address_sup_ID`)`.
 
-## `tbd_carts_items`
+## `tbd_cancellation_items`
 
 ### Metadatos de Rendimiento y Volumen
 
 - Registros en el respaldo: **0** (tuplas INSERT).
-- Frecuencia estimada: Escritura operativa con lecturas de seguimiento.
-- Relaciones explícitas (FK salientes): `cart_ID` → `tb_carts` (`ID`); `provider_ID` → `tbd_products_users_providers` (`user_ID`); `product_ID` → `tbd_products_users_providers` (`product_ID`)
+- Frecuencia estimada: Lectura alta; escrituras ocasionales de administración/catálogo.
+- Relaciones explícitas (FK salientes): `cancellation_ID` → `tb_order_cancellations` (`ID`); `order_item_ID` → `tbd_order_items` (`ID`)
 - Linaje entrante: Ninguna FK declarada.
 
 | Tabla | Nombre del Campo | Tipo de Dato exacto | Longitud / Precisión | Restricciones | Descripción detallada y funcional | Valores permitidos o Enumerados |
 |---|---|---|---|---|---|---|
-| `tbd_carts_items` | `cart_ID` | `INT UNSIGNED` | — | PK; FK; NOT NULL | Referencia al registro relacionado (cart). | — |
-| `tbd_carts_items` | `provider_ID` | `INT` | — | PK; FK; UNIQUE; NOT NULL | Referencia al registro relacionado (provider). | — |
-| `tbd_carts_items` | `product_ID` | `INT UNSIGNED` | — | PK; FK; UNIQUE; NOT NULL | Referencia al registro relacionado (product). | — |
-| `tbd_carts_items` | `quantity` | `INT UNSIGNED` | — | NOT NULL; DEFAULT '1' | Cantidad disponible o unidades asociadas a la operación. | — |
-| `tbd_carts_items` | `creation_date` | `DATETIME` | — | NOT NULL; DEFAULT CURRENT_TIMESTAMP | Marca temporal para ordenar, auditar o controlar el ciclo de vida del registro. | — |
+| `tbd_cancellation_items` | `cancellation_ID` | `BIGINT UNSIGNED` | — | PK; FK; NOT NULL | Referencia al registro relacionado (cancellation). | — |
+| `tbd_cancellation_items` | `order_item_ID` | `INT UNSIGNED` | — | PK; FK; UNIQUE; NOT NULL | Referencia al registro relacionado (order_item). | — |
+| `tbd_cancellation_items` | `quantity` | `INT UNSIGNED` | — | NOT NULL | Cantidad disponible o unidades asociadas a la operación. | — |
+| `tbd_cancellation_items` | `created_at` | `DATETIME` | — | NOT NULL; DEFAULT CURRENT_TIMESTAMP | Atributo de negocio `created_at` de `tbd_cancellation_items`, usado para describir o gestionar el registro. | — |
+| `tbd_cancellation_items` | `updated_at` | `DATETIME` | — | NOT NULL; DEFAULT CURRENT_TIMESTAMP | Marca temporal para ordenar, auditar o controlar el ciclo de vida del registro. | — |
 
-**Índices y reglas adicionales:** `PRIMARY KEY (`cart_ID`,`provider_ID`,`product_ID`)`; `KEY `provider_ID` (`provider_ID`)`; `KEY `product_ID` (`product_ID`)`; `CONSTRAINT `chk_cart_quantity` CHECK ((`quantity` > 0))`.
+**Índices y reglas adicionales:** `PRIMARY KEY (`cancellation_ID`,`order_item_ID`)`; `KEY `idx_cancellation_items_order_item` (`order_item_ID`)`; `CONSTRAINT `chk_cancellation_items_quantity` CHECK ((`quantity` > 0))`.
+
+## `tbd_cart_items`
+
+### Metadatos de Rendimiento y Volumen
+
+- Registros en el respaldo: **0** (tuplas INSERT).
+- Frecuencia estimada: Lectura alta; escrituras ocasionales de administración/catálogo.
+- Relaciones explícitas (FK salientes): `cart_ID` → `tb_carts` (`ID`); `provider_ID, product_ID` → `tbd_products_users_providers` (`user_ID, product_ID`)
+- Linaje entrante: Ninguna FK declarada.
+
+| Tabla | Nombre del Campo | Tipo de Dato exacto | Longitud / Precisión | Restricciones | Descripción detallada y funcional | Valores permitidos o Enumerados |
+|---|---|---|---|---|---|---|
+| `tbd_cart_items` | `cart_ID` | `INT UNSIGNED` | — | PK; FK; NOT NULL | Referencia al registro relacionado (cart). | — |
+| `tbd_cart_items` | `provider_ID` | `INT` | — | PK; FK; UNIQUE; NOT NULL | Referencia al registro relacionado (provider). | — |
+| `tbd_cart_items` | `product_ID` | `INT UNSIGNED` | — | PK; FK; UNIQUE; NOT NULL | Referencia al registro relacionado (product). | — |
+| `tbd_cart_items` | `quantity` | `INT UNSIGNED` | — | NOT NULL; DEFAULT '1' | Cantidad disponible o unidades asociadas a la operación. | — |
+| `tbd_cart_items` | `created_at` | `DATETIME` | — | NOT NULL; DEFAULT CURRENT_TIMESTAMP | Atributo de negocio `created_at` de `tbd_cart_items`, usado para describir o gestionar el registro. | — |
+| `tbd_cart_items` | `updated_at` | `DATETIME` | — | NOT NULL; DEFAULT CURRENT_TIMESTAMP | Marca temporal para ordenar, auditar o controlar el ciclo de vida del registro. | — |
+
+**Índices y reglas adicionales:** `PRIMARY KEY (`cart_ID`,`provider_ID`,`product_ID`)`; `KEY `idx_cart_items_provider_product` (`provider_ID`,`product_ID`)`; `CONSTRAINT `chk_cart_items_quantity` CHECK ((`quantity` > 0))`.
 
 ## `tbd_order_items`
 
@@ -229,8 +453,8 @@ Esquema derivado del catálogo Archify generado desde `Respaldos/respaldo 22-10.
 
 - Registros en el respaldo: **0** (tuplas INSERT).
 - Frecuencia estimada: Escritura operativa con lecturas de seguimiento.
-- Relaciones explícitas (FK salientes): `seller_order_ID` → `tb_buyer_orders` (`ID`); `product_ID` → `tbd_products_users_providers` (`product_ID`); `provider_ID` → `tbd_products_users_providers` (`user_ID`)
-- Linaje entrante: Ninguna FK declarada.
+- Relaciones explícitas (FK salientes): `seller_order_ID` → `tb_buyer_orders` (`ID`); `provider_ID, product_ID` → `tbd_products_users_providers` (`user_ID, product_ID`)
+- Linaje entrante: `tbd_cancellation_items` (order_item_ID); `tbd_return_items` (order_item_ID)
 
 | Tabla | Nombre del Campo | Tipo de Dato exacto | Longitud / Precisión | Restricciones | Descripción detallada y funcional | Valores permitidos o Enumerados |
 |---|---|---|---|---|---|---|
@@ -244,13 +468,13 @@ Esquema derivado del catálogo Archify generado desde `Respaldos/respaldo 22-10.
 | `tbd_order_items` | `subtotal` | `DECIMAL(12,2)` | `12,2` | NULL | Importe monetario usado para calcular el precio, costo o total de la operación. | — |
 | `tbd_order_items` | `creation_date` | `DATETIME` | — | NOT NULL; DEFAULT CURRENT_TIMESTAMP | Marca temporal para ordenar, auditar o controlar el ciclo de vida del registro. | — |
 
-**Índices y reglas adicionales:** `PRIMARY KEY (`ID`)`; `KEY `seller_order_ID` (`seller_order_ID`)`; `KEY `product_ID` (`product_ID`)`; `KEY `provider_ID` (`provider_ID`)`; `CONSTRAINT `tbd_order_items_chk_1` CHECK ((`quantity` > 0))`; `CONSTRAINT `tbd_order_items_chk_2` CHECK ((`unit_price` >= 0))`.
+**Índices y reglas adicionales:** `PRIMARY KEY (`ID`)`; `KEY `seller_order_ID` (`seller_order_ID`)`; `KEY `idx_order_item_provider_product` (`provider_ID`,`product_ID`)`; `CONSTRAINT `tbd_order_items_chk_1` CHECK ((`quantity` > 0))`; `CONSTRAINT `tbd_order_items_chk_2` CHECK ((`unit_price` >= 0))`.
 
 ## `tbd_products_categories`
 
 ### Metadatos de Rendimiento y Volumen
 
-- Registros en el respaldo: **4,494** (tuplas INSERT).
+- Registros en el respaldo: **14,626** (tuplas INSERT).
 - Frecuencia estimada: Lectura alta; escrituras ocasionales de administración/catálogo.
 - Relaciones explícitas (FK salientes): `categories_ID` → `tbc_categories` (`ID`); `product_ID` → `tb_products` (`ID`)
 - Linaje entrante: Ninguna FK declarada.
@@ -272,7 +496,7 @@ Esquema derivado del catálogo Archify generado desde `Respaldos/respaldo 22-10.
 - Registros en el respaldo: **0** (tuplas INSERT).
 - Frecuencia estimada: Escritura operativa con lecturas de seguimiento.
 - Relaciones explícitas (FK salientes): `product_ID` → `tb_products` (`ID`); `user_ID` → `tb_users` (`ID`)
-- Linaje entrante: `tbd_carts_items` (provider_ID); `tbd_carts_items` (product_ID); `tbd_order_items` (product_ID); `tbd_order_items` (provider_ID)
+- Linaje entrante: `tbd_cart_items` (provider_ID, product_ID); `tbd_order_items` (provider_ID, product_ID)
 
 | Tabla | Nombre del Campo | Tipo de Dato exacto | Longitud / Precisión | Restricciones | Descripción detallada y funcional | Valores permitidos o Enumerados |
 |---|---|---|---|---|---|---|
@@ -285,6 +509,26 @@ Esquema derivado del catálogo Archify generado desde `Respaldos/respaldo 22-10.
 | `tbd_products_users_providers` | `last_update` | `DATETIME` | — | NOT NULL; DEFAULT CURRENT_TIMESTAMP | Marca temporal para ordenar, auditar o controlar el ciclo de vida del registro. | — |
 
 **Índices y reglas adicionales:** `PRIMARY KEY (`user_ID`,`product_ID`)`; `KEY `fk_products2` (`product_ID`)`.
+
+## `tbd_return_items`
+
+### Metadatos de Rendimiento y Volumen
+
+- Registros en el respaldo: **0** (tuplas INSERT).
+- Frecuencia estimada: Lectura alta; escrituras ocasionales de administración/catálogo.
+- Relaciones explícitas (FK salientes): `order_item_ID` → `tbd_order_items` (`ID`); `return_ID` → `tb_returns` (`ID`)
+- Linaje entrante: Ninguna FK declarada.
+
+| Tabla | Nombre del Campo | Tipo de Dato exacto | Longitud / Precisión | Restricciones | Descripción detallada y funcional | Valores permitidos o Enumerados |
+|---|---|---|---|---|---|---|
+| `tbd_return_items` | `return_ID` | `BIGINT UNSIGNED` | — | PK; FK; NOT NULL | Referencia al registro relacionado (return). | — |
+| `tbd_return_items` | `order_item_ID` | `INT UNSIGNED` | — | PK; FK; UNIQUE; NOT NULL | Referencia al registro relacionado (order_item). | — |
+| `tbd_return_items` | `quantity` | `INT UNSIGNED` | — | NOT NULL | Cantidad disponible o unidades asociadas a la operación. | — |
+| `tbd_return_items` | `condition_note` | `VARCHAR(500)` | `500` | NULL; DEFAULT NULL | Atributo de negocio `condition_note` de `tbd_return_items`, usado para describir o gestionar el registro. | — |
+| `tbd_return_items` | `created_at` | `DATETIME` | — | NOT NULL; DEFAULT CURRENT_TIMESTAMP | Atributo de negocio `created_at` de `tbd_return_items`, usado para describir o gestionar el registro. | — |
+| `tbd_return_items` | `updated_at` | `DATETIME` | — | NOT NULL; DEFAULT CURRENT_TIMESTAMP | Marca temporal para ordenar, auditar o controlar el ciclo de vida del registro. | — |
+
+**Índices y reglas adicionales:** `PRIMARY KEY (`return_ID`,`order_item_ID`)`; `KEY `idx_return_items_order_item` (`order_item_ID`)`; `CONSTRAINT `chk_return_items_quantity` CHECK ((`quantity` > 0))`.
 
 ## `tbd_user_payment_methods`
 
