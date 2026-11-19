@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "fail",
+  "type": "erd",
+  "quality": "standard",
+  "specification": {
+    "path": "C:\\Users\\PC23\\Documents\\db\\Practicas_BON_240492\\Practica_03\\.archify\\erd-respaldo-20261015\\candidate.json",
+    "sha256": "65115b0a8cc0bd1fe3b9f432524174c3fe99b9fdf3841d6be5081096bcae5770",
+    "bytes": 9717
+  },
+  "artifact": {
+    "path": "C:\\Users\\PC23\\Documents\\db\\Practicas_BON_240492\\Practica_03\\archify-output\\modelo-eer.html",
+    "sha256": "6774f0af4c0eb2ccd95bb48361d3091724f422e06c68192e5b079c3acccc8816",
+    "bytes": 857734
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "fail"
+  },
+  "failedStage": "browser-check",
+  "diagnostics": [
+    {
+      "code": "viewer/evidence-path-conflict",
+      "severity": "error",
+      "message": "browser-check will not replace the existing unowned evidence path \"C:\\Users\\PC23\\Documents\\db\\Practicas_BON_240492\\Practica_03\\archify-output\\modelo-eer.browser-check.json\".",
+      "subject": {
+        "artifact": "C:\\Users\\PC23\\Documents\\db\\Practicas_BON_240492\\Practica_03\\archify-output\\modelo-eer.html",
+        "evidencePath": "C:\\Users\\PC23\\Documents\\db\\Practicas_BON_240492\\Practica_03\\archify-output\\modelo-eer.browser-check.json"
+      },
+      "evidence": {
+        "reason": {
+          "code": "ownership-artifact-mismatch"
+        }
+      },
+      "supportedFixes": [
+        "move the conflicting file aside, or choose a separate --out-dir, then rerun browser-check"
+      ]
+    }
+  ],
+  "diagnosticSummary": {
+    "total": 1,
+    "shown": 1,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "C:\\Users\\PC23\\Documents\\db\\Practicas_BON_240492\\Practica_03\\archify-output\\modelo-eer.finalize.json",
+    "summaryReceipt": "C:\\Users\\PC23\\Documents\\db\\Practicas_BON_240492\\Practica_03\\archify-output\\modelo-eer.finalize-summary.json",
+    "browserCheckReceipt": "C:\\Users\\PC23\\Documents\\db\\Practicas_BON_240492\\Practica_03\\archify-output\\modelo-eer.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.1.0",
+    "availableVersion": "3.1.0",
+    "releaseNotes": null,
+    "checkedAt": "2026-10-15T19:04:09.845Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 1007
+}
