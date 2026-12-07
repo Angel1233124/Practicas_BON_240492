@@ -2,7 +2,7 @@
 
 ## Alcance y procedencia
 
-Esquema derivado del catálogo Archify generado desde `Respaldos/Pratcica_3_finish.sql` (MySQL 8.0.36). Los conteos representan las tuplas INSERT del respaldo, no una consulta en vivo. Tipos, longitudes, nulabilidad, defaults y claves provienen del DDL; las descripciones de negocio se infieren de nombres y relaciones cuando no hay comentarios SQL.
+Esquema derivado del catálogo Archify generado desde `Respaldos/5casos_de_compra.sql` (MySQL 8.0.46). Los conteos representan las tuplas INSERT del respaldo, no una consulta en vivo. Tipos, longitudes, nulabilidad, defaults y claves provienen del DDL; las descripciones de negocio se infieren de nombres y relaciones cuando no hay comentarios SQL.
 
 ## Resumen
 
@@ -12,7 +12,7 @@ Esquema derivado del catálogo Archify generado desde `Respaldos/Pratcica_3_fini
 
 ### Metadatos de Rendimiento y Volumen
 
-- Registros en el respaldo: **0** (tuplas INSERT).
+- Registros en el respaldo: **5** (tuplas INSERT).
 - Frecuencia estimada: Escritura operativa con lecturas de seguimiento.
 - Relaciones explícitas (FK salientes): `seller_ID` → `tb_users` (`ID`)
 - Linaje entrante: `tbd_order_items` (seller_order_ID)
@@ -34,7 +34,7 @@ Esquema derivado del catálogo Archify generado desde `Respaldos/Pratcica_3_fini
 
 ### Metadatos de Rendimiento y Volumen
 
-- Registros en el respaldo: **0** (tuplas INSERT).
+- Registros en el respaldo: **5** (tuplas INSERT).
 - Frecuencia estimada: Escritura operativa con lecturas de seguimiento.
 - Relaciones explícitas (FK salientes): `user_ID` → `tb_users` (`ID`)
 - Linaje entrante: `tbd_cart_items` (cart_ID)
@@ -53,7 +53,7 @@ Esquema derivado del catálogo Archify generado desde `Respaldos/Pratcica_3_fini
 
 ### Metadatos de Rendimiento y Volumen
 
-- Registros en el respaldo: **132,663** (tuplas INSERT).
+- Registros en el respaldo: **132,816** (tuplas INSERT).
 - Frecuencia estimada: Escritura operativa con lecturas de seguimiento.
 - Relaciones explícitas (FK salientes): Ninguna.
 - Linaje entrante: Ninguna FK declarada.
@@ -74,7 +74,7 @@ Esquema derivado del catálogo Archify generado desde `Respaldos/Pratcica_3_fini
 
 ### Metadatos de Rendimiento y Volumen
 
-- Registros en el respaldo: **0** (tuplas INSERT).
+- Registros en el respaldo: **2** (tuplas INSERT).
 - Frecuencia estimada: Lectura alta; escrituras ocasionales de administración/catálogo.
 - Relaciones explícitas (FK salientes): `order_ID` → `tb_orders` (`ID`); `requested_by` → `tb_users` (`ID`)
 - Linaje entrante: `tbd_cancellation_items` (cancellation_ID)
@@ -95,7 +95,7 @@ Esquema derivado del catálogo Archify generado desde `Respaldos/Pratcica_3_fini
 
 ### Metadatos de Rendimiento y Volumen
 
-- Registros en el respaldo: **0** (tuplas INSERT).
+- Registros en el respaldo: **5** (tuplas INSERT).
 - Frecuencia estimada: Lectura alta; escrituras ocasionales de administración/catálogo.
 - Relaciones explícitas (FK salientes): `shipping_address_ID` → `tb_user_addresses` (`ID`); `buyer_ID` → `tb_users` (`ID`)
 - Linaje entrante: `tb_order_cancellations` (order_ID); `tb_payments` (order_ID); `tb_returns` (order_ID); `tb_shipments` (order_ID)
@@ -117,7 +117,7 @@ Esquema derivado del catálogo Archify generado desde `Respaldos/Pratcica_3_fini
 
 ### Metadatos de Rendimiento y Volumen
 
-- Registros en el respaldo: **0** (tuplas INSERT).
+- Registros en el respaldo: **5** (tuplas INSERT).
 - Frecuencia estimada: Lectura alta; escrituras ocasionales de administración/catálogo.
 - Relaciones explícitas (FK salientes): Ninguna.
 - Linaje entrante: `tb_payments` (payment_method_ID)
@@ -138,7 +138,7 @@ Esquema derivado del catálogo Archify generado desde `Respaldos/Pratcica_3_fini
 
 ### Metadatos de Rendimiento y Volumen
 
-- Registros en el respaldo: **0** (tuplas INSERT).
+- Registros en el respaldo: **10** (tuplas INSERT).
 - Frecuencia estimada: Lectura alta; escrituras ocasionales de administración/catálogo.
 - Relaciones explícitas (FK salientes): `payment_ID` → `tb_payments` (`ID`)
 - Linaje entrante: Ninguna FK declarada.
@@ -162,7 +162,7 @@ Esquema derivado del catálogo Archify generado desde `Respaldos/Pratcica_3_fini
 
 ### Metadatos de Rendimiento y Volumen
 
-- Registros en el respaldo: **0** (tuplas INSERT).
+- Registros en el respaldo: **10** (tuplas INSERT).
 - Frecuencia estimada: Lectura alta; escrituras ocasionales de administración/catálogo.
 - Relaciones explícitas (FK salientes): `payment_method_ID` → `tb_payment_methods` (`ID`); `order_ID` → `tb_orders` (`ID`)
 - Linaje entrante: `tb_payment_transaction` (payment_ID); `tb_refunds` (payment_ID)
@@ -185,7 +185,7 @@ Esquema derivado del catálogo Archify generado desde `Respaldos/Pratcica_3_fini
 
 ### Metadatos de Rendimiento y Volumen
 
-- Registros en el respaldo: **7,502** (tuplas INSERT).
+- Registros en el respaldo: **7,503** (tuplas INSERT).
 - Frecuencia estimada: Lectura alta; escrituras ocasionales de administración/catálogo.
 - Relaciones explícitas (FK salientes): `user_ID` → `tb_users` (`ID`)
 - Linaje entrante: Ninguna FK declarada.
@@ -234,7 +234,7 @@ Esquema derivado del catálogo Archify generado desde `Respaldos/Pratcica_3_fini
 
 ### Metadatos de Rendimiento y Volumen
 
-- Registros en el respaldo: **0** (tuplas INSERT).
+- Registros en el respaldo: **1** (tuplas INSERT).
 - Frecuencia estimada: Lectura alta; escrituras ocasionales de administración/catálogo.
 - Relaciones explícitas (FK salientes): `payment_ID` → `tb_payments` (`ID`); `return_ID` → `tb_returns` (`ID`)
 - Linaje entrante: Ninguna FK declarada.
@@ -257,7 +257,7 @@ Esquema derivado del catálogo Archify generado desde `Respaldos/Pratcica_3_fini
 
 ### Metadatos de Rendimiento y Volumen
 
-- Registros en el respaldo: **0** (tuplas INSERT).
+- Registros en el respaldo: **1** (tuplas INSERT).
 - Frecuencia estimada: Lectura alta; escrituras ocasionales de administración/catálogo.
 - Relaciones explícitas (FK salientes): `order_ID` → `tb_orders` (`ID`); `requested_by` → `tb_users` (`ID`)
 - Linaje entrante: `tb_refunds` (return_ID); `tbd_return_items` (return_ID)
@@ -278,7 +278,7 @@ Esquema derivado del catálogo Archify generado desde `Respaldos/Pratcica_3_fini
 
 ### Metadatos de Rendimiento y Volumen
 
-- Registros en el respaldo: **0** (tuplas INSERT).
+- Registros en el respaldo: **5** (tuplas INSERT).
 - Frecuencia estimada: Lectura alta; escrituras ocasionales de administración/catálogo.
 - Relaciones explícitas (FK salientes): `order_ID` → `tb_orders` (`ID`)
 - Linaje entrante: Ninguna FK declarada.
@@ -301,7 +301,7 @@ Esquema derivado del catálogo Archify generado desde `Respaldos/Pratcica_3_fini
 
 ### Metadatos de Rendimiento y Volumen
 
-- Registros en el respaldo: **0** (tuplas INSERT).
+- Registros en el respaldo: **5** (tuplas INSERT).
 - Frecuencia estimada: Escritura operativa con lecturas de seguimiento.
 - Relaciones explícitas (FK salientes): `user_ID` → `tb_users` (`ID`)
 - Linaje entrante: `tb_orders` (shipping_address_ID); `tbd_address_components` (address_ID)
@@ -327,7 +327,7 @@ Esquema derivado del catálogo Archify generado desde `Respaldos/Pratcica_3_fini
 
 ### Metadatos de Rendimiento y Volumen
 
-- Registros en el respaldo: **7,513** (tuplas INSERT).
+- Registros en el respaldo: **7,514** (tuplas INSERT).
 - Frecuencia estimada: Lectura alta; escrituras ocasionales de administración/catálogo.
 - Relaciones explícitas (FK salientes): Ninguna.
 - Linaje entrante: `tb_buyer_orders` (seller_ID); `tb_carts` (user_ID); `tb_order_cancellations` (requested_by); `tb_orders` (buyer_ID); `tb_people` (user_ID); `tb_returns` (requested_by); `tb_user_addresses` (user_ID); `tbd_products_users_providers` (user_ID); `tbd_user_payment_methods` (user_ID); `tbd_users_wishlist_products` (user_ID)
@@ -370,7 +370,7 @@ Esquema derivado del catálogo Archify generado desde `Respaldos/Pratcica_3_fini
 
 ### Metadatos de Rendimiento y Volumen
 
-- Registros en el respaldo: **0** (tuplas INSERT).
+- Registros en el respaldo: **5** (tuplas INSERT).
 - Frecuencia estimada: Lectura alta; escrituras ocasionales de administración/catálogo.
 - Relaciones explícitas (FK salientes): Ninguna.
 - Linaje entrante: `tbd_user_payment_methods` (payment_method_type_ID)
@@ -390,7 +390,7 @@ Esquema derivado del catálogo Archify generado desde `Respaldos/Pratcica_3_fini
 
 ### Metadatos de Rendimiento y Volumen
 
-- Registros en el respaldo: **0** (tuplas INSERT).
+- Registros en el respaldo: **34** (tuplas INSERT).
 - Frecuencia estimada: Escritura operativa con lecturas de seguimiento.
 - Relaciones explícitas (FK salientes): `address_ID` → `tb_user_addresses` (`ID`); `address_ID, address_sup_ID` → `tbd_address_components` (`address_ID, ID`)
 - Linaje entrante: `tbd_address_components` (address_ID, address_sup_ID)
@@ -412,7 +412,7 @@ Esquema derivado del catálogo Archify generado desde `Respaldos/Pratcica_3_fini
 
 ### Metadatos de Rendimiento y Volumen
 
-- Registros en el respaldo: **0** (tuplas INSERT).
+- Registros en el respaldo: **2** (tuplas INSERT).
 - Frecuencia estimada: Lectura alta; escrituras ocasionales de administración/catálogo.
 - Relaciones explícitas (FK salientes): `cancellation_ID` → `tb_order_cancellations` (`ID`); `order_item_ID` → `tbd_order_items` (`ID`)
 - Linaje entrante: Ninguna FK declarada.
@@ -431,7 +431,7 @@ Esquema derivado del catálogo Archify generado desde `Respaldos/Pratcica_3_fini
 
 ### Metadatos de Rendimiento y Volumen
 
-- Registros en el respaldo: **0** (tuplas INSERT).
+- Registros en el respaldo: **22** (tuplas INSERT).
 - Frecuencia estimada: Lectura alta; escrituras ocasionales de administración/catálogo.
 - Relaciones explícitas (FK salientes): `cart_ID` → `tb_carts` (`ID`); `provider_ID, product_ID` → `tbd_products_users_providers` (`user_ID, product_ID`)
 - Linaje entrante: Ninguna FK declarada.
@@ -451,7 +451,7 @@ Esquema derivado del catálogo Archify generado desde `Respaldos/Pratcica_3_fini
 
 ### Metadatos de Rendimiento y Volumen
 
-- Registros en el respaldo: **0** (tuplas INSERT).
+- Registros en el respaldo: **22** (tuplas INSERT).
 - Frecuencia estimada: Escritura operativa con lecturas de seguimiento.
 - Relaciones explícitas (FK salientes): `seller_order_ID` → `tb_buyer_orders` (`ID`); `provider_ID, product_ID` → `tbd_products_users_providers` (`user_ID, product_ID`)
 - Linaje entrante: `tbd_cancellation_items` (order_item_ID); `tbd_return_items` (order_item_ID)
@@ -493,7 +493,7 @@ Esquema derivado del catálogo Archify generado desde `Respaldos/Pratcica_3_fini
 
 ### Metadatos de Rendimiento y Volumen
 
-- Registros en el respaldo: **0** (tuplas INSERT).
+- Registros en el respaldo: **22** (tuplas INSERT).
 - Frecuencia estimada: Escritura operativa con lecturas de seguimiento.
 - Relaciones explícitas (FK salientes): `product_ID` → `tb_products` (`ID`); `user_ID` → `tb_users` (`ID`)
 - Linaje entrante: `tbd_cart_items` (provider_ID, product_ID); `tbd_order_items` (provider_ID, product_ID)
@@ -514,7 +514,7 @@ Esquema derivado del catálogo Archify generado desde `Respaldos/Pratcica_3_fini
 
 ### Metadatos de Rendimiento y Volumen
 
-- Registros en el respaldo: **0** (tuplas INSERT).
+- Registros en el respaldo: **1** (tuplas INSERT).
 - Frecuencia estimada: Lectura alta; escrituras ocasionales de administración/catálogo.
 - Relaciones explícitas (FK salientes): `order_item_ID` → `tbd_order_items` (`ID`); `return_ID` → `tb_returns` (`ID`)
 - Linaje entrante: Ninguna FK declarada.
@@ -534,7 +534,7 @@ Esquema derivado del catálogo Archify generado desde `Respaldos/Pratcica_3_fini
 
 ### Metadatos de Rendimiento y Volumen
 
-- Registros en el respaldo: **0** (tuplas INSERT).
+- Registros en el respaldo: **6** (tuplas INSERT).
 - Frecuencia estimada: Escritura operativa con lecturas de seguimiento.
 - Relaciones explícitas (FK salientes): `user_ID` → `tb_users` (`ID`); `payment_method_type_ID` → `tbc_payment_methods_types` (`ID`)
 - Linaje entrante: Ninguna FK declarada.
@@ -559,7 +559,7 @@ Esquema derivado del catálogo Archify generado desde `Respaldos/Pratcica_3_fini
 
 ### Metadatos de Rendimiento y Volumen
 
-- Registros en el respaldo: **0** (tuplas INSERT).
+- Registros en el respaldo: **5** (tuplas INSERT).
 - Frecuencia estimada: Escritura operativa con lecturas de seguimiento.
 - Relaciones explícitas (FK salientes): `product_ID` → `tb_products` (`ID`); `user_ID` → `tb_users` (`ID`)
 - Linaje entrante: Ninguna FK declarada.

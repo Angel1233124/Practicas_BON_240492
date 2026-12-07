@@ -1,0 +1,2022 @@
+{
+  "schema_version": 1,
+  "diagram_type": "erd",
+  "meta": {
+    "title": "Modelo EER · db_test_7b · Práctica 04",
+    "subtitle": "Respaldo 5casos_de_compra.sql + migración Correcciones.sql",
+    "locale": "es",
+    "output": "archify-output/modelo-eer.html",
+    "quality_profile": "standard"
+  },
+  "layout": {
+    "mode": "grid",
+    "gapX": 90,
+    "gapY": 60,
+    "entityW": 270,
+    "rowH": 22
+  },
+  "entities": [
+    {
+      "id": "e001",
+      "label": "tb_buyer_orders · 5 filas",
+      "rows": 5,
+      "sublabel": "9 columnas · respaldo + Correcciones.sql",
+      "tag": "Comercio",
+      "row": 0,
+      "col": 0,
+      "width": 320,
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "int unsigned",
+          "description": "Identificador principal del registro.",
+          "key": "pk"
+        },
+        {
+          "name": "seller_ID",
+          "type": "int",
+          "description": "Referencia a tb_users.ID.",
+          "key": [
+            "uk",
+            "fk"
+          ],
+          "references": "e015.ID"
+        },
+        {
+          "name": "subtotal",
+          "type": "decimal(12,2)",
+          "description": "Importe monetario asociado a la operación."
+        },
+        {
+          "name": "shipping_cost",
+          "type": "decimal(12,2)",
+          "description": "Importe monetario asociado a la operación."
+        },
+        {
+          "name": "fulfillment_status",
+          "type": "enum('Pending','Accepted','Preparing','Sent','Delivered','Canceled','Returned')",
+          "description": "Estado o indicador operativo del registro."
+        },
+        {
+          "name": "status",
+          "type": "bit(1)",
+          "description": "Estado o indicador operativo del registro."
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime",
+          "description": "Fecha u hora de creación, actualización o evento."
+        },
+        {
+          "name": "last_update",
+          "type": "datetime",
+          "description": "Fecha u hora de creación, actualización o evento."
+        },
+        {
+          "name": "order_ID",
+          "type": "INT UNSIGNED",
+          "description": "Referencia a tb_orders.ID.",
+          "key": [
+            "uk",
+            "fk"
+          ],
+          "references": "e005.ID"
+        }
+      ]
+    },
+    {
+      "id": "e002",
+      "label": "tb_carts · 5 filas",
+      "rows": 5,
+      "sublabel": "5 columnas · respaldo + Correcciones.sql",
+      "tag": "Comercio",
+      "row": 1,
+      "col": 0,
+      "width": 320,
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "int unsigned",
+          "description": "Identificador principal del registro.",
+          "key": "pk"
+        },
+        {
+          "name": "user_ID",
+          "type": "int",
+          "description": "Referencia a tb_users.ID.",
+          "key": [
+            "uk",
+            "fk"
+          ],
+          "references": "e015.ID"
+        },
+        {
+          "name": "status",
+          "type": "bit(1)",
+          "description": "Estado o indicador operativo del registro."
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime",
+          "description": "Fecha u hora de creación, actualización o evento."
+        },
+        {
+          "name": "last_update",
+          "type": "datetime",
+          "description": "Fecha u hora de creación, actualización o evento."
+        }
+      ]
+    },
+    {
+      "id": "e003",
+      "label": "tb_logs · 132,891 filas",
+      "rows": 132891,
+      "sublabel": "7 columnas · respaldo + Correcciones.sql",
+      "tag": "Auditoría",
+      "row": 0,
+      "col": 1,
+      "width": 320,
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "int",
+          "description": "Identificador principal del registro.",
+          "key": "pk"
+        },
+        {
+          "name": "table_name",
+          "type": "varchar(80)",
+          "description": "Nombre o código usado para identificar el registro."
+        },
+        {
+          "name": "table_operation",
+          "type": "enum('Create','Read','Update','Delete')",
+          "description": "Atributo de negocio table_operation de tb_logs."
+        },
+        {
+          "name": "db_user",
+          "type": "varchar(80)",
+          "description": "Atributo de negocio db_user de tb_logs."
+        },
+        {
+          "name": "operation_date",
+          "type": "datetime",
+          "description": "Fecha u hora de creación, actualización o evento."
+        },
+        {
+          "name": "operation_description",
+          "type": "text",
+          "description": "Información descriptiva o de localización."
+        },
+        {
+          "name": "operation_status",
+          "type": "bit(1)",
+          "description": "Estado o indicador operativo del registro."
+        }
+      ]
+    },
+    {
+      "id": "e004",
+      "label": "tb_order_cancellations · 2 filas",
+      "rows": 2,
+      "sublabel": "7 columnas · respaldo + Correcciones.sql",
+      "tag": "Comercio",
+      "row": 2,
+      "col": 0,
+      "width": 320,
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "bigint unsigned",
+          "description": "Identificador principal del registro.",
+          "key": "pk"
+        },
+        {
+          "name": "order_ID",
+          "type": "int unsigned",
+          "description": "Referencia a tb_orders.ID.",
+          "key": "fk",
+          "references": "e005.ID"
+        },
+        {
+          "name": "requested_by",
+          "type": "int",
+          "description": "Referencia a tb_users.ID.",
+          "key": "fk",
+          "references": "e015.ID"
+        },
+        {
+          "name": "reason",
+          "type": "varchar(500)",
+          "description": "Atributo de negocio reason de tb_order_cancellations."
+        },
+        {
+          "name": "cancellation_status",
+          "type": "enum('Requested','Approved','Rejected','Completed')",
+          "description": "Estado o indicador operativo del registro."
+        },
+        {
+          "name": "created_at",
+          "type": "datetime",
+          "description": "Fecha u hora de creación, actualización o evento."
+        },
+        {
+          "name": "updated_at",
+          "type": "datetime",
+          "description": "Fecha u hora de creación, actualización o evento."
+        }
+      ]
+    },
+    {
+      "id": "e005",
+      "label": "tb_orders · 5 filas",
+      "rows": 5,
+      "sublabel": "9 columnas · respaldo + Correcciones.sql",
+      "tag": "Comercio",
+      "row": 3,
+      "col": 0,
+      "width": 320,
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "int unsigned",
+          "description": "Identificador principal del registro.",
+          "key": "pk"
+        },
+        {
+          "name": "buyer_ID",
+          "type": "int",
+          "description": "Referencia a tb_users.ID.",
+          "key": "fk",
+          "references": "e015.ID"
+        },
+        {
+          "name": "shipping_address_ID",
+          "type": "bigint unsigned",
+          "description": "Referencia a tb_user_addresses.ID.",
+          "key": "fk",
+          "references": "e014.ID"
+        },
+        {
+          "name": "subtotal",
+          "type": "decimal(12,2)",
+          "description": "Importe monetario asociado a la operación."
+        },
+        {
+          "name": "shipping_cost",
+          "type": "decimal(12,2)",
+          "description": "Importe monetario asociado a la operación."
+        },
+        {
+          "name": "order_status",
+          "type": "enum('Pending','Paid','Processing','Shipped','Delivered','Canceled','Returned')",
+          "description": "Estado o indicador operativo del registro."
+        },
+        {
+          "name": "created_at",
+          "type": "datetime",
+          "description": "Fecha u hora de creación, actualización o evento."
+        },
+        {
+          "name": "updated_at",
+          "type": "datetime",
+          "description": "Fecha u hora de creación, actualización o evento."
+        },
+        {
+          "name": "coupon_ID",
+          "type": "BIGINT UNSIGNED",
+          "description": "Referencia a tb_gift_coupons.ID.",
+          "key": "fk",
+          "references": "e027.ID"
+        }
+      ]
+    },
+    {
+      "id": "e006",
+      "label": "tb_payment_methods · 13 filas",
+      "rows": 13,
+      "sublabel": "7 columnas · respaldo + Correcciones.sql",
+      "tag": "Comercio",
+      "row": 4,
+      "col": 0,
+      "width": 320,
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "int unsigned",
+          "description": "Identificador principal del registro.",
+          "key": "pk"
+        },
+        {
+          "name": "code",
+          "type": "varchar(40)",
+          "description": "Nombre o código usado para identificar el registro.",
+          "key": "uk"
+        },
+        {
+          "name": "name",
+          "type": "varchar(100)",
+          "description": "Nombre o código usado para identificar el registro."
+        },
+        {
+          "name": "description",
+          "type": "varchar(500)",
+          "description": "Información descriptiva o de localización."
+        },
+        {
+          "name": "is_active",
+          "type": "tinyint(1)",
+          "description": "Atributo de negocio is_active de tb_payment_methods."
+        },
+        {
+          "name": "created_at",
+          "type": "datetime",
+          "description": "Fecha u hora de creación, actualización o evento."
+        },
+        {
+          "name": "updated_at",
+          "type": "datetime",
+          "description": "Fecha u hora de creación, actualización o evento."
+        }
+      ]
+    },
+    {
+      "id": "e007",
+      "label": "tb_payment_transaction · 10 filas",
+      "rows": 10,
+      "sublabel": "10 columnas · respaldo + Correcciones.sql",
+      "tag": "Comercio",
+      "row": 5,
+      "col": 0,
+      "width": 320,
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "bigint unsigned",
+          "description": "Identificador principal del registro.",
+          "key": "pk"
+        },
+        {
+          "name": "payment_ID",
+          "type": "bigint unsigned",
+          "description": "Referencia a tb_payments.ID.",
+          "key": "fk",
+          "references": "e008.ID"
+        },
+        {
+          "name": "transaction_ref",
+          "type": "varchar(150)",
+          "description": "Atributo de negocio transaction_ref de tb_payment_transaction.",
+          "key": "uk"
+        },
+        {
+          "name": "transaction_type",
+          "type": "enum('Authorize','Capture','Void','Charge','Refund')",
+          "description": "Atributo de negocio transaction_type de tb_payment_transaction."
+        },
+        {
+          "name": "transaction_status",
+          "type": "enum('Pending','Succeeded','Failed')",
+          "description": "Estado o indicador operativo del registro."
+        },
+        {
+          "name": "amount",
+          "type": "decimal(12,2)",
+          "description": "Importe monetario asociado a la operación."
+        },
+        {
+          "name": "gateway",
+          "type": "varchar(80)",
+          "description": "Atributo de negocio gateway de tb_payment_transaction."
+        },
+        {
+          "name": "response_code",
+          "type": "varchar(80)",
+          "description": "Nombre o código usado para identificar el registro."
+        },
+        {
+          "name": "created_at",
+          "type": "datetime",
+          "description": "Fecha u hora de creación, actualización o evento."
+        },
+        {
+          "name": "updated_at",
+          "type": "datetime",
+          "description": "Fecha u hora de creación, actualización o evento."
+        }
+      ]
+    },
+    {
+      "id": "e008",
+      "label": "tb_payments · 10 filas",
+      "rows": 10,
+      "sublabel": "9 columnas · respaldo + Correcciones.sql",
+      "tag": "Comercio",
+      "row": 6,
+      "col": 0,
+      "width": 320,
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "bigint unsigned",
+          "description": "Identificador principal del registro.",
+          "key": "pk"
+        },
+        {
+          "name": "order_ID",
+          "type": "int unsigned",
+          "description": "Referencia a tb_orders.ID.",
+          "key": "fk",
+          "references": "e005.ID"
+        },
+        {
+          "name": "payment_method_ID",
+          "type": "int unsigned",
+          "description": "Referencia a tb_payment_methods.ID.",
+          "key": "fk",
+          "references": "e006.ID"
+        },
+        {
+          "name": "amount",
+          "type": "decimal(12,2)",
+          "description": "Importe monetario asociado a la operación."
+        },
+        {
+          "name": "currency",
+          "type": "char(3)",
+          "description": "Atributo de negocio currency de tb_payments."
+        },
+        {
+          "name": "payment_status",
+          "type": "enum('Pending','Authorized','Paid','Failed','PartiallyRefunded','Refunded')",
+          "description": "Estado o indicador operativo del registro."
+        },
+        {
+          "name": "paid_at",
+          "type": "datetime",
+          "description": "Atributo de negocio paid_at de tb_payments."
+        },
+        {
+          "name": "created_at",
+          "type": "datetime",
+          "description": "Fecha u hora de creación, actualización o evento."
+        },
+        {
+          "name": "updated_at",
+          "type": "datetime",
+          "description": "Fecha u hora de creación, actualización o evento."
+        }
+      ]
+    },
+    {
+      "id": "e009",
+      "label": "tb_people · 7,504 filas",
+      "rows": 7504,
+      "sublabel": "12 columnas · respaldo + Correcciones.sql",
+      "tag": "Identidad",
+      "row": 0,
+      "col": 2,
+      "width": 320,
+      "attributes": [
+        {
+          "name": "person_ID",
+          "type": "bigint",
+          "description": "Identificador principal del registro.",
+          "key": "pk"
+        },
+        {
+          "name": "user_ID",
+          "type": "int",
+          "description": "Referencia a tb_users.ID.",
+          "key": [
+            "uk",
+            "fk"
+          ],
+          "references": "e015.ID"
+        },
+        {
+          "name": "courtesy_title",
+          "type": "varchar(20)",
+          "description": "Nombre o código usado para identificar el registro."
+        },
+        {
+          "name": "given_names",
+          "type": "varchar(150)",
+          "description": "Nombre o código usado para identificar el registro."
+        },
+        {
+          "name": "family_names",
+          "type": "varchar(150)",
+          "description": "Nombre o código usado para identificar el registro."
+        },
+        {
+          "name": "birth_date",
+          "type": "date",
+          "description": "Fecha u hora de creación, actualización o evento."
+        },
+        {
+          "name": "gender",
+          "type": "enum('Hombre','Mujer','Prefiero no decirlo')",
+          "description": "Atributo de negocio gender de tb_people."
+        },
+        {
+          "name": "country_code",
+          "type": "char(2)",
+          "description": "Nombre o código usado para identificar el registro."
+        },
+        {
+          "name": "phone",
+          "type": "varchar(25)",
+          "description": "Atributo de negocio phone de tb_people."
+        },
+        {
+          "name": "status",
+          "type": "bit(1)",
+          "description": "Estado o indicador operativo del registro."
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime",
+          "description": "Fecha u hora de creación, actualización o evento."
+        },
+        {
+          "name": "last_update",
+          "type": "datetime",
+          "description": "Fecha u hora de creación, actualización o evento."
+        }
+      ]
+    },
+    {
+      "id": "e010",
+      "label": "tb_products · 7,008 filas",
+      "rows": 7008,
+      "sublabel": "9 columnas · respaldo + Correcciones.sql",
+      "tag": "Catálogo",
+      "row": 0,
+      "col": 3,
+      "width": 320,
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "int unsigned",
+          "description": "Identificador principal del registro.",
+          "key": "pk"
+        },
+        {
+          "name": "SKU",
+          "type": "varchar(50)",
+          "description": "Nombre o código usado para identificar el registro.",
+          "key": "uk"
+        },
+        {
+          "name": "name",
+          "type": "varchar(250)",
+          "description": "Nombre o código usado para identificar el registro."
+        },
+        {
+          "name": "description",
+          "type": "text",
+          "description": "Información descriptiva o de localización."
+        },
+        {
+          "name": "current_price",
+          "type": "decimal(10,2)",
+          "description": "Importe monetario asociado a la operación."
+        },
+        {
+          "name": "current_stock",
+          "type": "int unsigned",
+          "description": "Cantidad o unidades asociadas al registro."
+        },
+        {
+          "name": "status",
+          "type": "bit(1)",
+          "description": "Estado o indicador operativo del registro."
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime",
+          "description": "Fecha u hora de creación, actualización o evento."
+        },
+        {
+          "name": "last_update",
+          "type": "datetime",
+          "description": "Fecha u hora de creación, actualización o evento."
+        }
+      ]
+    },
+    {
+      "id": "e011",
+      "label": "tb_refunds · 1 filas",
+      "rows": 1,
+      "sublabel": "10 columnas · respaldo + Correcciones.sql",
+      "tag": "Comercio",
+      "row": 7,
+      "col": 0,
+      "width": 320,
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "bigint unsigned",
+          "description": "Identificador principal del registro.",
+          "key": "pk"
+        },
+        {
+          "name": "payment_ID",
+          "type": "bigint unsigned",
+          "description": "Referencia a tb_payments.ID.",
+          "key": "fk",
+          "references": "e008.ID"
+        },
+        {
+          "name": "return_ID",
+          "type": "bigint unsigned",
+          "description": "Referencia a tb_returns.ID.",
+          "key": "fk",
+          "references": "e012.ID"
+        },
+        {
+          "name": "amount",
+          "type": "decimal(12,2)",
+          "description": "Importe monetario asociado a la operación."
+        },
+        {
+          "name": "refund_status",
+          "type": "enum('Pending','Processing','Succeeded','Failed')",
+          "description": "Estado o indicador operativo del registro."
+        },
+        {
+          "name": "reason",
+          "type": "varchar(500)",
+          "description": "Atributo de negocio reason de tb_refunds."
+        },
+        {
+          "name": "refunded_at",
+          "type": "datetime",
+          "description": "Atributo de negocio refunded_at de tb_refunds."
+        },
+        {
+          "name": "created_at",
+          "type": "datetime",
+          "description": "Fecha u hora de creación, actualización o evento."
+        },
+        {
+          "name": "updated_at",
+          "type": "datetime",
+          "description": "Fecha u hora de creación, actualización o evento."
+        },
+        {
+          "name": "cancellation_ID",
+          "type": "BIGINT UNSIGNED",
+          "description": "Referencia a tb_order_cancellations.ID.",
+          "key": "fk",
+          "references": "e004.ID"
+        }
+      ]
+    },
+    {
+      "id": "e012",
+      "label": "tb_returns · 1 filas",
+      "rows": 1,
+      "sublabel": "7 columnas · respaldo + Correcciones.sql",
+      "tag": "Comercio",
+      "row": 8,
+      "col": 0,
+      "width": 320,
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "bigint unsigned",
+          "description": "Identificador principal del registro.",
+          "key": "pk"
+        },
+        {
+          "name": "order_ID",
+          "type": "int unsigned",
+          "description": "Referencia a tb_orders.ID.",
+          "key": "fk",
+          "references": "e005.ID"
+        },
+        {
+          "name": "requested_by",
+          "type": "int",
+          "description": "Referencia a tb_users.ID.",
+          "key": "fk",
+          "references": "e015.ID"
+        },
+        {
+          "name": "return_status",
+          "type": "enum('Requested','Approved','Rejected','InTransit','Received','Completed')",
+          "description": "Estado o indicador operativo del registro."
+        },
+        {
+          "name": "reason",
+          "type": "varchar(500)",
+          "description": "Atributo de negocio reason de tb_returns."
+        },
+        {
+          "name": "created_at",
+          "type": "datetime",
+          "description": "Fecha u hora de creación, actualización o evento."
+        },
+        {
+          "name": "updated_at",
+          "type": "datetime",
+          "description": "Fecha u hora de creación, actualización o evento."
+        }
+      ]
+    },
+    {
+      "id": "e013",
+      "label": "tb_shipments · 5 filas",
+      "rows": 5,
+      "sublabel": "11 columnas · respaldo + Correcciones.sql",
+      "tag": "Comercio",
+      "row": 9,
+      "col": 0,
+      "width": 320,
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "bigint unsigned",
+          "description": "Identificador principal del registro.",
+          "key": "pk"
+        },
+        {
+          "name": "order_ID",
+          "type": "int unsigned",
+          "description": "Referencia a tb_orders.ID.",
+          "key": "fk",
+          "references": "e005.ID"
+        },
+        {
+          "name": "carrier",
+          "type": "varchar(100)",
+          "description": "Atributo de negocio carrier de tb_shipments."
+        },
+        {
+          "name": "tracking_number",
+          "type": "varchar(150)",
+          "description": "Atributo de negocio tracking_number de tb_shipments.",
+          "key": "uk"
+        },
+        {
+          "name": "shipment_status",
+          "type": "enum('Pending','Ready','InTransit','Delivered','Lost','Returned')",
+          "description": "Estado o indicador operativo del registro."
+        },
+        {
+          "name": "shipped_at",
+          "type": "datetime",
+          "description": "Atributo de negocio shipped_at de tb_shipments."
+        },
+        {
+          "name": "delivered_at",
+          "type": "datetime",
+          "description": "Atributo de negocio delivered_at de tb_shipments."
+        },
+        {
+          "name": "created_at",
+          "type": "datetime",
+          "description": "Fecha u hora de creación, actualización o evento."
+        },
+        {
+          "name": "updated_at",
+          "type": "datetime",
+          "description": "Fecha u hora de creación, actualización o evento."
+        },
+        {
+          "name": "pickup_point_ID",
+          "type": "BIGINT UNSIGNED",
+          "description": "Referencia a tbc_pickup_points.ID.",
+          "key": "fk",
+          "references": "e028.ID"
+        },
+        {
+          "name": "replacement_for_return_ID",
+          "type": "BIGINT UNSIGNED",
+          "description": "Referencia a tb_returns.ID.",
+          "key": "fk",
+          "references": "e012.ID"
+        }
+      ]
+    },
+    {
+      "id": "e014",
+      "label": "tb_user_addresses · 5 filas",
+      "rows": 5,
+      "sublabel": "12 columnas · respaldo + Correcciones.sql",
+      "tag": "Identidad",
+      "row": 1,
+      "col": 2,
+      "width": 320,
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "bigint unsigned",
+          "description": "Identificador principal del registro.",
+          "key": "pk"
+        },
+        {
+          "name": "user_ID",
+          "type": "int",
+          "description": "Referencia a tb_users.ID.",
+          "key": "fk",
+          "references": "e015.ID"
+        },
+        {
+          "name": "address_label",
+          "type": "varchar(100)",
+          "description": "Información descriptiva o de localización."
+        },
+        {
+          "name": "recipient_name",
+          "type": "varchar(150)",
+          "description": "Nombre o código usado para identificar el registro."
+        },
+        {
+          "name": "recipient_phone",
+          "type": "varchar(25)",
+          "description": "Atributo de negocio recipient_phone de tb_user_addresses."
+        },
+        {
+          "name": "delivery_instructions",
+          "type": "varchar(500)",
+          "description": "Atributo de negocio delivery_instructions de tb_user_addresses."
+        },
+        {
+          "name": "latitude",
+          "type": "decimal(10,7)",
+          "description": "Atributo de negocio latitude de tb_user_addresses."
+        },
+        {
+          "name": "longitude",
+          "type": "decimal(10,7)",
+          "description": "Atributo de negocio longitude de tb_user_addresses."
+        },
+        {
+          "name": "is_default",
+          "type": "tinyint(1)",
+          "description": "Atributo de negocio is_default de tb_user_addresses."
+        },
+        {
+          "name": "status",
+          "type": "bit(1)",
+          "description": "Estado o indicador operativo del registro."
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime",
+          "description": "Fecha u hora de creación, actualización o evento."
+        },
+        {
+          "name": "last_update",
+          "type": "datetime",
+          "description": "Fecha u hora de creación, actualización o evento."
+        }
+      ]
+    },
+    {
+      "id": "e015",
+      "label": "tb_users · 7,515 filas",
+      "rows": 7515,
+      "sublabel": "8 columnas · respaldo + Correcciones.sql",
+      "tag": "Identidad",
+      "row": 2,
+      "col": 2,
+      "width": 320,
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "int",
+          "description": "Identificador principal del registro.",
+          "key": "pk"
+        },
+        {
+          "name": "email",
+          "type": "varchar(100)",
+          "description": "Correo de contacto o identificación.",
+          "key": "uk"
+        },
+        {
+          "name": "nick",
+          "type": "varchar(50)",
+          "description": "Atributo de negocio nick de tb_users.",
+          "key": "uk"
+        },
+        {
+          "name": "password",
+          "type": "varchar(255)",
+          "description": "Dato de autenticación de la cuenta."
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime",
+          "description": "Fecha u hora de creación, actualización o evento."
+        },
+        {
+          "name": "last_update",
+          "type": "datetime",
+          "description": "Fecha u hora de creación, actualización o evento."
+        },
+        {
+          "name": "last_login",
+          "type": "datetime",
+          "description": "Atributo de negocio last_login de tb_users."
+        },
+        {
+          "name": "status",
+          "type": "bit(1)",
+          "description": "Estado o indicador operativo del registro."
+        }
+      ]
+    },
+    {
+      "id": "e016",
+      "label": "tbc_categories · 100 filas",
+      "rows": 100,
+      "sublabel": "7 columnas · respaldo + Correcciones.sql",
+      "tag": "Catálogo",
+      "row": 1,
+      "col": 3,
+      "width": 320,
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "int unsigned",
+          "description": "Identificador principal del registro.",
+          "key": "pk"
+        },
+        {
+          "name": "name",
+          "type": "varchar(120)",
+          "description": "Nombre o código usado para identificar el registro.",
+          "key": "uk"
+        },
+        {
+          "name": "description",
+          "type": "text",
+          "description": "Información descriptiva o de localización."
+        },
+        {
+          "name": "sup_id_category",
+          "type": "int unsigned",
+          "description": "Atributo de negocio sup_id_category de tbc_categories."
+        },
+        {
+          "name": "status",
+          "type": "bit(1)",
+          "description": "Estado o indicador operativo del registro."
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime",
+          "description": "Fecha u hora de creación, actualización o evento."
+        },
+        {
+          "name": "last_update",
+          "type": "datetime",
+          "description": "Fecha u hora de creación, actualización o evento."
+        }
+      ]
+    },
+    {
+      "id": "e017",
+      "label": "tbc_payment_methods_types · 12 filas",
+      "rows": 12,
+      "sublabel": "6 columnas · respaldo + Correcciones.sql",
+      "tag": "Comercio",
+      "row": 10,
+      "col": 0,
+      "width": 320,
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "int",
+          "description": "Identificador principal del registro.",
+          "key": "pk"
+        },
+        {
+          "name": "code",
+          "type": "varchar(30)",
+          "description": "Nombre o código usado para identificar el registro.",
+          "key": "uk"
+        },
+        {
+          "name": "description",
+          "type": "text",
+          "description": "Información descriptiva o de localización."
+        },
+        {
+          "name": "status",
+          "type": "bit(1)",
+          "description": "Estado o indicador operativo del registro."
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime",
+          "description": "Fecha u hora de creación, actualización o evento."
+        },
+        {
+          "name": "last_update",
+          "type": "datetime",
+          "description": "Fecha u hora de creación, actualización o evento."
+        }
+      ]
+    },
+    {
+      "id": "e018",
+      "label": "tbd_address_components · 0 filas",
+      "rows": 0,
+      "sublabel": "8 columnas · respaldo + Correcciones.sql",
+      "tag": "Identidad",
+      "row": 3,
+      "col": 2,
+      "width": 320,
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "bigint unsigned",
+          "description": "Identificador principal del registro.",
+          "key": [
+            "pk",
+            "uk"
+          ]
+        },
+        {
+          "name": "address_ID",
+          "type": "bigint unsigned",
+          "description": "Referencia a tb_user_addresses.ID.",
+          "key": [
+            "uk",
+            "fk"
+          ],
+          "references": "e014.ID"
+        },
+        {
+          "name": "value",
+          "type": "varchar(255)",
+          "description": "Atributo de negocio value de tbd_address_components."
+        },
+        {
+          "name": "component_type",
+          "type": "varchar(50)",
+          "description": "Atributo de negocio component_type de tbd_address_components."
+        },
+        {
+          "name": "status",
+          "type": "bit(1)",
+          "description": "Estado o indicador operativo del registro."
+        },
+        {
+          "name": "address_sup_ID",
+          "type": "bigint unsigned",
+          "description": "Referencia a tbd_address_components.ID.",
+          "key": "fk",
+          "references": "e018.ID"
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime",
+          "description": "Fecha u hora de creación, actualización o evento."
+        },
+        {
+          "name": "last_update",
+          "type": "datetime",
+          "description": "Fecha u hora de creación, actualización o evento."
+        }
+      ]
+    },
+    {
+      "id": "e019",
+      "label": "tbd_cancellation_items · 2 filas",
+      "rows": 2,
+      "sublabel": "5 columnas · respaldo + Correcciones.sql",
+      "tag": "Catálogo",
+      "row": 2,
+      "col": 3,
+      "width": 320,
+      "attributes": [
+        {
+          "name": "cancellation_ID",
+          "type": "bigint unsigned",
+          "description": "Identificador principal del registro.",
+          "key": [
+            "pk",
+            "fk"
+          ],
+          "references": "e004.ID"
+        },
+        {
+          "name": "order_item_ID",
+          "type": "int unsigned",
+          "description": "Identificador principal del registro.",
+          "key": [
+            "pk",
+            "fk"
+          ],
+          "references": "e021.ID"
+        },
+        {
+          "name": "quantity",
+          "type": "int unsigned",
+          "description": "Cantidad o unidades asociadas al registro."
+        },
+        {
+          "name": "created_at",
+          "type": "datetime",
+          "description": "Fecha u hora de creación, actualización o evento."
+        },
+        {
+          "name": "updated_at",
+          "type": "datetime",
+          "description": "Fecha u hora de creación, actualización o evento."
+        }
+      ]
+    },
+    {
+      "id": "e020",
+      "label": "tbd_cart_items · 22 filas",
+      "rows": 22,
+      "sublabel": "6 columnas · respaldo + Correcciones.sql",
+      "tag": "Comercio",
+      "row": 11,
+      "col": 0,
+      "width": 320,
+      "attributes": [
+        {
+          "name": "cart_ID",
+          "type": "int unsigned",
+          "description": "Identificador principal del registro.",
+          "key": [
+            "pk",
+            "fk"
+          ],
+          "references": "e002.ID"
+        },
+        {
+          "name": "provider_ID",
+          "type": "int",
+          "description": "Identificador principal del registro.",
+          "key": [
+            "pk",
+            "fk"
+          ],
+          "references": "e023.user_ID"
+        },
+        {
+          "name": "product_ID",
+          "type": "int unsigned",
+          "description": "Identificador principal del registro.",
+          "key": [
+            "pk",
+            "fk"
+          ],
+          "references": "e023.product_ID"
+        },
+        {
+          "name": "quantity",
+          "type": "int unsigned",
+          "description": "Cantidad o unidades asociadas al registro."
+        },
+        {
+          "name": "created_at",
+          "type": "datetime",
+          "description": "Fecha u hora de creación, actualización o evento."
+        },
+        {
+          "name": "updated_at",
+          "type": "datetime",
+          "description": "Fecha u hora de creación, actualización o evento."
+        }
+      ]
+    },
+    {
+      "id": "e021",
+      "label": "tbd_order_items · 23 filas",
+      "rows": 23,
+      "sublabel": "9 columnas · respaldo + Correcciones.sql",
+      "tag": "Comercio",
+      "row": 12,
+      "col": 0,
+      "width": 320,
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "int unsigned",
+          "description": "Identificador principal del registro.",
+          "key": "pk"
+        },
+        {
+          "name": "seller_order_ID",
+          "type": "int unsigned",
+          "description": "Referencia a tb_buyer_orders.ID.",
+          "key": "fk",
+          "references": "e001.ID"
+        },
+        {
+          "name": "product_ID",
+          "type": "int unsigned",
+          "description": "Referencia a tbd_products_users_providers.product_ID.",
+          "key": "fk",
+          "references": "e023.product_ID"
+        },
+        {
+          "name": "provider_ID",
+          "type": "int",
+          "description": "Referencia a tbd_products_users_providers.user_ID.",
+          "key": "fk",
+          "references": "e023.user_ID"
+        },
+        {
+          "name": "product_name",
+          "type": "varchar(255)",
+          "description": "Nombre o código usado para identificar el registro."
+        },
+        {
+          "name": "quantity",
+          "type": "int unsigned",
+          "description": "Cantidad o unidades asociadas al registro."
+        },
+        {
+          "name": "unit_price",
+          "type": "decimal(12,2)",
+          "description": "Importe monetario asociado a la operación."
+        },
+        {
+          "name": "subtotal",
+          "type": "decimal(12,2)",
+          "description": "Importe monetario asociado a la operación."
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime",
+          "description": "Fecha u hora de creación, actualización o evento."
+        }
+      ]
+    },
+    {
+      "id": "e022",
+      "label": "tbd_products_categories · 14,626 filas",
+      "rows": 14626,
+      "sublabel": "5 columnas · respaldo + Correcciones.sql",
+      "tag": "Catálogo",
+      "row": 3,
+      "col": 3,
+      "width": 320,
+      "attributes": [
+        {
+          "name": "product_ID",
+          "type": "int unsigned",
+          "description": "Identificador principal del registro.",
+          "key": [
+            "pk",
+            "fk"
+          ],
+          "references": "e010.ID"
+        },
+        {
+          "name": "categories_ID",
+          "type": "int unsigned",
+          "description": "Identificador principal del registro.",
+          "key": [
+            "pk",
+            "fk"
+          ],
+          "references": "e016.ID"
+        },
+        {
+          "name": "status",
+          "type": "bit(1)",
+          "description": "Estado o indicador operativo del registro."
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime",
+          "description": "Fecha u hora de creación, actualización o evento."
+        },
+        {
+          "name": "last_update",
+          "type": "datetime",
+          "description": "Fecha u hora de creación, actualización o evento."
+        }
+      ]
+    },
+    {
+      "id": "e023",
+      "label": "tbd_products_users_providers · 22 filas",
+      "rows": 22,
+      "sublabel": "7 columnas · respaldo + Correcciones.sql",
+      "tag": "Identidad",
+      "row": 4,
+      "col": 2,
+      "width": 320,
+      "attributes": [
+        {
+          "name": "user_ID",
+          "type": "int",
+          "description": "Identificador principal del registro.",
+          "key": [
+            "pk",
+            "fk"
+          ],
+          "references": "e015.ID"
+        },
+        {
+          "name": "product_ID",
+          "type": "int unsigned",
+          "description": "Identificador principal del registro.",
+          "key": [
+            "pk",
+            "fk"
+          ],
+          "references": "e010.ID"
+        },
+        {
+          "name": "type_ownership",
+          "type": "enum('Owner','Reseller','Distributor')",
+          "description": "Atributo de negocio type_ownership de tbd_products_users_providers."
+        },
+        {
+          "name": "status",
+          "type": "bit(1)",
+          "description": "Estado o indicador operativo del registro."
+        },
+        {
+          "name": "available_date",
+          "type": "datetime",
+          "description": "Fecha u hora de creación, actualización o evento."
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime",
+          "description": "Fecha u hora de creación, actualización o evento."
+        },
+        {
+          "name": "last_update",
+          "type": "datetime",
+          "description": "Fecha u hora de creación, actualización o evento."
+        }
+      ]
+    },
+    {
+      "id": "e024",
+      "label": "tbd_return_items · 1 filas",
+      "rows": 1,
+      "sublabel": "6 columnas · respaldo + Correcciones.sql",
+      "tag": "Comercio",
+      "row": 13,
+      "col": 0,
+      "width": 320,
+      "attributes": [
+        {
+          "name": "return_ID",
+          "type": "bigint unsigned",
+          "description": "Identificador principal del registro.",
+          "key": [
+            "pk",
+            "fk"
+          ],
+          "references": "e012.ID"
+        },
+        {
+          "name": "order_item_ID",
+          "type": "int unsigned",
+          "description": "Identificador principal del registro.",
+          "key": [
+            "pk",
+            "fk"
+          ],
+          "references": "e021.ID"
+        },
+        {
+          "name": "quantity",
+          "type": "int unsigned",
+          "description": "Cantidad o unidades asociadas al registro."
+        },
+        {
+          "name": "condition_note",
+          "type": "varchar(500)",
+          "description": "Atributo de negocio condition_note de tbd_return_items."
+        },
+        {
+          "name": "created_at",
+          "type": "datetime",
+          "description": "Fecha u hora de creación, actualización o evento."
+        },
+        {
+          "name": "updated_at",
+          "type": "datetime",
+          "description": "Fecha u hora de creación, actualización o evento."
+        }
+      ]
+    },
+    {
+      "id": "e025",
+      "label": "tbd_user_payment_methods · 6 filas",
+      "rows": 6,
+      "sublabel": "11 columnas · respaldo + Correcciones.sql",
+      "tag": "Identidad",
+      "row": 5,
+      "col": 2,
+      "width": 320,
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "bigint unsigned",
+          "description": "Identificador principal del registro.",
+          "key": "pk"
+        },
+        {
+          "name": "user_ID",
+          "type": "int",
+          "description": "Referencia a tb_users.ID.",
+          "key": "fk",
+          "references": "e015.ID"
+        },
+        {
+          "name": "payment_method_type_ID",
+          "type": "int",
+          "description": "Referencia a tbc_payment_methods_types.ID.",
+          "key": "fk",
+          "references": "e017.ID"
+        },
+        {
+          "name": "provider",
+          "type": "varchar(60)",
+          "description": "Atributo de negocio provider de tbd_user_payment_methods.",
+          "key": "uk"
+        },
+        {
+          "name": "provider_method_ref",
+          "type": "varchar(255)",
+          "description": "Atributo de negocio provider_method_ref de tbd_user_payment_methods.",
+          "key": "uk"
+        },
+        {
+          "name": "label",
+          "type": "varchar(100)",
+          "description": "Atributo de negocio label de tbd_user_payment_methods."
+        },
+        {
+          "name": "last_four",
+          "type": "char(4)",
+          "description": "Atributo de negocio last_four de tbd_user_payment_methods."
+        },
+        {
+          "name": "is_default",
+          "type": "tinyint(1)",
+          "description": "Atributo de negocio is_default de tbd_user_payment_methods."
+        },
+        {
+          "name": "status",
+          "type": "bit(1)",
+          "description": "Estado o indicador operativo del registro."
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime",
+          "description": "Fecha u hora de creación, actualización o evento."
+        },
+        {
+          "name": "last_update",
+          "type": "datetime",
+          "description": "Fecha u hora de creación, actualización o evento."
+        }
+      ]
+    },
+    {
+      "id": "e026",
+      "label": "tbd_users_wishlist_products · 0 filas",
+      "rows": 0,
+      "sublabel": "5 columnas · respaldo + Correcciones.sql",
+      "tag": "Identidad",
+      "row": 6,
+      "col": 2,
+      "width": 320,
+      "attributes": [
+        {
+          "name": "user_ID",
+          "type": "int",
+          "description": "Identificador principal del registro.",
+          "key": [
+            "pk",
+            "fk"
+          ],
+          "references": "e015.ID"
+        },
+        {
+          "name": "product_ID",
+          "type": "int unsigned",
+          "description": "Identificador principal del registro.",
+          "key": [
+            "pk",
+            "fk"
+          ],
+          "references": "e010.ID"
+        },
+        {
+          "name": "status",
+          "type": "bit(1)",
+          "description": "Estado o indicador operativo del registro."
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime",
+          "description": "Fecha u hora de creación, actualización o evento."
+        },
+        {
+          "name": "last_update",
+          "type": "datetime",
+          "description": "Fecha u hora de creación, actualización o evento."
+        }
+      ]
+    },
+    {
+      "id": "e027",
+      "label": "tb_gift_coupons · 2 filas",
+      "rows": 2,
+      "sublabel": "7 columnas · respaldo + Correcciones.sql",
+      "tag": "Comercio",
+      "row": 14,
+      "col": 0,
+      "width": 320,
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "BIGINT UNSIGNED",
+          "description": "Identificador principal del registro.",
+          "key": "pk"
+        },
+        {
+          "name": "code",
+          "type": "VARCHAR(80)",
+          "description": "Nombre o código usado para identificar el registro.",
+          "key": "uk"
+        },
+        {
+          "name": "amount",
+          "type": "DECIMAL(12,2)",
+          "description": "Importe monetario asociado a la operación."
+        },
+        {
+          "name": "coupon_status",
+          "type": "ENUM('Available','Reserved','Redeemed','Expired')",
+          "description": "Estado o indicador operativo del registro."
+        },
+        {
+          "name": "reserved_order_ID",
+          "type": "INT UNSIGNED",
+          "description": "Referencia a tb_orders.ID.",
+          "key": "fk",
+          "references": "e005.ID"
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "description": "Fecha u hora de creación, actualización o evento."
+        },
+        {
+          "name": "updated_at",
+          "type": "DATETIME",
+          "description": "Fecha u hora de creación, actualización o evento."
+        }
+      ]
+    },
+    {
+      "id": "e028",
+      "label": "tbc_pickup_points · 1 filas",
+      "rows": 1,
+      "sublabel": "4 columnas · respaldo + Correcciones.sql",
+      "tag": "Comercio",
+      "row": 15,
+      "col": 0,
+      "width": 320,
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "BIGINT UNSIGNED",
+          "description": "Identificador principal del registro.",
+          "key": "pk"
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(120)",
+          "description": "Nombre o código usado para identificar el registro."
+        },
+        {
+          "name": "address_text",
+          "type": "VARCHAR(500)",
+          "description": "Información descriptiva o de localización."
+        },
+        {
+          "name": "status",
+          "type": "BIT(1)",
+          "description": "Estado o indicador operativo del registro."
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "r001",
+      "from": "e001",
+      "to": "e015",
+      "label": "tb_buyer_orders_ibfk_1",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": false,
+      "identifying": false
+    },
+    {
+      "id": "r002",
+      "from": "e001",
+      "to": "e005",
+      "label": "fk_buyer_orders_order",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "identifying": false
+    },
+    {
+      "id": "r003",
+      "from": "e002",
+      "to": "e015",
+      "label": "tb_carts_ibfk_1",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": false,
+      "identifying": false
+    },
+    {
+      "id": "r004",
+      "from": "e004",
+      "to": "e005",
+      "label": "fk_cancellations_order",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": false,
+      "identifying": false
+    },
+    {
+      "id": "r005",
+      "from": "e004",
+      "to": "e015",
+      "label": "fk_cancellations_user",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": false,
+      "identifying": false
+    },
+    {
+      "id": "r006",
+      "from": "e005",
+      "to": "e014",
+      "label": "fk_orders_address",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "identifying": false
+    },
+    {
+      "id": "r007",
+      "from": "e005",
+      "to": "e015",
+      "label": "fk_orders_buyer",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": false,
+      "identifying": false
+    },
+    {
+      "id": "r008",
+      "from": "e005",
+      "to": "e027",
+      "label": "fk_orders_coupon",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "identifying": false
+    },
+    {
+      "id": "r009",
+      "from": "e007",
+      "to": "e008",
+      "label": "fk_payment_transaction_payment",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": false,
+      "identifying": false
+    },
+    {
+      "id": "r010",
+      "from": "e008",
+      "to": "e006",
+      "label": "fk_payments_method",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "identifying": false
+    },
+    {
+      "id": "r011",
+      "from": "e008",
+      "to": "e005",
+      "label": "fk_payments_order",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": false,
+      "identifying": false
+    },
+    {
+      "id": "r012",
+      "from": "e009",
+      "to": "e015",
+      "label": "fk_people_users",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "identifying": false
+    },
+    {
+      "id": "r013",
+      "from": "e011",
+      "to": "e008",
+      "label": "fk_refunds_payment",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": false,
+      "identifying": false
+    },
+    {
+      "id": "r014",
+      "from": "e011",
+      "to": "e012",
+      "label": "fk_refunds_return",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "identifying": false
+    },
+    {
+      "id": "r015",
+      "from": "e011",
+      "to": "e004",
+      "label": "fk_refunds_cancellation",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "identifying": false
+    },
+    {
+      "id": "r016",
+      "from": "e012",
+      "to": "e005",
+      "label": "fk_returns_order",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": false,
+      "identifying": false
+    },
+    {
+      "id": "r017",
+      "from": "e012",
+      "to": "e015",
+      "label": "fk_returns_user",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": false,
+      "identifying": false
+    },
+    {
+      "id": "r018",
+      "from": "e013",
+      "to": "e005",
+      "label": "fk_shipments_order",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": false,
+      "identifying": false
+    },
+    {
+      "id": "r019",
+      "from": "e013",
+      "to": "e028",
+      "label": "fk_shipments_pickup_point",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "identifying": false
+    },
+    {
+      "id": "r020",
+      "from": "e013",
+      "to": "e012",
+      "label": "fk_shipments_replacement_return",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "identifying": false
+    },
+    {
+      "id": "r021",
+      "from": "e014",
+      "to": "e015",
+      "label": "fk_addresses_users",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": false,
+      "identifying": false
+    },
+    {
+      "id": "r022",
+      "from": "e018",
+      "to": "e014",
+      "label": "fk_component_address",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": false,
+      "identifying": false
+    },
+    {
+      "id": "r023",
+      "from": "e018",
+      "to": "e018",
+      "label": "fk_component_parent",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "identifying": false
+    },
+    {
+      "id": "r024",
+      "from": "e019",
+      "to": "e004",
+      "label": "fk_cancellation_items_cancellation",
+      "fromCardinality": "one",
+      "toCardinality": "one",
+      "fromOptional": false,
+      "identifying": true
+    },
+    {
+      "id": "r025",
+      "from": "e019",
+      "to": "e021",
+      "label": "fk_cancellation_items_order_item",
+      "fromCardinality": "one",
+      "toCardinality": "one",
+      "fromOptional": false,
+      "identifying": true
+    },
+    {
+      "id": "r026",
+      "from": "e020",
+      "to": "e002",
+      "label": "fk_cart_items_cart",
+      "fromCardinality": "one",
+      "toCardinality": "one",
+      "fromOptional": false,
+      "identifying": true
+    },
+    {
+      "id": "r027",
+      "from": "e020",
+      "to": "e023",
+      "label": "fk_cart_items_provider_product",
+      "fromCardinality": "one",
+      "toCardinality": "one",
+      "fromOptional": false,
+      "identifying": true
+    },
+    {
+      "id": "r028",
+      "from": "e021",
+      "to": "e001",
+      "label": "tbd_order_items_ibfk_1",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": false,
+      "identifying": false
+    },
+    {
+      "id": "r029",
+      "from": "e021",
+      "to": "e023",
+      "label": "tbd_order_items_ibfk_2",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": false,
+      "identifying": false
+    },
+    {
+      "id": "r030",
+      "from": "e022",
+      "to": "e016",
+      "label": "fk_tbd_pc_category",
+      "fromCardinality": "one",
+      "toCardinality": "one",
+      "fromOptional": false,
+      "identifying": true
+    },
+    {
+      "id": "r031",
+      "from": "e022",
+      "to": "e010",
+      "label": "fk_tbd_pc_product",
+      "fromCardinality": "one",
+      "toCardinality": "one",
+      "fromOptional": false,
+      "identifying": true
+    },
+    {
+      "id": "r032",
+      "from": "e023",
+      "to": "e010",
+      "label": "fk_products2",
+      "fromCardinality": "one",
+      "toCardinality": "one",
+      "fromOptional": false,
+      "identifying": true
+    },
+    {
+      "id": "r033",
+      "from": "e023",
+      "to": "e015",
+      "label": "fk_user1",
+      "fromCardinality": "one",
+      "toCardinality": "one",
+      "fromOptional": false,
+      "identifying": true
+    },
+    {
+      "id": "r034",
+      "from": "e024",
+      "to": "e021",
+      "label": "fk_return_items_order_item",
+      "fromCardinality": "one",
+      "toCardinality": "one",
+      "fromOptional": false,
+      "identifying": true
+    },
+    {
+      "id": "r035",
+      "from": "e024",
+      "to": "e012",
+      "label": "fk_return_items_return",
+      "fromCardinality": "one",
+      "toCardinality": "one",
+      "fromOptional": false,
+      "identifying": true
+    },
+    {
+      "id": "r036",
+      "from": "e025",
+      "to": "e015",
+      "label": "tbd_user_payment_methods_ibfk_1",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": false,
+      "identifying": false
+    },
+    {
+      "id": "r037",
+      "from": "e025",
+      "to": "e017",
+      "label": "tbd_user_payment_methods_ibfk_2",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": false,
+      "identifying": false
+    },
+    {
+      "id": "r038",
+      "from": "e026",
+      "to": "e010",
+      "label": "fk_products3",
+      "fromCardinality": "one",
+      "toCardinality": "one",
+      "fromOptional": false,
+      "identifying": true
+    },
+    {
+      "id": "r039",
+      "from": "e026",
+      "to": "e015",
+      "label": "fk_user2",
+      "fromCardinality": "one",
+      "toCardinality": "one",
+      "fromOptional": false,
+      "identifying": true
+    },
+    {
+      "id": "r040",
+      "from": "e027",
+      "to": "e005",
+      "label": "fk_coupon_reserved_order",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true,
+      "identifying": false
+    }
+  ]
+}

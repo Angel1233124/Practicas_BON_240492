@@ -1,7 +1,7 @@
 {
-  "source_file": "Respaldos\\Pratcica_3_finish.sql",
-  "mysql_client": "8.0.36",
-  "server_version": "8.0.36",
+  "source_file": "Respaldos/5casos_de_compra.sql",
+  "mysql_client": "8.0.46",
+  "server_version": "8.0.46",
   "database": "db_test_7b",
   "tables": [
     {
@@ -137,7 +137,7 @@
         "CONSTRAINT `tb_buyer_orders_chk_1` CHECK ((`subtotal` >= 0))",
         "CONSTRAINT `tb_buyer_orders_chk_2` CHECK ((`shipping_cost` >= 0))"
       ],
-      "rows_in_dump": 0,
+      "rows_in_dump": 5,
       "incoming_fk_count": 1,
       "entity_id": "e001",
       "primary_key_columns": [
@@ -249,7 +249,7 @@
         }
       ],
       "checks": [],
-      "rows_in_dump": 0,
+      "rows_in_dump": 5,
       "incoming_fk_count": 1,
       "entity_id": "e002",
       "primary_key_columns": [
@@ -378,7 +378,7 @@
       ],
       "foreign_keys": [],
       "checks": [],
-      "rows_in_dump": 132663,
+      "rows_in_dump": 132816,
       "incoming_fk_count": 0,
       "entity_id": "e003",
       "primary_key_columns": [
@@ -536,7 +536,7 @@
         }
       ],
       "checks": [],
-      "rows_in_dump": 0,
+      "rows_in_dump": 2,
       "incoming_fk_count": 1,
       "entity_id": "e004",
       "primary_key_columns": [
@@ -710,7 +710,7 @@
       "checks": [
         "CONSTRAINT `chk_orders_amounts` CHECK (((`subtotal` >= 0) and (`shipping_cost` >= 0)))"
       ],
-      "rows_in_dump": 0,
+      "rows_in_dump": 5,
       "incoming_fk_count": 4,
       "entity_id": "e005",
       "primary_key_columns": [
@@ -843,7 +843,7 @@
       ],
       "foreign_keys": [],
       "checks": [],
-      "rows_in_dump": 0,
+      "rows_in_dump": 5,
       "incoming_fk_count": 1,
       "entity_id": "e006",
       "primary_key_columns": [
@@ -1029,7 +1029,7 @@
       "checks": [
         "CONSTRAINT `chk_payment_transaction_amount` CHECK ((`amount` >= 0))"
       ],
-      "rows_in_dump": 0,
+      "rows_in_dump": 10,
       "incoming_fk_count": 0,
       "entity_id": "e007",
       "primary_key_columns": [
@@ -1221,7 +1221,7 @@
       "checks": [
         "CONSTRAINT `chk_payments_amount` CHECK ((`amount` >= 0))"
       ],
-      "rows_in_dump": 0,
+      "rows_in_dump": 10,
       "incoming_fk_count": 2,
       "entity_id": "e008",
       "primary_key_columns": [
@@ -1425,7 +1425,7 @@
         }
       ],
       "checks": [],
-      "rows_in_dump": 7502,
+      "rows_in_dump": 7503,
       "incoming_fk_count": 0,
       "entity_id": "e009",
       "primary_key_columns": [
@@ -1758,7 +1758,7 @@
       "checks": [
         "CONSTRAINT `chk_refunds_amount` CHECK ((`amount` > 0))"
       ],
-      "rows_in_dump": 0,
+      "rows_in_dump": 1,
       "incoming_fk_count": 0,
       "entity_id": "e011",
       "primary_key_columns": [
@@ -1926,7 +1926,7 @@
         }
       ],
       "checks": [],
-      "rows_in_dump": 0,
+      "rows_in_dump": 1,
       "incoming_fk_count": 2,
       "entity_id": "e012",
       "primary_key_columns": [
@@ -2106,7 +2106,7 @@
         }
       ],
       "checks": [],
-      "rows_in_dump": 0,
+      "rows_in_dump": 5,
       "incoming_fk_count": 0,
       "entity_id": "e013",
       "primary_key_columns": [
@@ -2314,7 +2314,7 @@
         "CONSTRAINT `chk_latitude` CHECK ((`latitude` between -(90) and 90))",
         "CONSTRAINT `chk_longitude` CHECK ((`longitude` between -(180) and 180))"
       ],
-      "rows_in_dump": 0,
+      "rows_in_dump": 5,
       "incoming_fk_count": 2,
       "entity_id": "e014",
       "primary_key_columns": [
@@ -2455,7 +2455,7 @@
       ],
       "foreign_keys": [],
       "checks": [],
-      "rows_in_dump": 7513,
+      "rows_in_dump": 7514,
       "incoming_fk_count": 10,
       "entity_id": "e015",
       "primary_key_columns": [
@@ -2693,7 +2693,7 @@
       ],
       "foreign_keys": [],
       "checks": [],
-      "rows_in_dump": 0,
+      "rows_in_dump": 5,
       "incoming_fk_count": 1,
       "entity_id": "e017",
       "primary_key_columns": [
@@ -2862,7 +2862,7 @@
         }
       ],
       "checks": [],
-      "rows_in_dump": 0,
+      "rows_in_dump": 34,
       "incoming_fk_count": 1,
       "entity_id": "e018",
       "primary_key_columns": [
@@ -2993,7 +2993,7 @@
       "checks": [
         "CONSTRAINT `chk_cancellation_items_quantity` CHECK ((`quantity` > 0))"
       ],
-      "rows_in_dump": 0,
+      "rows_in_dump": 2,
       "incoming_fk_count": 0,
       "entity_id": "e019",
       "primary_key_columns": [
@@ -3139,7 +3139,7 @@
       "checks": [
         "CONSTRAINT `chk_cart_items_quantity` CHECK ((`quantity` > 0))"
       ],
-      "rows_in_dump": 0,
+      "rows_in_dump": 22,
       "incoming_fk_count": 0,
       "entity_id": "e020",
       "primary_key_columns": [
@@ -3327,7 +3327,7 @@
         "CONSTRAINT `tbd_order_items_chk_1` CHECK ((`quantity` > 0))",
         "CONSTRAINT `tbd_order_items_chk_2` CHECK ((`unit_price` >= 0))"
       ],
-      "rows_in_dump": 0,
+      "rows_in_dump": 22,
       "incoming_fk_count": 2,
       "entity_id": "e021",
       "primary_key_columns": [
@@ -3615,7 +3615,7 @@
         }
       ],
       "checks": [],
-      "rows_in_dump": 0,
+      "rows_in_dump": 22,
       "incoming_fk_count": 2,
       "entity_id": "e023",
       "primary_key_columns": [
@@ -3755,7 +3755,7 @@
       "checks": [
         "CONSTRAINT `chk_return_items_quantity` CHECK ((`quantity` > 0))"
       ],
-      "rows_in_dump": 0,
+      "rows_in_dump": 1,
       "incoming_fk_count": 0,
       "entity_id": "e024",
       "primary_key_columns": [
@@ -3966,7 +3966,7 @@
         }
       ],
       "checks": [],
-      "rows_in_dump": 0,
+      "rows_in_dump": 6,
       "incoming_fk_count": 0,
       "entity_id": "e025",
       "primary_key_columns": [
@@ -4099,7 +4099,7 @@
         }
       ],
       "checks": [],
-      "rows_in_dump": 0,
+      "rows_in_dump": 5,
       "incoming_fk_count": 0,
       "entity_id": "e026",
       "primary_key_columns": [

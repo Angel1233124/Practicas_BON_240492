@@ -3,7 +3,7 @@
   "diagram_type": "erd",
   "meta": {
     "title": "Modelo EER Â· db_test_7b",
-    "subtitle": "MySQL 8.0.36 Â· filas INSERT del respaldo definitivo",
+    "subtitle": "MySQL 8.0.46 · filas INSERT del respaldo",
     "locale": "es",
     "output": "archify-output/modelo-eer.html",
     "quality_profile": "standard"
@@ -18,7 +18,7 @@
   "entities": [
     {
       "id": "e001",
-      "label": "tb_buyer_orders Â· 0 filas",
+      "label": "tb_buyer_orders Â· 0 filas · 0 filas",
       "sublabel": "8 columnas Â· conteo del respaldo",
       "tag": "Comercio",
       "row": 0,
@@ -67,7 +67,7 @@
     },
     {
       "id": "e002",
-      "label": "tb_carts Â· 0 filas",
+      "label": "tb_carts Â· 0 filas · 0 filas",
       "sublabel": "5 columnas Â· conteo del respaldo",
       "tag": "Comercio",
       "row": 1,
@@ -104,7 +104,7 @@
     },
     {
       "id": "e003",
-      "label": "tb_logs Â· 132,663 filas",
+      "label": "tb_logs Â· 132,663 filas · 0 filas",
       "sublabel": "7 columnas Â· conteo del respaldo",
       "tag": "Auditoría",
       "row": 0,
@@ -146,7 +146,7 @@
     },
     {
       "id": "e004",
-      "label": "tb_order_cancellations Â· 0 filas",
+      "label": "tb_order_cancellations Â· 0 filas · 0 filas",
       "sublabel": "7 columnas Â· conteo del respaldo",
       "tag": "Comercio",
       "row": 2,
@@ -196,7 +196,7 @@
     },
     {
       "id": "e005",
-      "label": "tb_orders Â· 0 filas",
+      "label": "tb_orders Â· 0 filas · 0 filas",
       "sublabel": "8 columnas Â· conteo del respaldo",
       "tag": "Comercio",
       "row": 3,
@@ -251,7 +251,7 @@
     },
     {
       "id": "e006",
-      "label": "tb_payment_methods Â· 0 filas",
+      "label": "tb_payment_methods Â· 0 filas · 0 filas",
       "sublabel": "7 columnas Â· conteo del respaldo",
       "tag": "Comercio",
       "row": 4,
@@ -293,7 +293,7 @@
     },
     {
       "id": "e007",
-      "label": "tb_payment_transaction Â· 0 filas",
+      "label": "tb_payment_transaction Â· 0 filas · 0 filas",
       "sublabel": "10 columnas Â· conteo del respaldo",
       "tag": "Comercio",
       "row": 5,
@@ -352,7 +352,7 @@
     },
     {
       "id": "e008",
-      "label": "tb_payments Â· 0 filas",
+      "label": "tb_payments Â· 0 filas · 0 filas",
       "sublabel": "9 columnas Â· conteo del respaldo",
       "tag": "Comercio",
       "row": 6,
@@ -412,7 +412,7 @@
     },
     {
       "id": "e009",
-      "label": "tb_people Â· 7,502 filas",
+      "label": "tb_people Â· 7,502 filas · 0 filas",
       "sublabel": "12 columnas Â· conteo del respaldo",
       "tag": "Catálogo",
       "row": 0,
@@ -477,7 +477,7 @@
     },
     {
       "id": "e010",
-      "label": "tb_products Â· 7,008 filas",
+      "label": "tb_products Â· 7,008 filas · 0 filas",
       "sublabel": "9 columnas Â· conteo del respaldo",
       "tag": "Catálogo",
       "row": 1,
@@ -526,7 +526,7 @@
     },
     {
       "id": "e011",
-      "label": "tb_refunds Â· 0 filas",
+      "label": "tb_refunds Â· 0 filas · 0 filas",
       "sublabel": "9 columnas Â· conteo del respaldo",
       "tag": "Catálogo",
       "row": 2,
@@ -585,7 +585,7 @@
     },
     {
       "id": "e012",
-      "label": "tb_returns Â· 0 filas",
+      "label": "tb_returns Â· 0 filas · 0 filas",
       "sublabel": "7 columnas Â· conteo del respaldo",
       "tag": "Catálogo",
       "row": 3,
@@ -636,7 +636,7 @@
     },
     {
       "id": "e013",
-      "label": "tb_shipments Â· 0 filas",
+      "label": "tb_shipments Â· 0 filas · 0 filas",
       "sublabel": "9 columnas Â· conteo del respaldo",
       "tag": "Catálogo",
       "row": 4,
@@ -691,7 +691,7 @@
     },
     {
       "id": "e014",
-      "label": "tb_user_addresses Â· 0 filas",
+      "label": "tb_user_addresses Â· 0 filas · 0 filas",
       "sublabel": "12 columnas Â· conteo del respaldo",
       "tag": "Identidad",
       "row": 0,
@@ -756,7 +756,7 @@
     },
     {
       "id": "e015",
-      "label": "tb_users Â· 7,513 filas",
+      "label": "tb_users Â· 7,513 filas · 0 filas",
       "sublabel": "8 columnas Â· conteo del respaldo",
       "tag": "Identidad",
       "row": 1,
@@ -802,7 +802,7 @@
     },
     {
       "id": "e016",
-      "label": "tbc_categories Â· 100 filas",
+      "label": "tbc_categories Â· 100 filas · 0 filas",
       "sublabel": "7 columnas Â· conteo del respaldo",
       "tag": "Catálogo",
       "row": 5,
@@ -843,7 +843,7 @@
     },
     {
       "id": "e017",
-      "label": "tbc_payment_methods_types Â· 0 filas",
+      "label": "tbc_payment_methods_types Â· 0 filas · 0 filas",
       "sublabel": "6 columnas Â· conteo del respaldo",
       "tag": "Comercio",
       "row": 7,
@@ -880,7 +880,7 @@
     },
     {
       "id": "e018",
-      "label": "tbd_address_components Â· 0 filas",
+      "label": "tbd_address_components · 34 filas",
       "sublabel": "8 columnas Â· conteo del respaldo",
       "tag": "Identidad",
       "row": 2,
@@ -937,7 +937,7 @@
     },
     {
       "id": "e019",
-      "label": "tbd_cancellation_items Â· 0 filas",
+      "label": "tbd_cancellation_items Â· 0 filas · 0 filas",
       "sublabel": "5 columnas Â· conteo del respaldo",
       "tag": "Catálogo",
       "row": 6,
@@ -979,7 +979,7 @@
     },
     {
       "id": "e020",
-      "label": "tbd_cart_items Â· 0 filas",
+      "label": "tbd_cart_items Â· 0 filas · 0 filas",
       "sublabel": "6 columnas Â· conteo del respaldo",
       "tag": "Comercio",
       "row": 8,
@@ -1031,7 +1031,7 @@
     },
     {
       "id": "e021",
-      "label": "tbd_order_items Â· 0 filas",
+      "label": "tbd_order_items · 22 filas",
       "sublabel": "9 columnas Â· conteo del respaldo",
       "tag": "Comercio",
       "row": 9,
@@ -1094,7 +1094,7 @@
     },
     {
       "id": "e022",
-      "label": "tbd_products_categories Â· 14,626 filas",
+      "label": "tbd_products_categories Â· 14,626 filas · 0 filas",
       "sublabel": "5 columnas Â· conteo del respaldo",
       "tag": "Catálogo",
       "row": 7,
@@ -1137,7 +1137,7 @@
     },
     {
       "id": "e023",
-      "label": "tbd_products_users_providers Â· 0 filas",
+      "label": "tbd_products_users_providers Â· 0 filas · 0 filas",
       "sublabel": "7 columnas Â· conteo del respaldo",
       "tag": "Identidad",
       "row": 3,
@@ -1187,7 +1187,7 @@
     },
     {
       "id": "e024",
-      "label": "tbd_return_items Â· 0 filas",
+      "label": "tbd_return_items Â· 0 filas · 0 filas",
       "sublabel": "6 columnas Â· conteo del respaldo",
       "tag": "Catálogo",
       "row": 8,
@@ -1233,7 +1233,7 @@
     },
     {
       "id": "e025",
-      "label": "tbd_user_payment_methods Â· 0 filas",
+      "label": "tbd_user_payment_methods Â· 0 filas · 0 filas",
       "sublabel": "11 columnas Â· conteo del respaldo",
       "tag": "Identidad",
       "row": 4,
@@ -1301,7 +1301,7 @@
     },
     {
       "id": "e026",
-      "label": "tbd_users_wishlist_products Â· 0 filas",
+      "label": "tbd_users_wishlist_products · 5 filas",
       "sublabel": "5 columnas Â· conteo del respaldo",
       "tag": "Identidad",
       "row": 5,
