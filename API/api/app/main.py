@@ -1,19 +1,33 @@
 from fastapi import FastAPI
 from sqlalchemy import text
-from app.db_sql import engine
-from app.db_mongo import client
 
-app = FastAPI(title="API Híbrida", version="0.1.0")
+from app.audit import AuditMiddleware, router as audit_router
+from app.auth import router as auth_router
+from app.crud_mongo import router as crud_mongo_router
+from app.crud_sql import router as crud_sql_router
+from app.db_mongo import client
+from app.db_sql import engine
+from app.integration import router as integration_router
+
+app = FastAPI(title="API Híbrida Serranía Marketplace", version="0.6.0")
+
+app.add_middleware(AuditMiddleware)
+
+app.include_router(auth_router)
+app.include_router(crud_sql_router)
+app.include_router(crud_mongo_router)
+app.include_router(integration_router)
+app.include_router(audit_router)
 
 
 @app.get("/health")
 def health():
-    estado = {"mysql": "ok", "mongo": "ok"}
+    estado = {"postgres": "ok", "mongo": "ok"}
     try:
         with engine.connect() as c:
             c.execute(text("SELECT 1"))
     except Exception:
-        estado["mysql"] = "error"
+        estado["postgres"] = "error"
     try:
         client.admin.command("ping")
     except Exception:
